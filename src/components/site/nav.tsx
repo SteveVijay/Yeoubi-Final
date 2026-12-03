@@ -100,9 +100,9 @@ export function Nav({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
   const useDifferenceBlend = variant === "overlay" && !mobileMenuOpen;
   const showBackdrop = variant === "solid" || scrolled || mobileMenuOpen;
   const isOverlayMode = variant === "overlay" && !scrolled && !mobileMenuOpen;
-  const navTextClass = "text-[13px] md:text-[14px] font-medium uppercase tracking-[0.14em]";
+  const navTextClass = "text-[11px] font-medium uppercase tracking-[0.16em]";
   const linkClass = useDifferenceBlend
-    ? `${navTextClass} !text-white/90 transition-colors duration-200 hover:!text-white`
+    ? `${navTextClass} !text-white/85 transition-colors duration-200 hover:!text-white`
     : `${navTextClass} transition-colors duration-200 hover:text-foreground text-muted-foreground`;
 
   return (
@@ -110,12 +110,12 @@ export function Nav({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
       {/* Separate GPU-composited backdrop layer — fades smoothly without layout jump or blend snap */}
       <div
         aria-hidden="true"
-        className={`fixed inset-x-0 top-0 z-30 h-[60px] sm:h-[64px] md:h-[72px] border-b border-border/80 bg-background/90 backdrop-blur-md shadow-sm pointer-events-none transition-opacity duration-300 ease-out ${showBackdrop ? "opacity-100" : "opacity-0"
+        className={`fixed inset-x-0 top-0 z-30 h-[52px] sm:h-[56px] md:h-[58px] border-b border-border/80 bg-background/90 backdrop-blur-md shadow-sm pointer-events-none transition-opacity duration-300 ease-out ${showBackdrop ? "opacity-100" : "opacity-0"
           }`}
       />
 
       <motion.header
-        className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between px-4 py-3.5 sm:px-6 sm:py-4 md:px-8 pt-[max(0.875rem,env(safe-area-inset-top))] ${useDifferenceBlend ? "mix-blend-difference" : ""
+        className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between px-4 py-3 sm:px-6 md:px-6 md:py-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] ${useDifferenceBlend ? "mix-blend-difference" : ""
           }`}
         initial={delayIntro ? { opacity: 0, y: -10 } : false}
         animate={{ opacity: 1, y: 0 }}
@@ -136,7 +136,7 @@ export function Nav({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
               transition={{ duration: 0.3, ease: "easeInOut" }}
               className="flex items-center"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </motion.span>
             <span className="hidden sm:inline">{mobileMenuOpen ? "CLOSE" : "MENU"}</span>
           </button>
@@ -148,12 +148,12 @@ export function Nav({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
               setSearchOpen(true);
             }}
             className={`p-1.5 rounded-full transition-colors duration-200 ${
-              useDifferenceBlend ? "!text-white/90 hover:!text-white" : "text-muted-foreground hover:text-foreground"
+              useDifferenceBlend ? "!text-white/85 hover:!text-white" : "text-muted-foreground hover:text-foreground"
             }`}
             title="Search catalog (Cmd+K)"
             aria-label="Search"
           >
-            <Search className="h-[18px] w-[18px]" />
+            <Search className="h-4 w-4" />
           </button>
         </div>
 
@@ -170,12 +170,16 @@ export function Nav({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
           <img
             src={yeoubiWordmark}
             alt="Yeoubi"
-            className="h-7 sm:h-8 md:h-10 w-auto object-contain select-none"
+            width={1200}
+            height={531}
+            loading="eager"
+            decoding="sync"
+            className="h-6 sm:h-7 md:h-7 w-auto object-contain select-none"
           />
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden items-center gap-7 lg:gap-9 md:flex relative">
+        <nav className="hidden items-center gap-6 lg:gap-8 md:flex relative">
           <div
             className="relative flex items-center"
             onMouseEnter={openCollectionMenu}
@@ -185,11 +189,11 @@ export function Nav({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
               ref={collectionBtnRef}
               type="button"
               onClick={() => (collectionMenuOpen ? setCollectionMenuOpen(false) : openCollectionMenu())}
-              className={`${linkClass} flex items-center gap-1.5 focus:outline-none`}
+              className={`${linkClass} flex items-center gap-1 focus:outline-none`}
             >
               <span>Collection</span>
               <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${collectionMenuOpen ? "rotate-180" : ""
+                className={`h-3 w-3 transition-transform duration-200 ${collectionMenuOpen ? "rotate-180" : ""
                   }`}
               />
             </button>
@@ -210,30 +214,30 @@ export function Nav({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
         </nav>
 
         {/* Right Action Icons (Desktop: Search, Wishlist, Bag | Mobile: Wishlist, Bag) */}
-        <div className="flex items-center gap-1.5 sm:gap-3.5 md:gap-5">
+        <div className="flex items-center gap-1.5 sm:gap-3 md:gap-4">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className={`hidden md:inline-flex p-2 rounded-full transition-colors duration-200 ${
-              useDifferenceBlend ? "!text-white/90 hover:!text-white" : "text-muted-foreground hover:text-foreground"
+            className={`hidden md:inline-flex p-1.5 rounded-full transition-colors duration-200 ${
+              useDifferenceBlend ? "!text-white/85 hover:!text-white" : "text-muted-foreground hover:text-foreground"
             }`}
             title="Search catalog (Cmd+K)"
             aria-label="Search"
           >
-            <Search className="h-5 w-5" />
+            <Search className="h-4 w-4" />
           </button>
 
           <button
             type="button"
             onClick={() => setWishlistOpen(true)}
-            className={`relative p-2 rounded-full transition-colors duration-200 ${useDifferenceBlend ? "!text-white/90 hover:!text-white" : "text-muted-foreground hover:text-foreground"
+            className={`relative p-1.5 rounded-full transition-colors duration-200 ${useDifferenceBlend ? "!text-white/85 hover:!text-white" : "text-muted-foreground hover:text-foreground"
               }`}
             title="Wishlist"
             aria-label="Wishlist"
           >
-            <Heart className="h-[18px] w-[18px] md:h-5 md:w-5" />
+            <Heart className="h-4 w-4" />
             {wishlist.length > 0 && (
-              <span className="absolute top-0 right-0 h-4 w-4 rounded-full bg-accent text-background font-mono text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-accent text-background font-mono text-[9px] font-bold flex items-center justify-center">
                 {wishlist.length}
               </span>
             )}
@@ -245,13 +249,13 @@ export function Nav({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
               setMobileMenuOpen(false);
               openBag();
             }}
-            className={`flex items-center gap-1.5 sm:gap-2 py-1 pl-1 z-50 transition-colors duration-200 ${navTextClass} ${useDifferenceBlend ? "!text-white" : "text-foreground"
+            className={`flex items-center gap-1.5 py-1 pl-1 z-50 transition-colors duration-200 ${navTextClass} ${useDifferenceBlend ? "!text-white" : "text-foreground"
               }`}
             aria-label={`Open Bag (${items.length} items)`}
           >
-            <span className="text-[12px] sm:text-[13px] md:text-[14px]">Bag</span>
+            <span>Bag</span>
             <motion.span
-              className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 font-mono text-[11px] text-background font-semibold"
+              className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 font-mono text-[10px] text-background font-semibold"
               animate={bump ? { scale: [1, 1.5, 1] } : { scale: 1 }}
               transition={{ duration: 0.45, ease: "easeOut" }}
             >

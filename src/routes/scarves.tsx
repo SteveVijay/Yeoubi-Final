@@ -63,7 +63,7 @@ function ScarvesPage() {
       </section>
 
       {/* Sticky Control Bar */}
-      <div className="sticky top-[59px] sm:top-[63px] md:top-[71px] z-20 border-b border-border/80 bg-background/95 backdrop-blur-md px-4 sm:px-6 py-3 transition-shadow">
+      <div className="sticky top-[51px] sm:top-[55px] md:top-[57px] z-20 border-b border-border/80 bg-background/95 backdrop-blur-md px-4 sm:px-6 py-3 transition-shadow">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="label text-xs px-3.5 py-1.5 rounded-full bg-foreground text-background font-bold">
