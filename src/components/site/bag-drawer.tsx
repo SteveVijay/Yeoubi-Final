@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { parsePriceNum } from "@/lib/catalog";
 import {
   Sheet,
   SheetContent,
@@ -39,13 +40,9 @@ function getItemImage(it: BagItem): string | undefined {
   return it.img || pieces.find((p) => p.slug === it.slug || p.name === it.name)?.img;
 }
 
-/** Robust helper to parse numeric amount from any currency string (e.g., "Rs. 999.00" -> 999) */
+/** Robust helper to parse integer INR amount from any currency string (e.g., "Rs. 999.00" -> 999) */
 function parsePrice(priceStr: string): number {
-  if (!priceStr) return 0;
-  const sansPrefix = priceStr.replace(/^(rs\.?|inr|₹|\$)\s*/i, "");
-  const cleaned = sansPrefix.replace(/,/g, "").replace(/[^0-9.]/g, "");
-  const n = parseFloat(cleaned);
-  return isNaN(n) ? 0 : Math.round(n);
+  return Math.round(parsePriceNum(priceStr));
 }
 
 declare global {

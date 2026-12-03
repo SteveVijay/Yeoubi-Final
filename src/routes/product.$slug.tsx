@@ -5,6 +5,7 @@ import { ArrowLeft, Heart, Instagram, Ruler, ShieldCheck, Sparkles, ZoomIn } fro
 import { toast } from "sonner";
 
 import { getProductSeo } from "@/config/seo-content";
+import { parsePriceNum } from "@/lib/catalog";
 import { PageShell } from "@/components/site/page-shell";
 import { ProductCard } from "@/components/site/product-card";
 import {
@@ -105,7 +106,7 @@ function ProductPage() {
     if (piece.variantSpec) {
       const opt = piece.variantSpec.options.find((o) => o.id === selectedVariant);
       if (opt?.priceDelta) {
-        const baseNum = parseFloat(piece.price.replace(/[^0-9.]/g, "")) || 0;
+        const baseNum = parsePriceNum(piece.price);
         const total = baseNum + opt.priceDelta;
         return `Rs. ${total.toLocaleString("en-IN")}.00`;
       }

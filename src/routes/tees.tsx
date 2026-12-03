@@ -4,6 +4,7 @@ import { PageShell } from "@/components/site/page-shell";
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/site/motion-bits";
 import { pieces } from "@/data/pieces";
+import { sortPieces, type SortOption } from "@/lib/catalog";
 
 export const Route = createFileRoute("/tees")({
   head: () => ({
@@ -26,12 +27,6 @@ export const Route = createFileRoute("/tees")({
 });
 
 type FitFilter = "all" | "drop-01" | "drop-02";
-type SortOption = "featured" | "price-asc" | "price-desc" | "number";
-
-function parsePriceNum(priceStr: string): number {
-  const cleaned = priceStr.replace(/[^0-9.]/g, "");
-  return parseFloat(cleaned) || 0;
-}
 
 function TeesPage() {
   const [fitFilter, setFitFilter] = useState<FitFilter>("all");
@@ -45,23 +40,11 @@ function TeesPage() {
   const drop2Count = teePieces.filter((p) => p.drop === "drop-02").length;
 
   const filteredPieces = useMemo(() => {
-    return teePieces
-      .filter((p) => {
-        if (fitFilter !== "all" && p.drop !== fitFilter) return false;
-        return true;
-      })
-      .sort((a, b) => {
-        if (sortBy === "price-asc") {
-          return parsePriceNum(a.price) - parsePriceNum(b.price);
-        }
-        if (sortBy === "price-desc") {
-          return parsePriceNum(b.price) - parsePriceNum(a.price);
-        }
-        if (sortBy === "number") {
-          return a.code.localeCompare(b.code);
-        }
-        return 0;
-      });
+    const filtered = teePieces.filter((p) => {
+      if (fitFilter !== "all" && p.drop !== fitFilter) return false;
+      return true;
+    });
+    return sortPieces(filtered, sortBy);
   }, [teePieces, fitFilter, sortBy]);
 
   return (
@@ -140,6 +123,7 @@ function TeesPage() {
             <div className="flex items-center gap-2">
               <span className="font-mono text-xs text-muted-foreground hidden sm:inline">Sort:</span>
               <select
+                aria-label="Sort tees"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
                 className="bg-surface border border-border/60 text-foreground font-mono text-base sm:text-xs rounded-md px-2.5 py-2 sm:py-1.5 focus:outline-none"
@@ -150,8 +134,8 @@ function TeesPage() {
                 <option value="number">Piece Number (N°)</option>
               </select>
             </div>
-            <span className="font-mono text-xs text-muted-foreground hidden sm:inline">
-              {filteredPieces.length} pieces
+            <span className="font-mono text-xs text-muted-foreground hidden sm:inline whitespace-nowrap">
+              {filteredPieces.length} {filteredPieces.length === 1 ? "piece" : "pieces"}
             </span>
           </div>
         </div>

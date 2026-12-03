@@ -4,6 +4,7 @@ import { PageShell } from "@/components/site/page-shell";
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/site/motion-bits";
 import { pieces } from "@/data/pieces";
+import { sortPieces, type SortOption } from "@/lib/catalog";
 
 export const Route = createFileRoute("/scarves")({
   head: () => ({
@@ -25,18 +26,12 @@ export const Route = createFileRoute("/scarves")({
   component: ScarvesPage,
 });
 
-type SortOption = "featured" | "number" | "name";
-
 function ScarvesPage() {
   const [sortBy, setSortBy] = useState<SortOption>("featured");
 
   const scarfPieces = useMemo(() => {
     const base = pieces.filter((p) => p.category === "scarves");
-    return [...base].sort((a, b) => {
-      if (sortBy === "number") return a.code.localeCompare(b.code);
-      if (sortBy === "name") return a.name.localeCompare(b.name);
-      return 0;
-    });
+    return sortPieces(base, sortBy);
   }, [sortBy]);
 
   return (
@@ -78,6 +73,7 @@ function ScarvesPage() {
             <div className="flex items-center gap-2">
               <span className="font-mono text-xs text-muted-foreground hidden sm:inline">Sort:</span>
               <select
+                aria-label="Sort scarves"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
                 className="bg-surface border border-border/60 text-foreground font-mono text-base sm:text-xs rounded-md px-2.5 py-2 sm:py-1.5 focus:outline-none"

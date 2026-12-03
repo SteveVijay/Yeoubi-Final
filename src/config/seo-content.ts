@@ -6,6 +6,8 @@
  * Product, Offer, and BreadcrumbList JSON-LD schemas.
  */
 
+import { parsePriceNum } from "@/lib/catalog";
+
 export type PageSeoMeta = {
   title: string;
   description: string;
@@ -200,7 +202,7 @@ export function getProductSeo(piece: {
 
   const description = `${piece.name} (${piece.code}): ${piece.description} Price: ${piece.price}.`;
   const fullUrl = `${SITE_SEO_CONFIG.siteUrl}/product/${piece.slug}`;
-  const numericPrice = piece.price.replace(/[^0-9.]/g, "") || "799";
+  const numericPrice = (parsePriceNum(piece.price) || 799).toFixed(2);
 
   const jsonLd = {
     "@context": "https://schema.org/",

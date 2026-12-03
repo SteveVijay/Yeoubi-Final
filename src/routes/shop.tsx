@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PageShell } from "@/components/site/page-shell";
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/site/motion-bits";
 import { pieces } from "@/data/pieces";
+import { matchesPriceRange, sortPieces, type PriceRange, type SortOption } from "@/lib/catalog";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (search: Record<string, unknown>): { cat?: string } => {
@@ -31,13 +32,6 @@ export const Route = createFileRoute("/shop")({
 });
 
 type CategoryFilter = "all" | "tees" | "scarves" | "accessories";
-type PriceRange = "all" | "under-500" | "500-999" | "1000-plus";
-type SortOption = "featured" | "price-asc" | "price-desc" | "number";
-
-function parsePriceNum(priceStr: string): number {
-  const cleaned = priceStr.replace(/[^0-9.]/g, "");
-  return parseFloat(cleaned) || 0;
-}
 
 function ShopAllPage() {
   const { cat: initialCat } = Route.useSearch();
@@ -50,34 +44,20 @@ function ShopAllPage() {
   const [priceRange, setPriceRange] = useState<PriceRange>("all");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
 
+  useEffect(() => {
+    setSelectedCat(initialFilter);
+  }, [initialFilter]);
+
   const teeCount = pieces.filter((p) => p.category === "tees").length;
   const scarfCount = pieces.filter((p) => p.category === "scarves").length;
   const accessoryCount = pieces.filter((p) => p.category === "accessories").length;
 
   const filteredPieces = useMemo(() => {
-    return pieces
-      .filter((p) => {
-        if (selectedCat !== "all" && p.category !== selectedCat) return false;
-
-        const numPrice = parsePriceNum(p.price);
-        if (priceRange === "under-500" && numPrice >= 500) return false;
-        if (priceRange === "500-999" && (numPrice < 500 || numPrice >= 1000)) return false;
-        if (priceRange === "1000-plus" && numPrice < 1000) return false;
-
-        return true;
-      })
-      .sort((a, b) => {
-        if (sortBy === "price-asc") {
-          return parsePriceNum(a.price) - parsePriceNum(b.price);
-        }
-        if (sortBy === "price-desc") {
-          return parsePriceNum(b.price) - parsePriceNum(a.price);
-        }
-        if (sortBy === "number") {
-          return a.code.localeCompare(b.code);
-        }
-        return 0;
-      });
+    const filtered = pieces.filter((p) => {
+      if (selectedCat !== "all" && p.category !== selectedCat) return false;
+      return matchesPriceRange(p.price, priceRange);
+    });
+    return sortPieces(filtered, sortBy);
   }, [selectedCat, priceRange, sortBy]);
 
   return (
@@ -156,6 +136,7 @@ function ShopAllPage() {
             <div className="flex items-center gap-2 min-w-0 flex-1 sm:flex-initial">
               <span className="font-mono text-xs text-muted-foreground hidden sm:inline">Sort:</span>
               <select
+                aria-label="Sort products"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
                 className="w-full sm:w-auto bg-surface border border-border/60 text-foreground font-mono text-base sm:text-xs rounded-md px-2.5 py-2 sm:py-1.5 focus:outline-none"
@@ -169,6 +150,7 @@ function ShopAllPage() {
 
             <div className="flex items-center gap-2 min-w-0 flex-1 sm:flex-initial">
               <select
+                aria-label="Filter by price"
                 value={priceRange}
                 onChange={(e) => setPriceRange(e.target.value as PriceRange)}
                 className="w-full sm:w-auto bg-surface border border-border/60 text-foreground font-mono text-base sm:text-xs rounded-md px-2.5 py-2 sm:py-1.5 focus:outline-none"
@@ -179,8 +161,8 @@ function ShopAllPage() {
                 <option value="1000-plus">₹1,000 &amp; Above</option>
               </select>
 
-              <span className="font-mono text-xs text-muted-foreground hidden sm:inline">
-                {filteredPieces.length} pieces
+              <span className="font-mono text-xs text-muted-foreground hidden sm:inline whitespace-nowrap">
+                {filteredPieces.length} {filteredPieces.length === 1 ? "piece" : "pieces"}
               </span>
             </div>
           </div>
@@ -189,6 +171,9 @@ function ShopAllPage() {
 
       {/* Main Grid */}
       <section className="px-4 sm:px-6 py-8 sm:py-12 md:py-16 max-w-7xl mx-auto">
+        <p className="mb-4 font-mono text-[11px] uppercase tracking-wider text-muted-foreground sm:hidden">
+          {filteredPieces.length} {filteredPieces.length === 1 ? "piece" : "pieces"}
+        </p>
         {filteredPieces.length === 0 ? (
           <div className="py-24 text-center text-muted-foreground">
             <p className="text-display text-2xl text-foreground">No pieces match this filter.</p>
