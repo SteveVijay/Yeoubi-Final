@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1067" width="800" height="1067" fill="none">
+    <defs>
+      <!-- Subtle Transparent Spotlight Glow fading seamlessly into page background -->
+      <radialGradient id="rimLight_liquid-silver-choker_front" cx="50%" cy="46%" r="48%">
+        <stop offset="0%" stop-color="#3a3733" stop-opacity="0.45"/>
+        <stop offset="55%" stop-color="#242220" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#171615" stop-opacity="0"/>
+      </radialGradient>
+      
+      <!-- Liquid Chrome Metal Shading -->
+      <linearGradient id="metal_liquid_silver_choker_front" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="18%" stop-color="#e8e8e8"/>
+        <stop offset="38%" stop-color="#8c8c8c"/>
+        <stop offset="52%" stop-color="#2e2e2e"/>
+        <stop offset="70%" stop-color="#d6d6d6"/>
+        <stop offset="85%" stop-color="#a6a6a6"/>
+        <stop offset="100%" stop-color="#4a4a4a"/>
+      </linearGradient>
+
+      <!-- Spherical Lighting -->
+      <radialGradient id="sphereShading" cx="35%" cy="32%" r="65%">
+        <stop offset="0%" stop-color="#55534f"/>
+        <stop offset="45%" stop-color="#1f1e1c"/>
+        <stop offset="90%" stop-color="#0d0c0b"/>
+      </radialGradient>
+
+      <radialGradient id="specularReflect" cx="30%" cy="25%" r="35%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Soft Drop Shadows & Ambient Occlusion -->
+      <filter id="dropGlow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000000" flood-opacity="0.9"/>
+        <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#ffffff" flood-opacity="0.15"/>
+      </filter>
+    </defs>
+
+    <rect width="100%" height="100%" fill="url(#rimLight_liquid-silver-choker_front)"/>
+
+    <!-- Soft Floor Reflection / Contact Shadow -->
+    <ellipse cx="400" cy="580" rx="260" ry="70" fill="#060505" opacity="0.85" filter="blur(30px)"/>
+
+    <!-- 3D Studio Lit Product Silhouette -->
+    <g transform="translate(400, 480) scale(1.0)">
+      
+      <!-- Fluid Molten Silver Choker Contour -->
+      <path d="M-180 40 C-180 -120 180 -120 180 40 C140 10 100 -20 0 -20 C-100 -20 -140 10 -180 40 Z" 
+            fill="url(#metal_liquid_silver_choker_front)" filter="url(#dropGlow)" stroke="#ffffff" stroke-width="2" stroke-opacity="0.5"/>
+      <path d="M-120 -50 C-40 -85 40 -85 120 -50" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    
+    </g>
+  </svg>

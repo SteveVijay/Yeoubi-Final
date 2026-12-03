@@ -10,13 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccessoriesRouteImport } from './routes/accessories'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as OrderProcessRouteImport } from './routes/order-process'
 import { Route as PaymentRouteImport } from './routes/payment'
+import { Route as ScarvesRouteImport } from './routes/scarves'
 import { Route as ShippingReturnsRouteImport } from './routes/shipping-returns'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SizeChartRouteImport } from './routes/size-chart'
-import { Route as StockistsRouteImport } from './routes/stockists'
 import { Route as StudioRouteImport } from './routes/studio'
+import { Route as TeesRouteImport } from './routes/tees'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
@@ -24,6 +27,11 @@ import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessoriesRoute = AccessoriesRouteImport.update({
+  id: '/accessories',
+  path: '/accessories',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -41,9 +49,19 @@ const PaymentRoute = PaymentRouteImport.update({
   path: '/payment',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScarvesRoute = ScarvesRouteImport.update({
+  id: '/scarves',
+  path: '/scarves',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShippingReturnsRoute = ShippingReturnsRouteImport.update({
   id: '/shipping-returns',
   path: '/shipping-returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SizeChartRoute = SizeChartRouteImport.update({
@@ -51,14 +69,14 @@ const SizeChartRoute = SizeChartRouteImport.update({
   path: '/size-chart',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StockistsRoute = StockistsRouteImport.update({
-  id: '/stockists',
-  path: '/stockists',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const StudioRoute = StudioRouteImport.update({
   id: '/studio',
   path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeesRoute = TeesRouteImport.update({
+  id: '/tees',
+  path: '/tees',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalIndexRoute = JournalIndexRouteImport.update({
@@ -79,26 +97,32 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/accessories': typeof AccessoriesRoute
   '/contact': typeof ContactRoute
   '/order-process': typeof OrderProcessRoute
   '/payment': typeof PaymentRoute
+  '/scarves': typeof ScarvesRoute
   '/shipping-returns': typeof ShippingReturnsRoute
+  '/shop': typeof ShopRoute
   '/size-chart': typeof SizeChartRoute
-  '/stockists': typeof StockistsRoute
   '/studio': typeof StudioRoute
+  '/tees': typeof TeesRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/journal/': typeof JournalIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/accessories': typeof AccessoriesRoute
   '/contact': typeof ContactRoute
   '/order-process': typeof OrderProcessRoute
   '/payment': typeof PaymentRoute
+  '/scarves': typeof ScarvesRoute
   '/shipping-returns': typeof ShippingReturnsRoute
+  '/shop': typeof ShopRoute
   '/size-chart': typeof SizeChartRoute
-  '/stockists': typeof StockistsRoute
   '/studio': typeof StudioRoute
+  '/tees': typeof TeesRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/journal': typeof JournalIndexRoute
@@ -106,13 +130,16 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/accessories': typeof AccessoriesRoute
   '/contact': typeof ContactRoute
   '/order-process': typeof OrderProcessRoute
   '/payment': typeof PaymentRoute
+  '/scarves': typeof ScarvesRoute
   '/shipping-returns': typeof ShippingReturnsRoute
+  '/shop': typeof ShopRoute
   '/size-chart': typeof SizeChartRoute
-  '/stockists': typeof StockistsRoute
   '/studio': typeof StudioRoute
+  '/tees': typeof TeesRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/journal/': typeof JournalIndexRoute
@@ -121,39 +148,48 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/accessories'
     | '/contact'
     | '/order-process'
     | '/payment'
+    | '/scarves'
     | '/shipping-returns'
+    | '/shop'
     | '/size-chart'
-    | '/stockists'
     | '/studio'
+    | '/tees'
     | '/journal/$slug'
     | '/product/$slug'
     | '/journal/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/accessories'
     | '/contact'
     | '/order-process'
     | '/payment'
+    | '/scarves'
     | '/shipping-returns'
+    | '/shop'
     | '/size-chart'
-    | '/stockists'
     | '/studio'
+    | '/tees'
     | '/journal/$slug'
     | '/product/$slug'
     | '/journal'
   id:
     | '__root__'
     | '/'
+    | '/accessories'
     | '/contact'
     | '/order-process'
     | '/payment'
+    | '/scarves'
     | '/shipping-returns'
+    | '/shop'
     | '/size-chart'
-    | '/stockists'
     | '/studio'
+    | '/tees'
     | '/journal/$slug'
     | '/product/$slug'
     | '/journal/'
@@ -161,13 +197,16 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccessoriesRoute: typeof AccessoriesRoute
   ContactRoute: typeof ContactRoute
   OrderProcessRoute: typeof OrderProcessRoute
   PaymentRoute: typeof PaymentRoute
+  ScarvesRoute: typeof ScarvesRoute
   ShippingReturnsRoute: typeof ShippingReturnsRoute
+  ShopRoute: typeof ShopRoute
   SizeChartRoute: typeof SizeChartRoute
-  StockistsRoute: typeof StockistsRoute
   StudioRoute: typeof StudioRoute
+  TeesRoute: typeof TeesRoute
   JournalSlugRoute: typeof JournalSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
   JournalIndexRoute: typeof JournalIndexRoute
@@ -180,6 +219,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accessories': {
+      id: '/accessories'
+      path: '/accessories'
+      fullPath: '/accessories'
+      preLoaderRoute: typeof AccessoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -203,11 +249,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaymentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/scarves': {
+      id: '/scarves'
+      path: '/scarves'
+      fullPath: '/scarves'
+      preLoaderRoute: typeof ScarvesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shipping-returns': {
       id: '/shipping-returns'
       path: '/shipping-returns'
       fullPath: '/shipping-returns'
       preLoaderRoute: typeof ShippingReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/size-chart': {
@@ -217,18 +277,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SizeChartRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/stockists': {
-      id: '/stockists'
-      path: '/stockists'
-      fullPath: '/stockists'
-      preLoaderRoute: typeof StockistsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/studio': {
       id: '/studio'
       path: '/studio'
       fullPath: '/studio'
       preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tees': {
+      id: '/tees'
+      path: '/tees'
+      fullPath: '/tees'
+      preLoaderRoute: typeof TeesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal/': {
@@ -257,13 +317,16 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccessoriesRoute: AccessoriesRoute,
   ContactRoute: ContactRoute,
   OrderProcessRoute: OrderProcessRoute,
   PaymentRoute: PaymentRoute,
+  ScarvesRoute: ScarvesRoute,
   ShippingReturnsRoute: ShippingReturnsRoute,
+  ShopRoute: ShopRoute,
   SizeChartRoute: SizeChartRoute,
-  StockistsRoute: StockistsRoute,
   StudioRoute: StudioRoute,
+  TeesRoute: TeesRoute,
   JournalSlugRoute: JournalSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
   JournalIndexRoute: JournalIndexRoute,

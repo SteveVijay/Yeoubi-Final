@@ -1,11 +1,13 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "motion/react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { motion, useReducedMotion, useScroll, useTransform, useSpring } from "motion/react";
+import { useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { Reveal, SplitWords } from "@/components/site/motion-bits";
 import { PageShell } from "@/components/site/page-shell";
 import { Preloader } from "@/components/site/preloader";
+import { HorizontalCollection } from "@/components/site/horizontal-collection";
+import { DropCountdown } from "@/components/site/drop-countdown";
 import {
   Dialog,
   DialogContent,
@@ -18,10 +20,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 import heroAsset from "../assets/file_00000000797c71fb9635a0cb22a3665b (1).webp";
+import heroSkyBg from "@/assets/hero-sky-bg.jpg";
+import heroLeftFigure from "@/assets/hero-left-figure.png";
+import heroRightFigure from "@/assets/hero-right-figure.png";
 import manifestoBg from "@/assets/manifesto-bg.jpg";
 import look5 from "@/assets/look-05.webp";
 import { PAGES_SEO } from "@/config/seo-content";
-import { pieces, type Piece } from "@/data/pieces";
+import { CHRISTMAS_MODE, WINTER_DISCOUNT_PERCENT, WINTER_PROMO_CODE } from "@/config/site";
+import { pieces } from "@/data/pieces";
 import { subscribeToDropList } from "@/lib/firebase";
 import { scrollToId } from "@/lib/scroll";
 
@@ -36,6 +42,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: PAGES_SEO.home.title },
       { name: "twitter:description", content: PAGES_SEO.home.description },
     ],
+    links: [{ rel: "canonical", href: "https://yeoubi.in" }],
   }),
   component: Index,
 });
@@ -105,10 +112,16 @@ function NewsletterDialog({
   );
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero (Exact 1:1 match to original design reference) ---------- */
 
 function Hero() {
   const ref = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [isFirstLoad] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return !(window as Window & { __yeoubiLoaded?: boolean }).__yeoubiLoaded;
+  });
+
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 
   const smoothProgress = useSpring(scrollYProgress, {
@@ -120,33 +133,99 @@ function Hero() {
   const y = useTransform(smoothProgress, [0, 1], ["0%", "4%"]);
   const scale = useTransform(smoothProgress, [0, 1], [1, 1.04]);
 
+  const enterDelay = isFirstLoad ? 1.75 : 0.15;
+  const enterDuration = isFirstLoad ? 1.85 : 1.35;
+  const settleDelay = enterDelay + enterDuration - 0.35;
+
   return (
     <section ref={ref} className="grain relative min-h-[100svh] flex flex-col w-full overflow-hidden bg-background">
       <motion.div
         style={{ y, scale, transformOrigin: "center center" }}
         className="absolute inset-0 will-change-transform transform-gpu"
       >
-        <img
-          src={heroAsset}
-          alt="Yeoubi campaign"
-          className="h-full w-full object-cover object-[20%_center] md:object-center"
-          width={1920}
-          height={1200}
-        />
+        {prefersReducedMotion ? (
+          <img
+            src={heroAsset}
+            alt="Yeoubi campaign"
+            className="h-full w-full object-cover object-[20%_35%] md:object-[center_32%]"
+            width={1920}
+            height={1200}
+          />
+        ) : (
+          <>
+            {/* 1. Clean landscape/sky field plate behind both entering figures */}
+            <img
+              src={heroSkyBg}
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-cover object-[20%_35%] md:object-[center_32%]"
+              width={1920}
+              height={1200}
+            />
+
+            {/* 2. Left figure gliding in from outside the left edge */}
+            <motion.img
+              src={heroLeftFigure}
+              alt=""
+              aria-hidden="true"
+              initial={{ x: "-46%", y: "-3%", scale: 0.96, opacity: 0.6 }}
+              animate={{ x: "0%", y: "0%", scale: 1, opacity: 1 }}
+              transition={{
+                duration: enterDuration,
+                delay: enterDelay,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[20%_35%] md:object-[center_32%] will-change-transform transform-gpu"
+              width={1920}
+              height={1200}
+            />
+
+            {/* 3. Right figure gliding in from outside the right edge */}
+            <motion.img
+              src={heroRightFigure}
+              alt=""
+              aria-hidden="true"
+              initial={{ x: "54%", y: "-3%", scale: 0.96, opacity: 0.6 }}
+              animate={{ x: "0%", y: "0%", scale: 1, opacity: 1 }}
+              transition={{
+                duration: enterDuration,
+                delay: enterDelay + 0.08,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[20%_35%] md:object-[center_32%] will-change-transform transform-gpu"
+              width={1920}
+              height={1200}
+            />
+
+            {/* 4. Seamless lock-in fade onto the exact unaltered OG hero painting */}
+            <motion.img
+              src={heroAsset}
+              alt="Yeoubi campaign"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.65, delay: settleDelay, ease: "easeOut" }}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[20%_35%] md:object-[center_32%]"
+              width={1920}
+              height={1200}
+            />
+          </>
+        )}
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background/80" />
       </motion.div>
 
-      <div className="relative z-10 flex flex-1 flex-col justify-between px-6 pb-12 pt-20 sm:pt-24 md:pt-24 md:pb-16">
+      <div className="relative z-10 flex flex-1 flex-col justify-between px-4 pb-8 pt-20 sm:px-6 sm:pb-12 sm:pt-28 md:pt-28 md:pb-16">
         <div className="flex items-start justify-between">
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 2.2 }}
-            className="flex items-center gap-2 rounded-full border border-white/15 bg-background/40 px-3.5 py-1.5 backdrop-blur-md"
+            className="mt-1 flex items-center gap-2 rounded-full border border-white/15 bg-background/40 px-3 py-1 sm:px-3.5 sm:py-1.5 backdrop-blur-md max-w-full"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-            <span className="label text-[10px] tracking-widest text-white/90">
-              DRP'01–02 · Heated Drop · 2026
+            <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse shrink-0" />
+            <span className="label text-[9.5px] sm:text-[10px] tracking-[0.14em] sm:tracking-widest text-white/90 truncate">
+              {CHRISTMAS_MODE
+                ? "✦ IT'S TIMEEEEEEEEEEE · 2026"
+                : "DRP'01–02 · HEATED DROP · 2026"}
             </span>
           </motion.div>
           <motion.p
@@ -155,13 +234,13 @@ function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 2.4 }}
           >
-            Heated tees &amp; satin scarves. <br />
-            Cut for everyone.
+            HEATED TEES &amp; SATIN SCARVES. <br />
+            CUT FOR EVERYONE.
           </motion.p>
         </div>
 
         <div>
-          <h1 className="text-display font-medium md:font-semibold text-[12vw] sm:text-[13vw] md:text-[11vw] lg:text-[10.5vw] leading-[0.92] tracking-tight pt-1 pb-4 md:pb-6 overflow-visible">
+          <h1 className="text-display font-medium md:font-semibold text-[13vw] sm:text-[13vw] md:text-[11vw] lg:text-[10.5vw] leading-[0.92] tracking-tight pt-1 pb-3 sm:pb-4 md:pb-6 overflow-visible">
             <SplitWords text="Quiet" />
             <br />
             <span className="inline-block italic text-accent drop-shadow-sm">
@@ -172,27 +251,27 @@ function Hero() {
             <SplitWords text="people." />
           </h1>
           <motion.div
-            className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mt-10"
+            className="mt-4 sm:mt-6 flex flex-col gap-3 sm:gap-4 sm:flex-row sm:items-end sm:justify-between md:mt-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 2.6 }}
           >
             <button
               type="button"
-              onClick={() => scrollToId("collection")}
-              className="group flex flex-wrap items-center gap-6 text-left transition-colors"
+              onClick={() => scrollToId("tees")}
+              className="group flex flex-wrap items-center gap-3.5 sm:gap-6 text-left transition-colors"
             >
-              <span className="label flex items-center gap-1.5 rounded-full border border-white/20 bg-background/50 px-3.5 py-1.5 backdrop-blur-md text-white group-hover:border-accent group-hover:text-accent transition-all">
-                <span>Explore Drops</span>
+              <span className="label flex items-center gap-1.5 rounded-full border border-white/20 bg-background/50 px-3.5 py-2 sm:py-1.5 backdrop-blur-md text-white group-hover:border-accent group-hover:text-accent transition-all">
+                <span>EXPLORE DROPS</span>
                 <span className="inline-block transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
               </span>
-              <span className="label font-mono text-[11px] leading-snug text-white/80 group-hover:text-white transition-colors">
-                Streetwear built <br className="hidden sm:inline" /> for the long walk home.
+              <span className="label font-mono text-[10px] sm:text-[11px] leading-snug text-white/80 group-hover:text-white transition-colors">
+                STREETWEAR BUILT <br className="hidden sm:inline" /> FOR THE LONG WALK HOME.
               </span>
             </button>
             <div className="flex items-center gap-2">
               <span className="label font-mono text-[10px] text-muted-foreground">
-                (Drop 01 &amp; 02 · {pieces.length} pieces)
+                (DROP 01 &amp; 02 · 11 PIECES)
               </span>
             </div>
           </motion.div>
@@ -203,32 +282,54 @@ function Hero() {
 }
 
 /* ---------- marquee ---------- */
+
 function Marquee() {
-  const line = [
-    "Drop 02 Live",
-    "·",
-    "Satin Scarves",
-    "·",
-    "240 GSM Cotton",
-    "·",
-    "Yeoubi Originals",
-    "·",
-    "Unisex",
-    "·",
-    "여우비",
-    "·",
-  ];
+  const line = CHRISTMAS_MODE
+    ? [
+        "December Edit",
+        "✦",
+        `Winter ${WINTER_DISCOUNT_PERCENT}% Off · ${WINTER_PROMO_CODE}`,
+        "·",
+        "Drop 02 Live",
+        "·",
+        "Satin Scarves",
+        "·",
+        "240 GSM Cotton",
+        "·",
+        "Yeoubi Originals",
+        "·",
+        "Accessories",
+        "·",
+      ]
+    : [
+        "Drop 02 Live",
+        "·",
+        "Satin Scarves",
+        "·",
+        "240 GSM Cotton",
+        "·",
+        "Yeoubi Originals",
+        "·",
+        "Unisex",
+        "·",
+        "Accessories",
+        "·",
+        "여우비",
+        "·",
+      ];
   const items = Array.from({ length: 4 }).flatMap(() => line);
 
   return (
-    <section className="border-y border-border/80 bg-surface/30 py-5 md:py-6 overflow-hidden backdrop-blur-sm select-none">
+    <section className="border-y border-border/80 bg-surface/30 py-2.5 sm:py-3.5 md:py-6 overflow-hidden backdrop-blur-sm select-none">
       <div className="flex w-max hover:[animation-play-state:paused]">
         <div className="flex shrink-0 items-center whitespace-nowrap animate-marquee will-change-transform">
           {items.map((w, i) => (
             <span
               key={`t1-${i}`}
-              className={`text-display text-[3.2rem] md:text-7xl lg:text-[5.2rem] leading-none px-6 md:px-8 ${
-                w === "여우비" || w === "Drop 02 Live" ? "italic text-accent drop-shadow-sm" : "text-foreground/90"
+              className={`text-display text-[1.45rem] sm:text-[1.85rem] md:text-7xl lg:text-[5.2rem] leading-none px-3.5 sm:px-4 md:px-8 ${
+                w === "여우비" || w === "Yeoubi Originals" || w === "December Edit"
+                  ? "italic text-accent drop-shadow-sm"
+                  : "text-foreground/90"
               }`}
             >
               {w}
@@ -239,8 +340,10 @@ function Marquee() {
           {items.map((w, i) => (
             <span
               key={`t2-${i}`}
-              className={`text-display text-[3.2rem] md:text-7xl lg:text-[5.2rem] leading-none px-6 md:px-8 ${
-                w === "여우비" || w === "Drop 02 Live" ? "italic text-accent drop-shadow-sm" : "text-foreground/90"
+              className={`text-display text-[1.45rem] sm:text-[1.85rem] md:text-7xl lg:text-[5.2rem] leading-none px-3.5 sm:px-4 md:px-8 ${
+                w === "여우비" || w === "Yeoubi Originals" || w === "December Edit"
+                  ? "italic text-accent drop-shadow-sm"
+                  : "text-foreground/90"
               }`}
             >
               {w}
@@ -252,7 +355,7 @@ function Marquee() {
   );
 }
 
-/* ---------- manifesto ---------- */
+/* ---------- manifesto (Exact original copy, locked) ---------- */
 
 function ManifestoWord({
   word,
@@ -294,7 +397,7 @@ function Manifesto() {
   });
 
   const bgY = useTransform(smoothProgress, [0, 1], ["-4%", "4%"]);
-  const bgScale = useTransform(smoothProgress, [0, 1], [1.02, 1.08]);
+  const bgScale = useTransform(smoothProgress, [0, 1], [1, 1.02]);
 
   const line1 = "We make one thing at a time. We make art speak — cut".split(" ");
   const line2 = "once, refined ten times, then left alone. Yeoubi is a Korean".split(" ");
@@ -308,7 +411,6 @@ function Manifesto() {
 
   return (
     <section id="manifesto" ref={ref} className="relative overflow-hidden px-6 py-20 sm:py-28 md:py-36 bg-background">
-      {/* Background Renaissance Landscape Artwork (without figures) */}
       <motion.div
         style={{ y: bgY, scale: bgScale }}
         className="absolute inset-0 pointer-events-none will-change-transform transform-gpu"
@@ -319,7 +421,6 @@ function Manifesto() {
           className="h-full w-full object-cover object-[center_35%]"
           loading="lazy"
         />
-        {/* Layered cinematic overlays for contrast and smooth seamless edge blending */}
         <div className="absolute inset-0 bg-background/55 md:bg-background/45" />
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/40 to-background/60" />
@@ -328,7 +429,7 @@ function Manifesto() {
       <div className="relative z-10 w-full">
         <p className="label mb-6 md:mb-10 text-accent">(02) — Manifesto</p>
         <p className="text-display text-[2.2rem] leading-[1.2] sm:text-[3.1rem] sm:leading-[1.15] md:text-[3.85vw] lg:text-[3.95vw] md:leading-[1.1] max-w-none text-left drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
-          <span className="block">
+          <span className="inline md:block">
             {line1.map((w) => {
               const idx = currentIndex++;
               return (
@@ -342,7 +443,7 @@ function Manifesto() {
               );
             })}
           </span>
-          <span className="block">
+          <span className="inline md:block">
             {line2.map((w) => {
               const idx = currentIndex++;
               return (
@@ -356,7 +457,7 @@ function Manifesto() {
               );
             })}
           </span>
-          <span className="block">
+          <span className="inline md:block">
             {line3.map((w) => {
               const idx = currentIndex++;
               return (
@@ -370,7 +471,7 @@ function Manifesto() {
               );
             })}
           </span>
-          <span className="block">
+          <span className="inline md:block">
             {line4.map((w) => {
               const idx = currentIndex++;
               return (
@@ -385,204 +486,6 @@ function Manifesto() {
             })}
           </span>
         </p>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- collection grid ---------- */
-
-type FilterTab = "all" | "drop-02" | "drop-01" | "scarves" | "tees";
-
-function Collection({ onOpenDrop }: { onOpenDrop: () => void }) {
-  const [activeTab, setActiveTab] = useState<FilterTab>("all");
-
-  const filteredPieces = pieces.filter((p) => {
-    if (activeTab === "all") return true;
-    if (activeTab === "drop-02") return p.drop === "drop-02";
-    if (activeTab === "drop-01") return p.drop === "drop-01";
-    if (activeTab === "scarves") return p.category === "scarves";
-    if (activeTab === "tees") return p.category === "tees";
-    return true;
-  });
-
-  const drop2Count = pieces.filter((p) => p.drop === "drop-02").length;
-  const drop1Count = pieces.filter((p) => p.drop === "drop-01").length;
-  const scarfCount = pieces.filter((p) => p.category === "scarves").length;
-  const teeCount = pieces.filter((p) => p.category === "tees").length;
-
-  return (
-    <section id="collection" className="px-6 py-12 md:py-20">
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-10">
-        <div>
-          <p className="label text-accent">(01) — The Drops</p>
-          <h2 className="text-display mt-3 text-4xl sm:text-5xl md:text-7xl">
-            {activeTab === "drop-02"
-              ? "Drop 02."
-              : activeTab === "drop-01"
-                ? "Yeoubi Originals."
-                : activeTab === "scarves"
-                  ? "Satin Scarves."
-                  : activeTab === "tees"
-                    ? "Streetwear Tees."
-                    : "The Pieces."}
-          </h2>
-        </div>
-        <button
-          type="button"
-          onClick={onOpenDrop}
-          className="label border-b border-foreground pb-1 hover:text-accent self-start sm:self-auto transition-colors"
-        >
-          → Drop notification list
-        </button>
-      </div>
-
-      {/* Filter Tabs Bar */}
-      <div className="mb-10 flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap border-b border-border/60 pb-3 -mx-6 px-6 sm:mx-0 sm:px-0">
-        <button
-          type="button"
-          onClick={() => setActiveTab("all")}
-          className={`label font-mono text-xs px-3.5 py-1.5 rounded-full transition-all shrink-0 whitespace-nowrap ${
-            activeTab === "all"
-              ? "bg-foreground text-background font-bold shadow"
-              : "bg-surface text-muted-foreground hover:text-foreground border border-border/50"
-          }`}
-        >
-          All Pieces ({pieces.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("drop-02")}
-          className={`label font-mono text-xs px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
-            activeTab === "drop-02"
-              ? "bg-accent text-background font-bold shadow"
-              : "bg-surface text-accent hover:text-accent/80 border border-accent/40"
-          }`}
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
-          Drop 02 · Heated Drop ({drop2Count})
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("drop-01")}
-          className={`label font-mono text-xs px-3.5 py-1.5 rounded-full transition-all shrink-0 whitespace-nowrap ${
-            activeTab === "drop-01"
-              ? "bg-foreground text-background font-bold shadow"
-              : "bg-surface text-muted-foreground hover:text-foreground border border-border/50"
-          }`}
-        >
-          Yeoubi Originals · Drop 01 ({drop1Count})
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("scarves")}
-          className={`label font-mono text-xs px-3.5 py-1.5 rounded-full transition-all shrink-0 whitespace-nowrap ${
-            activeTab === "scarves"
-              ? "bg-foreground text-background font-bold shadow"
-              : "bg-surface text-muted-foreground hover:text-foreground border border-border/50"
-          }`}
-        >
-          Satin Scarves ({scarfCount})
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("tees")}
-          className={`label font-mono text-xs px-3.5 py-1.5 rounded-full transition-all shrink-0 whitespace-nowrap ${
-            activeTab === "tees"
-              ? "bg-foreground text-background font-bold shadow"
-              : "bg-surface text-muted-foreground hover:text-foreground border border-border/50"
-          }`}
-        >
-          Tees ({teeCount})
-        </button>
-      </div>
-
-      {/* Responsive Grid */}
-      <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-x-6 md:gap-y-14">
-        {filteredPieces.map((p, i) => (
-          <Reveal key={p.slug} delay={i * 0.05}>
-            <Link
-              to="/product/$slug"
-              params={{ slug: p.slug }}
-              className="group block w-full text-left"
-            >
-              {/* Product Tile Container */}
-              <div className="relative overflow-hidden rounded-md bg-black aspect-[3/4] transition-all duration-500 group-hover:shadow-xl">
-                {/* Badge overlays */}
-                <div className="absolute top-3 left-3 right-3 z-10 flex justify-between items-start gap-2 pointer-events-none">
-                  <span className="label font-mono text-[9px] px-2 py-0.5 rounded bg-background/85 text-foreground backdrop-blur-md border border-border/50 max-w-[75%] break-words">
-                    {p.category === "scarves" ? "Poly-Woven Satin · 2 Sizes" : `${p.gsm || 240} GSM · ${p.drop === "drop-02" ? "Oversize Fit" : "Boxy Fit"}`}
-                  </span>
-                  <span
-                    className={`label font-mono text-[9px] px-2 py-0.5 rounded backdrop-blur-md shrink-0 ${
-                      p.drop === "drop-02"
-                        ? "bg-accent text-background font-bold"
-                        : "bg-background/80 text-muted-foreground border border-border/40"
-                    }`}
-                  >
-                    {p.drop === "drop-02" ? "Drop 02" : "Originals"}
-                  </span>
-                </div>
-
-                {/* Image Wrapper for consistent sizing */}
-                <div className="absolute inset-0 p-6">
-                  <div className="relative w-full h-full transition-transform duration-700 ease-out group-hover:scale-105">
-                    {/* front image */}
-                    <img
-                      src={p.img}
-                      alt={p.name}
-                      className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ease-out ${p.imageClass || ""} ${
-                        p.imgBack ? "group-hover:opacity-0" : ""
-                      }`}
-                      width={900}
-                      height={1200}
-                      loading="lazy"
-                    />
-                    {/* back image (cross-fade on hover) */}
-                    {p.imgBack && (
-                      <img
-                        src={p.imgBack}
-                        alt={`${p.name} — back`}
-                        className={`absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-700 ease-out group-hover:opacity-100 ${p.imageClassBack || p.imageClass || ""}`}
-                        loading="lazy"
-                      />
-                    )}
-                  </div>
-                </div>
-
-                {/* Hover CTA overlay button */}
-                <div className="absolute bottom-3 inset-x-3 z-10 opacity-0 transform translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-                  <div className="w-full text-center py-2 bg-white text-black rounded text-[11px] font-mono uppercase tracking-wider font-bold shadow-md">
-                    View Piece →
-                  </div>
-                </div>
-              </div>
-
-              {/* Product Meta */}
-              <div className="mt-4 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <p className="label font-mono text-xs text-muted-foreground">
-                    {p.code}
-                  </p>
-                  <span className="label font-mono text-[10px] text-accent">
-                    {p.drop === "drop-02" ? "Heated Drop" : "Chapter 01"}
-                  </span>
-                </div>
-                <h3 className="text-display text-xl md:text-2xl italic text-foreground leading-snug group-hover:text-accent transition-colors">
-                  {p.name}
-                </h3>
-                <div className="flex items-baseline gap-2 pt-0.5">
-                  <span className="font-mono text-base font-medium text-foreground">{p.price}</span>
-                  {p.originalPrice && (
-                    <span className="font-mono text-xs sm:text-sm text-muted-foreground line-through">
-                      {p.originalPrice}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </Link>
-          </Reveal>
-        ))}
       </div>
     </section>
   );
@@ -635,15 +538,60 @@ function Editorial({ onOpenDrop }: { onOpenDrop: () => void }) {
 function Index() {
   const [dropOpen, setDropOpen] = useState(false);
 
+  const teePieces = pieces.filter((p) => p.category === "tees");
+  const scarfPieces = pieces.filter((p) => p.category === "scarves");
+  const accessoryPieces = pieces.filter((p) => p.category === "accessories");
+
   return (
     <PageShell navVariant="overlay">
       <Preloader />
-      <main className="relative overflow-hidden">
+      <main className="relative overflow-x-clip">
+        {/* 1. Exact 1:1 Reference Hero */}
         <Hero />
+
+        {/* 2. Marquee Ticker */}
         <Marquee />
-        <Collection onOpenDrop={() => setDropOpen(true)} />
+
+        {/* 3. Horizontal Moving Collection: The Tees (Street Heat) */}
+        <HorizontalCollection
+          id="tees"
+          tag="(01) — Street Heat"
+          title="Street Heat Tees."
+          description="Heavyweight 240 GSM combed ring-spun cotton. Custom boxy & oversized cuts engineered for everyday wear."
+          viewAllLink={{ to: "/tees", text: "View All Tees" }}
+          pieces={teePieces}
+        />
+
+        {/* 4. Horizontal Moving Collection: Satin Scarves */}
+        <HorizontalCollection
+          id="scarves"
+          tag="(02) — Liquid Satin"
+          title="Satin Scarves."
+          description="Poly-woven silk-finish satin scarves. Wear on head, neck, waist, or bag."
+          viewAllLink={{ to: "/scarves", text: "View All Scarves" }}
+          pieces={scarfPieces}
+        />
+
+        {/* 5. Horizontal Moving Collection: The Accessories */}
+        <HorizontalCollection
+          id="accessories"
+          tag="(03) — Drop 03 Hardware"
+          title="The Accessories."
+          description="Cyber-gothic 316L stainless steel & liquid chrome. Ear cuffs, waist chains, rings, and talismans."
+          viewAllLink={{ to: "/accessories", text: "Explore All Accessories" }}
+          pieces={accessoryPieces}
+        />
+
+        {/* 6. Manifesto (Locked, untouched copy) */}
         <Manifesto />
+
+        {/* 7. Editorial Section */}
         <Editorial onOpenDrop={() => setDropOpen(true)} />
+
+        {/* 9. Countdown at the Very Bottom of Homepage Only */}
+        <section id="countdown" className="px-4 sm:px-6 py-12 md:py-16 border-t border-border/60 max-w-6xl mx-auto">
+          <DropCountdown />
+        </section>
       </main>
 
       <NewsletterDialog open={dropOpen} onOpenChange={setDropOpen} />

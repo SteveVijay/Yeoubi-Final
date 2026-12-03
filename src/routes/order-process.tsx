@@ -16,6 +16,7 @@ export const Route = createFileRoute("/order-process")({
       { name: "twitter:title", content: PAGES_SEO.orderProcess.title },
       { name: "twitter:description", content: PAGES_SEO.orderProcess.description },
     ],
+    links: [{ rel: "canonical", href: "https://yeoubi.in/order-process" }],
   }),
   component: OrderProcessPage,
 });
@@ -23,61 +24,62 @@ export const Route = createFileRoute("/order-process")({
 const steps = [
   {
     n: "01",
-    title: "Size confirmation",
-    body: "Pick a piece, choose your size using our size chart, then DM us on Instagram with the item, size, and your shipping location — within India or international.",
+    title: "Select your piece & variant",
+    body: "Browse through Drop 01 & Drop 02 garments or Drop 03 hardware accessories. Check measurements using our Fit Guide and add pieces to your bag.",
   },
   {
     n: "02",
-    title: "Payment",
-    body: "We confirm availability and send you our UPI / bank transfer details in DM. Orders are prepaid only — your order is confirmed once payment is received.",
+    title: "Prepaid checkout (Instant UPI or Instagram DM)",
+    body: "Pay directly online with UPI (GPay, PhonePe, Paytm, CRED), Debit/Credit Cards, or Netbanking via Razorpay. Alternatively, choose 'Order via Instagram DM' to confirm stock manually with our studio team.",
   },
   {
     n: "03",
-    title: "Dispatch",
-    body: "Your order is packed and dispatched within one week of payment confirmation.",
+    title: "Order verification & ID generated",
+    body: "Your order is assigned a unique tracking number (e.g. YB-2026-XXXX). All orders are 100% prepaid — no cash on delivery is accepted.",
   },
   {
     n: "04",
-    title: "Tracking",
-    body: "Once dispatched, we share and update your tracking link through our Instagram Stories — keep an eye on @yeoubi.inc.",
+    title: "Studio inspection & dispatch",
+    body: "Every tee, scarf, and metal hardware piece is hand-checked for defects and packed in our studio in Kerala within 7 days of payment.",
   },
   {
     n: "05",
-    title: "Delivery",
-    body: "Delivery takes up to one week after dispatch. If anything arrives defective or incorrect, we replace it at no extra cost — just send unboxing video proof.",
+    title: "Doorstep delivery & defect protection",
+    body: "Delivery arrives within 1 week of courier dispatch. Record a continuous unboxing video when opening your package to qualify for our free defect replacement guarantee.",
   },
 ];
 
 function OrderProcessPage() {
   return (
     <PageShell>
-      <section className="px-6 pb-16 pt-32 md:pb-20 md:pt-40">
-        <p className="label">(08) — Trust &amp; credibility</p>
-        <h1 className="text-display mt-4 text-5xl md:text-7xl">How ordering works.</h1>
-        <p className="mt-6 max-w-lg text-muted-foreground">
-          Yeoubi orders are placed through Instagram DM, not a checkout cart. Here's exactly what
-          happens from the moment you message us to the moment your piece arrives.
+      <section className="px-6 pb-16 pt-32 md:pb-20 md:pt-40 max-w-5xl mx-auto">
+        <p className="label font-mono uppercase tracking-widest text-accent">(08) — Fulfillment Protocol</p>
+        <h1 className="text-display mt-4 text-5xl md:text-7xl italic">How ordering works.</h1>
+        <p className="mt-6 max-w-lg text-muted-foreground leading-relaxed">
+          From the moment you checkout online or DM us to the moment your package reaches your hands.
         </p>
       </section>
 
-      <section className="px-6 pb-24 md:pb-32">
+      <section className="px-6 pb-24 md:pb-32 max-w-5xl mx-auto">
         <div className="space-y-0 divide-y divide-border border-y border-border">
           {steps.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.05}>
               <div className="grid grid-cols-[2.5rem_1fr] gap-3 py-6 md:grid-cols-[6rem_1fr] md:gap-6 md:py-10">
-                <p className="text-display text-2xl italic text-muted-foreground md:text-5xl">
+                <p className="text-display text-2xl italic text-accent md:text-5xl">
                   {s.n}
                 </p>
                 <div>
                   <h2 className="text-display text-2xl md:text-3xl">{s.title}</h2>
-                  <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{s.body}</p>
+                  <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground text-sm font-mono">
+                    {s.body}
+                  </p>
                 </div>
               </div>
             </Reveal>
           ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
+        <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs">
           <a
             href={INSTAGRAM_URL}
             target="_blank"

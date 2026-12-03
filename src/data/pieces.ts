@@ -7,7 +7,7 @@ import ringerBack from "@/assets/1000821422.webp";
 import archiveFront from "@/assets/1000821428.webp";
 import archiveBack from "@/assets/1000821421.webp";
 
-// Drop 2 Assets
+// Drop 2 Clothing Assets
 import creatorPinkFront from "@/assets/drop2/creator-pink-front.webp";
 import creatorPinkBack from "@/assets/drop2/creator-pink-back.webp";
 
@@ -25,6 +25,38 @@ import algaeScarf from "@/assets/drop2/algae-scarf.webp";
 import leopardRosetteScarf from "@/assets/drop2/leopard-rosette-scarf.webp";
 import rainingCatsScarf from "@/assets/drop2/raining-cats-and-dogs-scarf.webp";
 
+// Drop 3 Accessories Assets
+import thornEarCuffFront from "@/assets/accessories/thorn-ear-cuff-front.jpg";
+import thornEarCuffAlt from "@/assets/accessories/thorn-ear-cuff-alt.svg";
+import cyberClawEarWrapFront from "@/assets/accessories/cyber-claw-ear-wrap-front.svg";
+import cyberClawEarWrapAlt from "@/assets/accessories/cyber-claw-ear-wrap-alt.svg";
+import barbedWaistChainFront from "@/assets/accessories/barbed-waist-chain-front.svg";
+import barbedWaistChainAlt from "@/assets/accessories/barbed-waist-chain-alt.svg";
+import industrialCurbWaistChainFront from "@/assets/accessories/industrial-curb-waist-chain-front.svg";
+import industrialCurbWaistChainAlt from "@/assets/accessories/industrial-curb-waist-chain-alt.svg";
+import daggerCharmFront from "@/assets/accessories/dagger-charm-front.svg";
+import daggerCharmAlt from "@/assets/accessories/dagger-charm-alt.svg";
+import eightballCharmFront from "@/assets/accessories/eightball-charm-front.svg";
+import eightballCharmAlt from "@/assets/accessories/eightball-charm-alt.svg";
+import spikedCrossWaistCharmFront from "@/assets/accessories/spiked-cross-waist-charm-front.jpg";
+import spikedCrossWaistCharmAlt from "@/assets/accessories/spiked-cross-waist-charm-alt.svg";
+import skullLockWaistCharmFront from "@/assets/accessories/skull-lock-waist-charm-front.svg";
+import skullLockWaistCharmAlt from "@/assets/accessories/skull-lock-waist-charm-alt.svg";
+import liquidSilverChokerFront from "@/assets/accessories/liquid-silver-choker-front.svg";
+import liquidSilverChokerAlt from "@/assets/accessories/liquid-silver-choker-alt.svg";
+import barbedRosaryChainFront from "@/assets/accessories/barbed-rosary-chain-front.svg";
+import barbedRosaryChainAlt from "@/assets/accessories/barbed-rosary-chain-alt.svg";
+import gothicCubanLinkFront from "@/assets/accessories/gothic-cuban-link-front.svg";
+import gothicCubanLinkAlt from "@/assets/accessories/gothic-cuban-link-alt.svg";
+import liquidTalonRingFront from "@/assets/accessories/liquid-talon-ring-front.jpg";
+import liquidTalonRingAlt from "@/assets/accessories/liquid-talon-ring-alt.svg";
+import brambleThornRingFront from "@/assets/accessories/bramble-thorn-ring-front.svg";
+import brambleThornRingAlt from "@/assets/accessories/bramble-thorn-ring-alt.svg";
+import spiderSignetRingFront from "@/assets/accessories/spider-signet-ring-front.svg";
+import spiderSignetRingAlt from "@/assets/accessories/spider-signet-ring-alt.svg";
+import vampireFangBandFront from "@/assets/accessories/vampire-fang-band-front.svg";
+import vampireFangBandAlt from "@/assets/accessories/vampire-fang-band-alt.svg";
+
 /** Available sizes across apparel pieces. */
 export const SIZES = ["XS", "S", "M", "L", "XL", "2XL"] as const;
 export type Size = (typeof SIZES)[number];
@@ -32,10 +64,32 @@ export type Size = (typeof SIZES)[number];
 export const SCARF_SIZES = ["55×55 cm", "80×80 cm"] as const;
 export type ScarfSize = (typeof SCARF_SIZES)[number];
 
-export type PieceCategory = "tees" | "scarves";
-export type DropChapter = "drop-01" | "drop-02";
+export type PieceCategory = "tees" | "scarves" | "accessories";
+export type AccessorySubCategory =
+  | "ear-cuffs"
+  | "waist-chains"
+  | "charms"
+  | "waist-charms"
+  | "necklaces"
+  | "rings";
+
+export type DropChapter = "drop-01" | "drop-02" | "drop-03";
+export type ProductStatus = "live" | "sold-out" | "coming-soon";
+
+export type VariantSpec = {
+  type: "size" | "length" | "pair_option" | "charm_set" | "ring_size";
+  label: string;
+  options: {
+    id: string;
+    label: string;
+    sublabel?: string;
+    priceDelta?: number;
+    inStock: boolean;
+  }[];
+};
 
 export type Piece = {
+  id: string;
   /** URL-safe identifier used for the dedicated product page: /product/$slug */
   slug: string;
   name: string;
@@ -45,32 +99,51 @@ export type Piece = {
   drop: DropChapter;
   dropLabel: string;
   category: PieceCategory;
+  subCategory?: AccessorySubCategory;
   /** Sale / current display price in INR */
   price: string;
   /** Original / MRP — shown struck-through alongside the sale price */
   originalPrice?: string;
+  /** Primary front / macro image */
   img: string;
-  /**
-   * Optional back-view photo.
-   */
+  /** Optional back / detail / on-body photo */
   imgBack?: string;
-  /** Custom Tailwind classes for the front image (e.g. scale-[1.2]) */
+  /** Gallery images array for deep inspection */
+  images?: string[];
+  /** Label for primary image view ("Front" or "Macro" or "Product") */
+  primaryImageLabel?: string;
+  /** Label for alternate image view ("Back" or "On-body" or "Detail") */
+  altImageLabel?: string;
+  /** Custom Tailwind classes for the front image */
   imageClass?: string;
-  /** Custom Tailwind classes for the back image (e.g. scale-[0.9]) */
+  /** Custom Tailwind classes for the back image */
   imageClassBack?: string;
   /** Tailwind aspect-ratio class */
   ratio: string;
   description: string;
   details: string[];
-  fabric: string;
+  fabric?: string;
+  material?: string;
+  finish?: string;
   designAndFeel?: string;
   quality?: string;
   gsm?: number;
   fit: string;
   washCare: string[];
   availableSizes: string[];
-  /** Per-size stock count. 0 = out of stock. */
+  /** Per-size / variant stock count. 0 = out of stock. */
   stock: Record<string, number>;
+  /** Overall product lifecycle status */
+  status: ProductStatus;
+  isUnisex: boolean;
+  featured?: boolean;
+  tags?: string[];
+  /** Cross-selling recommendation slugs */
+  wearItWith?: string[];
+  /** Variant specifications for interactive selectors */
+  variantSpec?: VariantSpec;
+  /** Bundle / Stack group id */
+  bundleGroup?: string;
 };
 
 /** A single item in the shopping bag. */
@@ -81,6 +154,8 @@ export type BagItem = {
   size: string;
   slug: string;
   img?: string;
+  category?: PieceCategory;
+  bundleDiscountApplied?: boolean;
 };
 
 export const pieces: Piece[] = [
@@ -88,6 +163,7 @@ export const pieces: Piece[] = [
   // DROP 02 (DRP'01-02) — TEES (Rs. 799)
   // ==========================================
   {
+    id: "creator-tee-pink",
     slug: "creator-tee-pink",
     name: "Creator Tee — Pink (CMIYGL)",
     code: "N°04",
@@ -98,31 +174,40 @@ export const pieces: Piece[] = [
     originalPrice: "Rs. 1,199.00",
     img: creatorPinkFront,
     imgBack: creatorPinkBack,
-    imageClass: "scale-[1.2]",
-    imageClassBack: "scale-[1.1]",
+    primaryImageLabel: "Front",
+    altImageLabel: "Back",
     ratio: "aspect-[3/4]",
     description:
-      "Tyler portrait on the chest with 'CALL ME IF YOU GET LOST' star graphic on the back. Heavyweight 240gsm cotton cut in an oversized drape.",
+      "A heavyweight 240 GSM pink tee carrying the bold, sun-drenched spirit of Call Me If You Get Lost. Tailored in an oversized streetwear silhouette with dropped shoulders and a heavy ribbed collar.",
     details: [
-      "240gsm ring-spun cotton",
-      "Oversized drop-shoulder fit",
-      "Tyler The Creator portrait front print",
-      "CALL ME IF YOU GET LOST star back print",
-      "Garment washed for soft vintage feel",
+      "Drop 02 · Heated Drop",
+      "Oversized boxy fit — dropped shoulders, relaxed chest",
+      "Back: typography inspired by Tyler, the Creator's CMIYGL era",
+      "Left-sleeve: signature Yeoubi 01 label in contrast white",
+      "Internal: printed care label, zero skin friction",
     ],
-    fabric: "100% ring-spun cotton",
+    fabric: "100% Super-Combed Ring-Spun Cotton · 240 GSM Heavyweight Terry Jersey",
+    designAndFeel:
+      "Substantial, dense hand-feel with a clean brushed drape. Pre-shrunk and bio-washed for ultimate softness.",
+    quality: "240 GSM heavyweight cotton. Double-needle stitch across hem, neck and cuff seams.",
     gsm: 240,
-    fit: "Oversized, drop-shoulder — true to size for signature oversized streetwear fit.",
+    fit: "Oversized Streetwear Fit. Dropped shoulders, wide chest, slightly cropped hem.",
     washCare: [
-      "Machine wash cold, inside out",
-      "Do not bleach",
-      "Tumble dry low or line dry",
-      "Warm iron only if needed, avoid the print",
+      "Machine wash cold (30°C or below), gentle cycle",
+      "Wash inside out with similar darks",
+      "Dry in shade, lay flat — do not tumble dry",
+      "Warm iron on reverse only — never iron directly over prints",
     ],
     availableSizes: ["XS", "S", "M", "L", "XL", "2XL"],
-    stock: { XS: 3, S: 5, M: 6, L: 4, XL: 2, "2XL": 2 },
+    stock: { XS: 4, S: 8, M: 12, L: 9, XL: 6, "2XL": 2 },
+    status: "live",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 02", "Tee", "Heavyweight", "Oversized"],
+    wearItWith: ["algae-scarf", "thorn-ear-cuff", "barbed-waist-chain"],
   },
   {
+    id: "creator-tee-blue",
     slug: "creator-tee-blue",
     name: "Creator Tee — Sky Blue",
     code: "N°05",
@@ -133,28 +218,36 @@ export const pieces: Piece[] = [
     originalPrice: "Rs. 1,199.00",
     img: creatorBlueFront,
     imgBack: creatorBlueBack,
+    primaryImageLabel: "Front",
+    altImageLabel: "Back",
     ratio: "aspect-[3/4]",
     description:
-      "Minimalist 'Y' chest logo with 'dress well stay weird make art confuse people' manifesto typography across the back. Cut from 240gsm sky blue cotton.",
+      "A calming yet striking sky-blue 240 GSM tee. Part of Drop 02's dialogue between cold industrial aesthetics and muted atmospheric tones.",
     details: [
-      "240gsm ring-spun cotton",
-      "Oversized drop-shoulder silhouette",
-      "Center 'Y' emblem on chest",
-      "'Dress well stay weird' back statement print",
+      "Drop 02 · Heated Drop",
+      "Oversized boxy fit — dropped shoulders, relaxed chest",
+      "High-density discharge screen print across front and back",
+      "Reinforced 1x1 ribbed collar that keeps its shape wash after wash",
     ],
-    fabric: "100% ring-spun cotton",
+    fabric: "100% Super-Combed Ring-Spun Cotton · 240 GSM Heavyweight Terry Jersey",
     gsm: 240,
-    fit: "Oversized, unisex streetwear cut — true to size with relaxed drape.",
+    fit: "Oversized Streetwear Fit. Cut wide for effortless movement.",
     washCare: [
-      "Machine wash cold, inside out",
-      "Do not bleach",
-      "Tumble dry low or line dry",
-      "Warm iron only if needed, avoid print",
+      "Machine wash cold (30°C), gentle cycle",
+      "Wash inside out",
+      "Dry in shade, lay flat",
+      "Do not bleach or dry clean",
     ],
     availableSizes: ["XS", "S", "M", "L", "XL", "2XL"],
-    stock: { XS: 2, S: 4, M: 5, L: 5, XL: 3, "2XL": 2 },
+    stock: { XS: 3, S: 6, M: 10, L: 8, XL: 4, "2XL": 1 },
+    status: "live",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 02", "Tee", "Heavyweight", "Oversized"],
+    wearItWith: ["brotherhood-scarf", "liquid-talon-ring", "liquid-silver-choker"],
   },
   {
+    id: "playboi-tee-white",
     slug: "playboi-tee-white",
     name: "Playboi Tee — White (I AM MUSIC)",
     code: "N°06",
@@ -165,31 +258,37 @@ export const pieces: Piece[] = [
     originalPrice: "Rs. 1,199.00",
     img: playboiWhiteFront,
     imgBack: playboiWhiteBack,
-    imageClass: "scale-[1.1]",
-    imageClassBack: "scale-[1.1]",
+    primaryImageLabel: "Front",
+    altImageLabel: "Back",
     ratio: "aspect-[3/4]",
     description:
-      "Layered typography 'I AM MUSIC' on the chest with the bold Carti silhouette & playboi typography across the back on clean optical white.",
+      "Raw monochromatic tribute to modern hip-hop culture. Stark optic white 240 GSM cotton adorned with razor-sharp black screen graphics.",
     details: [
-      "240gsm ring-spun cotton",
-      "I AM MUSIC front chest print",
-      "Carti silhouette back print",
-      "Heavyweight structured drape",
+      "Drop 02 · Heated Drop",
+      "Oversized cut with drop shoulder geometry",
+      "High-contrast black graphic hit on optic white cotton",
+      "Internal comfort collar band",
     ],
-    fabric: "100% ring-spun cotton",
+    fabric: "100% Super-Combed Ring-Spun Cotton · 240 GSM Heavyweight Terry Jersey",
     gsm: 240,
-    fit: "Oversized streetwear fit — relaxed shoulder drop and structured collar.",
+    fit: "Oversized Fit. Wide body with substantial boxy drape.",
     washCare: [
       "Machine wash cold, inside out",
-      "Do not bleach",
-      "Tumble dry low or line dry",
-      "Warm iron only if needed, avoid the print",
+      "Do not use chlorine bleach",
+      "Line dry in shade",
+      "Iron inside-out on medium heat",
     ],
     availableSizes: ["XS", "S", "M", "L", "XL", "2XL"],
-    stock: { XS: 3, S: 6, M: 6, L: 4, XL: 2, "2XL": 2 },
+    stock: { XS: 5, S: 10, M: 14, L: 11, XL: 7, "2XL": 3 },
+    status: "live",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 02", "Tee", "Heavyweight"],
+    wearItWith: ["barbed-rosary-chain", "vampire-fang-band", "dagger-charm"],
   },
   {
-    slug: "playboi-tee-butter",
+    id: "boring-baby-tee-butter",
+    slug: "boring-baby-tee-butter",
     name: "Boring Baby Tee — Butter Cream",
     code: "N°07",
     drop: "drop-02",
@@ -199,264 +298,1009 @@ export const pieces: Piece[] = [
     originalPrice: "Rs. 1,199.00",
     img: playboiButterFront,
     imgBack: playboiButterBack,
-    imageClass: "translate-y-4",
-    imageClassBack: "-translate-y-2",
+    primaryImageLabel: "Front",
+    altImageLabel: "Back",
     ratio: "aspect-[3/4]",
     description:
-      "'im boring baby, all i do is make money and come home.' typography in scarlet red over rich vintage butter cream blank.",
+      "Warm butter cream heavyweight jersey. Minimalist understated front graphic, substantial structure that looks sharp layered or worn solo.",
     details: [
-      "240gsm heavyweight cotton",
-      "Butter cream vintage base",
-      "Red statement chest typography",
-      "Clean minimal reverse",
+      "Drop 02 · Heated Drop",
+      "Warm butter-cream hue",
+      "Custom dyed and silicone softened for a buttery hand-feel",
+      "Signature Yeoubi hem tag",
     ],
-    fabric: "100% ring-spun cotton",
+    fabric: "100% Super-Combed Cotton · 240 GSM Heavyweight Terry Jersey",
     gsm: 240,
-    fit: "Oversized streetwear cut — comfortable drape for everyday wear.",
-    washCare: [
-      "Machine wash cold, inside out",
-      "Do not bleach",
-      "Tumble dry low or line dry",
-      "Warm iron only if needed, avoid the print",
-    ],
+    fit: "Oversized Streetwear Fit. Relaxed and roomy throughout.",
+    washCare: ["Cold machine wash", "Wash with like colours", "Dry in shade", "Warm iron on reverse"],
     availableSizes: ["XS", "S", "M", "L", "XL", "2XL"],
-    stock: { XS: 2, S: 5, M: 5, L: 3, XL: 2, "2XL": 2 },
+    stock: { XS: 2, S: 5, M: 8, L: 6, XL: 3, "2XL": 0 },
+    status: "live",
+    isUnisex: true,
+    tags: ["Drop 02", "Tee"],
+    wearItWith: ["leopard-rosette-scarf", "industrial-curb-waist-chain"],
   },
 
   // ==========================================
-  // DROP 02 (DRP'01-02) — SATIN SCARVES (Rs. 299)
+  // DROP 01 (ORIGINALS) — TEES (Rs. 799 - Rs. 899)
   // ==========================================
   {
+    id: "signature-tee-art-galleries",
+    slug: "signature-tee-art-galleries",
+    name: "Signature Tee — Art Galleries",
+    code: "N°01",
+    drop: "drop-01",
+    dropLabel: "Yeoubi Originals · Drop 01",
+    category: "tees",
+    price: "Rs. 899.00",
+    originalPrice: "Rs. 1,299.00",
+    img: artGalleriesFront,
+    imgBack: artGalleriesBack,
+    primaryImageLabel: "Front",
+    altImageLabel: "Back",
+    ratio: "aspect-[3/4]",
+    description:
+      "The piece that defined Yeoubi. Heavyweight 240 GSM boxy cut with an oil-washed vintage drape and art-gallery archival graphic text.",
+    details: [
+      "Yeoubi Originals · Drop 01",
+      "Signature boxy silhouette (classic proportions)",
+      "Screen printed with archival water-based ink",
+      "Pre-shrunk vintage wash finish",
+    ],
+    fabric: "100% Ring-Spun Combed Cotton · 240 GSM",
+    gsm: 240,
+    fit: "Signature Boxy Fit — tailored width, standard length, square shoulders.",
+    washCare: [
+      "Machine wash cold (30°C)",
+      "Wash inside out",
+      "Tumble dry low or dry flat in shade",
+      "Cool iron inside out",
+    ],
+    availableSizes: ["XS", "S", "M", "L", "XL"],
+    stock: { XS: 1, S: 4, M: 7, L: 5, XL: 2 },
+    status: "live",
+    isUnisex: true,
+    featured: true,
+    tags: ["Originals", "Tee", "Archival"],
+    wearItWith: ["brotherhood-scarf", "bramble-thorn-ring", "gothic-cuban-link"],
+  },
+  {
+    id: "yeoubi-ringer-tee",
+    slug: "yeoubi-ringer-tee",
+    name: "Yeoubi Ringer Tee",
+    code: "N°02",
+    drop: "drop-01",
+    dropLabel: "Yeoubi Originals · Drop 01",
+    category: "tees",
+    price: "Rs. 799.00",
+    originalPrice: "Rs. 999.00",
+    img: ringerFront,
+    imgBack: ringerBack,
+    primaryImageLabel: "Front",
+    altImageLabel: "Back",
+    ratio: "aspect-[3/4]",
+    description:
+      "Subtle retro collar and sleeve trim with modern boxy streetwear dimensions. Built from dense 240 GSM combed jersey.",
+    details: [
+      "Yeoubi Originals · Drop 01",
+      "Contrast ribbed collar and sleeve binding",
+      "Chest embroidery with tonal Yeoubi hangul detail",
+      "Reinforced flatlock side seams",
+    ],
+    fabric: "100% Combed Cotton · 240 GSM",
+    gsm: 240,
+    fit: "Signature Boxy Fit. Structured shoulders.",
+    washCare: ["Machine wash cold", "Do not wring", "Line dry in shade", "Warm iron"],
+    availableSizes: ["XS", "S", "M", "L", "XL"],
+    stock: { XS: 3, S: 6, M: 8, L: 4, XL: 1 },
+    status: "live",
+    isUnisex: true,
+    tags: ["Originals", "Ringer", "Tee"],
+    wearItWith: ["spider-signet-ring", "barbed-waist-chain"],
+  },
+  {
+    id: "archive-project-tee",
+    slug: "archive-project-tee",
+    name: "Archive Project Tee",
+    code: "N°03",
+    drop: "drop-01",
+    dropLabel: "Yeoubi Originals · Drop 01",
+    category: "tees",
+    price: "Rs. 899.00",
+    originalPrice: "Rs. 1,199.00",
+    img: archiveFront,
+    imgBack: archiveBack,
+    primaryImageLabel: "Front",
+    altImageLabel: "Back",
+    ratio: "aspect-[3/4]",
+    description:
+      "Archival study into typography and brutalist garment geometry. Detailed tech spec print on the reverse.",
+    details: [
+      "Yeoubi Originals · Drop 01",
+      "Spec sheet typographic graphic on back",
+      "Thick 1.25\" rib neckband",
+      "Hand-finished garment seams",
+    ],
+    fabric: "100% Ring-Spun Cotton · 240 GSM",
+    gsm: 240,
+    fit: "Boxy Streetwear Fit.",
+    washCare: ["Cold machine wash", "Gentle spin", "Dry flat", "Do not iron print"],
+    availableSizes: ["XS", "S", "M", "L", "XL"],
+    stock: { XS: 2, S: 3, M: 5, L: 4, XL: 2 },
+    status: "live",
+    isUnisex: true,
+    tags: ["Originals", "Archive", "Tee"],
+    wearItWith: ["cyber-claw-ear-wrap", "spiked-cross-waist-charm"],
+  },
+
+  // ==========================================
+  // DROP 02 — SATIN SCARVES (Rs. 249 / Rs. 299)
+  // ==========================================
+  {
+    id: "brotherhood-scarf",
     slug: "brotherhood-scarf",
     name: "Brotherhood Scarf",
     code: "N°08",
     drop: "drop-02",
     dropLabel: "Drop 02 · Heated Drop",
     category: "scarves",
-    price: "Rs. 249.00 - Rs. 299.00",
+    price: "Rs. 249.00",
     originalPrice: "Rs. 599.00",
     img: brotherhoodScarf,
-    ratio: "aspect-square",
+    imgBack: brotherhoodScarf,
+    primaryImageLabel: "Full View",
+    altImageLabel: "Detail View",
+    ratio: "aspect-[3/4]",
     description:
-      "Heritage crest and archival typography in deep forest green. Cut from lustrous premium satin with hand-rolled edges. Multi-use accessory for head, neck, wrist, or bag.",
+      "Poly-woven satin square scarf printed with high-resolution brotherhood iconography. Fluid, radiant drape that catches light like water.",
     details: [
-      "Crafted from poly-woven satin with silk-like smoothness",
-      "Soft, flowy, and gentle on the skin — drapes beautifully",
-      "Fade-proof archival crest & typography print",
-      "Durable weave for lasting wear across two square sizes",
+      "Drop 02 · Heated Drop",
+      "Two versatile sizes: 55×55 cm (bandana) & 80×80 cm (draped shawl)",
+      "Silky soft poly-woven satin with baby-hem rolled edges",
+      "Anti-fray reinforced edge stitching",
     ],
-    fabric: "Crafted from poly-woven satin, offering a silk-like smoothness with lightweight comfort.",
-    designAndFeel: "Soft, flowy, and gentle on the skin, it drapes beautifully for a refined look.",
-    quality: "Fade-proof prints keep colors vibrant, while the durable weave ensures lasting wear.",
-    fit: "Square scarf — available in 55×55 cm (bandana/neck tie) and 80×80 cm (full head wrap/shawl).",
+    fabric: "100% Poly-Woven Satin · High Sheen Liquid Finish",
+    fit: "Square cut. Available in 55×55 cm or 80×80 cm.",
     washCare: [
-      "Hand wash cold with mild detergent",
-      "Do not wring or twist",
-      "Dry flat in shade",
-      "Low heat iron or steam gently on reverse",
+      "Hand wash cold with gentle silk-friendly detergent",
+      "Do not twist or wring",
+      "Roll in towel to remove excess moisture and dry flat in shade",
+      "Steam gently or cool iron on reverse",
     ],
     availableSizes: ["55×55 cm", "80×80 cm"],
-    stock: { "55×55 cm": 8, "80×80 cm": 6 },
+    stock: { "55×55 cm": 18, "80×80 cm": 14 },
+    status: "live",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 02", "Satin", "Scarf", "Bandana"],
+    wearItWith: ["creator-tee-pink", "liquid-silver-choker", "thorn-ear-cuff"],
   },
   {
+    id: "algae-scarf",
     slug: "algae-scarf",
     name: "Algae Scarf",
     code: "N°09",
     drop: "drop-02",
     dropLabel: "Drop 02 · Heated Drop",
     category: "scarves",
-    price: "Rs. 249.00 - Rs. 299.00",
+    price: "Rs. 249.00",
     originalPrice: "Rs. 599.00",
     img: algaeScarf,
-    ratio: "aspect-square",
+    imgBack: algaeScarf,
+    primaryImageLabel: "Full View",
+    altImageLabel: "Detail View",
+    ratio: "aspect-[3/4]",
     description:
-      "16-panel geometric art grid featuring celestial, botanical and wavy abstract elements in terracotta red and soft cream satin.",
+      "Deep organic emerald and algae greens rendered in high-definition satin lustre. Designed to wrap around neck, head, or attach to trouser loops.",
     details: [
-      "Crafted from poly-woven satin with silk-like smoothness",
-      "16-tile illustrated grid art on soft, flowy drape",
-      "Fade-proof prints keep colors vibrant with durable weave",
-      "Two square dimensions: 55×55 cm & 80×80 cm",
+      "Drop 02 · Heated Drop",
+      "Poly-woven satin with subtle cool green gradients",
+      "Rolled edge construction",
+      "Multi-wear: bandana, head-tie, neck scarf or belt loop sash",
     ],
-    fabric: "Crafted from poly-woven satin, offering a silk-like smoothness with lightweight comfort.",
-    designAndFeel: "Soft, flowy, and gentle on the skin, it drapes beautifully for a refined look.",
-    quality: "Fade-proof prints keep colors vibrant, while the durable weave ensures lasting wear.",
-    fit: "Square scarf — available in 55×55 cm (bandana/neck tie) and 80×80 cm (full head wrap/shawl).",
-    washCare: [
-      "Hand wash cold with mild detergent",
-      "Do not wring or twist",
-      "Dry flat in shade",
-      "Low heat iron or steam gently on reverse",
-    ],
+    fabric: "100% High-Grade Poly-Woven Satin",
+    fit: "Square. 55×55 cm or 80×80 cm.",
+    washCare: ["Hand wash in cold water", "Do not tumble dry", "Cool iron on reverse"],
     availableSizes: ["55×55 cm", "80×80 cm"],
-    stock: { "55×55 cm": 10, "80×80 cm": 7 },
+    stock: { "55×55 cm": 12, "80×80 cm": 9 },
+    status: "live",
+    isUnisex: true,
+    tags: ["Drop 02", "Satin", "Scarf"],
+    wearItWith: ["creator-tee-blue", "barbed-waist-chain"],
   },
   {
+    id: "raining-cats-and-dogs-scarf",
     slug: "raining-cats-and-dogs-scarf",
     name: "Raining Cats and Dogs Scarf",
     code: "N°10",
     drop: "drop-02",
     dropLabel: "Drop 02 · Heated Drop",
     category: "scarves",
-    price: "Rs. 249.00 - Rs. 299.00",
+    price: "Rs. 249.00",
     originalPrice: "Rs. 599.00",
     img: rainingCatsScarf,
-    imageClass: "scale-[0.7]",
-    ratio: "aspect-square",
+    imgBack: rainingCatsScarf,
+    primaryImageLabel: "Full View",
+    altImageLabel: "Detail View",
+    ratio: "aspect-[3/4]",
     description:
-      "Playful pool-floating cats illustration with celestial stars and summer motifs in vibrant cobalt blue satin.",
+      "Surreal monsoon imagery tied directly to the Yeoubi (여우비 - sunshower) heritage. Rich dark tones with whimsical rain-soaked illustrations.",
     details: [
-      "Crafted from poly-woven satin with silk-like smoothness",
-      "Playful poolside cat illustration with vibrant colors",
-      "Fade-proof prints with durable weave for lasting wear",
-      "Two square dimensions: 55×55 cm & 80×80 cm",
+      "Drop 02 · Heated Drop",
+      "Exclusive sunshower rain iconography",
+      "Liquid-like light reflection on movement",
+      "Precision finished hem",
     ],
-    fabric: "Crafted from poly-woven satin, offering a silk-like smoothness with lightweight comfort.",
-    designAndFeel: "Soft, flowy, and gentle on the skin, it drapes beautifully for a refined look.",
-    quality: "Fade-proof prints keep colors vibrant, while the durable weave ensures lasting wear.",
-    fit: "Square scarf — available in 55×55 cm (bandana/neck tie) and 80×80 cm (full head wrap/shawl).",
-    washCare: [
-      "Hand wash cold with mild detergent",
-      "Do not wring or twist",
-      "Dry flat in shade",
-      "Low heat iron or steam gently on reverse",
-    ],
+    fabric: "100% Poly-Woven Satin",
+    fit: "Square. 55×55 cm or 80×80 cm.",
+    washCare: ["Hand wash cold", "Dry flat in shade", "Cool iron on back"],
     availableSizes: ["55×55 cm", "80×80 cm"],
-    stock: { "55×55 cm": 9, "80×80 cm": 5 },
+    stock: { "55×55 cm": 15, "80×80 cm": 11 },
+    status: "live",
+    isUnisex: true,
+    tags: ["Drop 02", "Satin", "Scarf"],
+    wearItWith: ["playboi-tee-white", "eightball-charm"],
   },
   {
+    id: "leopard-rosette-scarf",
     slug: "leopard-rosette-scarf",
     name: "Leopard Rosette Scarf",
     code: "N°11",
     drop: "drop-02",
     dropLabel: "Drop 02 · Heated Drop",
     category: "scarves",
-    price: "Rs. 249.00 - Rs. 299.00",
+    price: "Rs. 249.00",
     originalPrice: "Rs. 599.00",
     img: leopardRosetteScarf,
-    imageClass: "scale-[0.7]",
-    ratio: "aspect-square",
+    imgBack: leopardRosetteScarf,
+    primaryImageLabel: "Full View",
+    altImageLabel: "Detail View",
+    ratio: "aspect-[3/4]",
     description:
-      "Rich animal rosette floral texture in warm earthy brown tones. Premium satin drape with subtle sheen for versatile styling.",
+      "Gothic-tinted leopard rosette pattern. Subdued dark amber and noir tones printed on featherlight poly-woven satin.",
     details: [
-      "Crafted from poly-woven satin with silk-like smoothness",
-      "Allover leopard rosette micro-print in earthy tones",
-      "Fade-proof prints with durable weave for lasting wear",
-      "Two square dimensions: 55×55 cm & 80×80 cm",
+      "Drop 02 · Heated Drop",
+      "Subtle noir animal print with Yeoubi logo subtly concealed in rosette dots",
+      "Supple hand-feel",
+      "Rolled edge hems",
     ],
-    fabric: "Crafted from poly-woven satin, offering a silk-like smoothness with lightweight comfort.",
-    designAndFeel: "Soft, flowy, and gentle on the skin, it drapes beautifully for a refined look.",
-    quality: "Fade-proof prints keep colors vibrant, while the durable weave ensures lasting wear.",
-    fit: "Square scarf — available in 55×55 cm (bandana/neck tie) and 80×80 cm (full head wrap/shawl).",
-    washCare: [
-      "Hand wash cold with mild detergent",
-      "Do not wring or twist",
-      "Dry flat in shade",
-      "Low heat iron or steam gently on reverse",
-    ],
+    fabric: "100% Poly-Woven Satin",
+    fit: "Square. 55×55 cm or 80×80 cm.",
+    washCare: ["Gentle hand wash cold", "Do not wring", "Line dry in shade", "Cool iron on reverse"],
     availableSizes: ["55×55 cm", "80×80 cm"],
-    stock: { "55×55 cm": 12, "80×80 cm": 8 },
+    stock: { "55×55 cm": 8, "80×80 cm": 6 },
+    status: "live",
+    isUnisex: true,
+    tags: ["Drop 02", "Satin", "Scarf"],
+    wearItWith: ["boring-baby-tee-butter", "skull-lock-waist-charm"],
   },
 
-  // ==========================================
-  // DROP 01 — YEOUBI ORIGINALS (Chapter 01)
-  // ==========================================
+  // =========================================================================
+  // DROP 03 — ACCESSORIES (N°12 – N°26)
+  // Seeded dummy products across all 6 subcategories with dual images,
+  // typed variants, and placeholder spec sheets.
+  // =========================================================================
+
+  // --- SUB-CATEGORY 1: EAR CUFFS ---
   {
-    slug: "signature-tee-art-galleries",
-    name: "Signature Tee — Art Galleries",
-    code: "N°01",
-    drop: "drop-01",
-    dropLabel: "Chapter 01 · Yeoubi Originals",
-    category: "tees",
+    id: "thorn-ear-cuff",
+    slug: "thorn-ear-cuff",
+    name: "Thorn Ear Cuff",
+    code: "N°12",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "ear-cuffs",
+    price: "Rs. 499.00",
+    originalPrice: "Rs. 799.00",
+    img: thornEarCuffFront,
+    imgBack: thornEarCuffAlt,
+    primaryImageLabel: "Macro",
+    altImageLabel: "On-body",
+    ratio: "aspect-[3/4]",
+    description:
+      "A sculptured thorn-ring ear cuff designed to clasp the upper helix or cartilage. No piercing required. Finished in liquid chrome with hand-polished mirror highlights.",
+    details: [
+      "Drop 03 · Accessories Launch",
+      "Slip-on clip design: adjustable tension for secure, comfortable hold",
+      "No piercing needed — sits seamlessly on cartilage or lobe",
+      "Laser-etched N°12 and Yeoubi sunshower glyph",
+    ],
+    material: "[FILL IN: 316L Surgical Stainless Steel / Silver-Plated Brass]",
+    finish: "Liquid Chrome High-Polish Mirror Finish",
+    fit: "Universal clip-on fit. Slightly malleable for custom ear cartilage tension.",
+    washCare: [
+      "Store in moisture-wicking protective Yeoubi hardware pouch",
+      "Avoid contact with perfume, hairspray, and seawater",
+      "Wipe clean with a microfiber jewelry cloth after wear",
+      "[TODO: Confirm hypoallergenic certification before production run]",
+    ],
+    availableSizes: ["Single", "Pair"],
+    stock: { Single: 25, Pair: 15 },
+    status: "coming-soon",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 03", "Ear Cuff", "Hardware", "Cyber-Gothic"],
+    wearItWith: ["creator-tee-pink", "brotherhood-scarf", "liquid-talon-ring"],
+    variantSpec: {
+      type: "pair_option",
+      label: "Quantity",
+      options: [
+        { id: "Single", label: "Single Piece", sublabel: "Left or right ear", inStock: true },
+        { id: "Pair", label: "Pair (2 Pieces)", sublabel: "Both ears", priceDelta: 400, inStock: true },
+      ],
+    },
+  },
+  {
+    id: "cyber-claw-ear-wrap",
+    slug: "cyber-claw-ear-wrap",
+    name: "Cyber Claw Ear Wrap",
+    code: "N°13",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "ear-cuffs",
+    price: "Rs. 599.00",
+    originalPrice: "Rs. 899.00",
+    img: cyberClawEarWrapFront,
+    imgBack: cyberClawEarWrapAlt,
+    primaryImageLabel: "Macro",
+    altImageLabel: "On-body",
+    ratio: "aspect-[3/4]",
+    description:
+      "Curved mechanical talon wrap that contours along the natural curvature of the outer ear. Sculptural statement hardware requiring zero piercings.",
+    details: [
+      "Drop 03 · Accessories",
+      "Ergonomic cartilage wrap fit",
+      "Industrial multi-fang design",
+      "High polish liquid metal sheen",
+    ],
+    material: "[FILL IN: Solid Cast 316L Steel / Rhodium Dip]",
+    finish: "Liquid Metal Dark Chrome",
+    fit: "One-size malleable contour wrap.",
+    washCare: [
+      "Keep dry and store in soft pouch",
+      "Wipe down after wearing",
+      "[TODO: Confirm nickel-free certification]",
+    ],
+    availableSizes: ["Single", "Pair"],
+    stock: { Single: 20, Pair: 10 },
+    status: "coming-soon",
+    isUnisex: true,
+    tags: ["Drop 03", "Ear Wrap"],
+    wearItWith: ["playboi-tee-white", "liquid-silver-choker"],
+    variantSpec: {
+      type: "pair_option",
+      label: "Option",
+      options: [
+        { id: "Single", label: "Single Wrap", inStock: true },
+        { id: "Pair", label: "Pair", priceDelta: 500, inStock: true },
+      ],
+    },
+  },
+
+  // --- SUB-CATEGORY 2: WAIST CHAINS ---
+  {
+    id: "barbed-waist-chain",
+    slug: "barbed-waist-chain",
+    name: "Barbed Draping Waist Chain",
+    code: "N°14",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "waist-chains",
+    price: "Rs. 999.00",
+    originalPrice: "Rs. 1,499.00",
+    img: barbedWaistChainFront,
+    imgBack: barbedWaistChainAlt,
+    primaryImageLabel: "Product",
+    altImageLabel: "Worn Look",
+    ratio: "aspect-[3/4]",
+    description:
+      "Multi-strand waist and hip chain featuring interlocking barbed metal links and dual quick-release industrial carabiners. Drapes effortlessly across denim waistlines.",
+    details: [
+      "Drop 03 · Accessories",
+      "Dual heavy-duty lobster clasps for belt loop attachment",
+      "Layered 2-tier chain drape",
+      "Rust-resistant high tensile steel",
+    ],
+    material: "[FILL IN: 316L Stainless Steel / Zinc Alloy Clasps]",
+    finish: "Brushed Chrome",
+    fit: "Adjustable 28\" to 36\" waist / hip drape with extension links.",
+    washCare: ["Wipe clean with dry cloth", "Avoid chemical immersion", "Store flat"],
+    availableSizes: ["S/M (28-32\")", "L/XL (32-38\")", "Custom Loop"],
+    stock: { "S/M (28-32\")": 15, "L/XL (32-38\")": 12, "Custom Loop": 5 },
+    status: "coming-soon",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 03", "Waist Chain", "Denim Hardware"],
+    wearItWith: ["signature-tee-art-galleries", "spiked-cross-waist-charm"],
+    variantSpec: {
+      type: "length",
+      label: "Length / Size",
+      options: [
+        { id: "S/M", label: "S/M (28\"–32\")", sublabel: "71–81 cm", inStock: true },
+        { id: "L/XL", label: "L/XL (32\"–38\")", sublabel: "81–96 cm", inStock: true },
+        { id: "Custom Loop", label: "One-Size Carabiner Drape", sublabel: "Up to 42\"", inStock: true },
+      ],
+    },
+  },
+  {
+    id: "industrial-curb-waist-chain",
+    slug: "industrial-curb-waist-chain",
+    name: "Industrial Heavy Curb Chain",
+    code: "N°15",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "waist-chains",
     price: "Rs. 899.00",
     originalPrice: "Rs. 1,299.00",
-    img: artGalleriesFront,
-    imgBack: artGalleriesBack,
+    img: industrialCurbWaistChainFront,
+    imgBack: industrialCurbWaistChainAlt,
+    primaryImageLabel: "Product",
+    altImageLabel: "Worn Look",
     ratio: "aspect-[3/4]",
     description:
-      "Our signature graphic tee celebrating art galleries and quiet culture. Oversized drop-shoulder cut on 240gsm ring-spun cotton, garment-washed for maximum comfort.",
+      "A clean 9mm Cuban curb waist chain built with solid mechanical weight. Fitted with branded spring O-ring hardware.",
     details: [
-      "240gsm ring-spun cotton",
-      "Oversized drop-shoulder fit",
-      "Art Galleries front print",
-      "Garment washed",
+      "Drop 03 · Accessories",
+      "Solid 9mm diamond-cut curb links",
+      "Branded industrial O-ring clip",
+      "Substantial 140g garment drape",
     ],
-    fabric: "100% ring-spun cotton",
-    gsm: 240,
-    fit: "Oversized, drop-shoulder — size down for a fitted look, wear true to size for the full silhouette.",
-    washCare: [
-      "Machine wash cold, inside out",
-      "Do not bleach",
-      "Tumble dry low or line dry",
-      "Warm iron only if needed, avoid the print",
+    material: "[FILL IN: 304/316L Stainless Steel]",
+    finish: "Polished Raw Steel",
+    fit: "30\" flat length + 4\" adjustable extender.",
+    washCare: ["Wipe with microfiber cloth", "Keep dry"],
+    availableSizes: ["Standard 32\"", "Extended 38\""],
+    stock: { "Standard 32\"": 20, "Extended 38\"": 10 },
+    status: "coming-soon",
+    isUnisex: true,
+    tags: ["Drop 03", "Waist Chain"],
+    wearItWith: ["creator-tee-blue", "eightball-charm"],
+    variantSpec: {
+      type: "length",
+      label: "Length",
+      options: [
+        { id: "Standard 32\"", label: "Standard (32\")", inStock: true },
+        { id: "Extended 38\"", label: "Extended (38\")", priceDelta: 100, inStock: true },
+      ],
+    },
+  },
+
+  // --- SUB-CATEGORY 3: CHARMS ---
+  {
+    id: "dagger-charm",
+    slug: "dagger-charm",
+    name: "Sunshower Dagger Charm",
+    code: "N°16",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "charms",
+    price: "Rs. 399.00",
+    originalPrice: "Rs. 599.00",
+    img: daggerCharmFront,
+    imgBack: daggerCharmAlt,
+    primaryImageLabel: "Macro",
+    altImageLabel: "Detail",
+    ratio: "aspect-[3/4]",
+    description:
+      "A miniature double-edged dagger pendant with a hollow sunshower emblem in the crossguard. Clips onto chains, scarves, bags, or ear hoops.",
+    details: [
+      "Drop 03 · Accessories",
+      "Easy-snap 5mm spring gate ring",
+      "Double-sided sculpted detail",
+      "Compatible with all Yeoubi chains and scarves",
     ],
-    availableSizes: ["XS", "S", "M", "L", "XL"],
-    stock: { XS: 3, S: 5, M: 4, L: 3, XL: 2 },
+    material: "[FILL IN: Silver-Plated Zinc / Stainless Core]",
+    finish: "Antiqued Chrome with black wash",
+    fit: "Charm dimensions: 42mm x 14mm.",
+    washCare: ["Store in pouch", "Avoid water immersion"],
+    availableSizes: ["Single Charm", "Set of 2 Charms"],
+    stock: { "Single Charm": 40, "Set of 2 Charms": 15 },
+    status: "coming-soon",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 03", "Charm", "Modular"],
+    wearItWith: ["barbed-rosary-chain", "brotherhood-scarf"],
+    variantSpec: {
+      type: "charm_set",
+      label: "Set Option",
+      options: [
+        { id: "Single Charm", label: "Single Charm", inStock: true },
+        { id: "Set of 2 Charms", label: "Duo Pack (2 Charms)", priceDelta: 300, inStock: true },
+      ],
+    },
   },
   {
-    slug: "yeoubi-ringer-tee",
-    name: "Yeoubi Ringer Tee",
-    code: "N°02",
-    drop: "drop-01",
-    dropLabel: "Chapter 01 · Yeoubi Originals",
-    category: "tees",
-    price: "Rs. 799.00",
+    id: "eightball-charm",
+    slug: "eightball-charm",
+    name: "Gothic Talisman Charm",
+    code: "N°17",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "charms",
+    price: "Rs. 349.00",
+    originalPrice: "Rs. 499.00",
+    img: eightballCharmFront,
+    imgBack: eightballCharmAlt,
+    primaryImageLabel: "Macro",
+    altImageLabel: "Detail",
+    ratio: "aspect-[3/4]",
+    description:
+      "A weighted cyber-gothic 8-ball orb charm surrounded by barbed wire engravings. Features a sturdy screw-lock connector.",
+    details: [
+      "Drop 03 · Accessories",
+      "High relief metal engraving",
+      "Screw-threaded locking connector ring",
+      "Modular wearable token",
+    ],
+    material: "[FILL IN: Cast Pewter / Silver Finish]",
+    finish: "Vintage Silver with Dark Patina",
+    fit: "Diameter: 18mm sphere.",
+    washCare: ["Keep in pouch", "Clean with soft cloth"],
+    availableSizes: ["Single Charm", "Set with Chain"],
+    stock: { "Single Charm": 30, "Set with Chain": 15 },
+    status: "coming-soon",
+    isUnisex: true,
+    tags: ["Drop 03", "Charm"],
+    wearItWith: ["gothic-cuban-link", "algae-scarf"],
+    variantSpec: {
+      type: "charm_set",
+      label: "Format",
+      options: [
+        { id: "Single Charm", label: "Single Charm Only", inStock: true },
+        { id: "Set with Chain", label: "Charm + 18\" Chain", priceDelta: 450, inStock: true },
+      ],
+    },
+  },
+
+  // --- SUB-CATEGORY 4: WAIST CHARMS ---
+  {
+    id: "spiked-cross-waist-charm",
+    slug: "spiked-cross-waist-charm",
+    name: "Spiked Cross Waist Charm",
+    code: "N°18",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "waist-charms",
+    price: "Rs. 499.00",
+    originalPrice: "Rs. 799.00",
+    img: spikedCrossWaistCharmFront,
+    imgBack: spikedCrossWaistCharmAlt,
+    primaryImageLabel: "Macro",
+    altImageLabel: "On Denim",
+    ratio: "aspect-[3/4]",
+    description:
+      "An elongated spiked cross with an integrated heavy-duty carabiner designed specifically to hang from denim belt loops and trouser pockets.",
+    details: [
+      "Drop 03 · Accessories",
+      "High-tension snap carabiner gate",
+      "Spiked Gothic cross motif with subtle hangul monogram",
+      "Heavy weighted feel",
+    ],
+    material: "[FILL IN: 316L Stainless Steel]",
+    finish: "Mirror Polish Liquid Silver",
+    fit: "Total drop length: 110mm.",
+    washCare: ["Wipe clean with cloth", "Do not expose to corrosive chemicals"],
+    availableSizes: ["One Size"],
+    stock: { "One Size": 28 },
+    status: "coming-soon",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 03", "Waist Charm", "Carabiner"],
+    wearItWith: ["barbed-waist-chain", "creator-tee-pink"],
+  },
+  {
+    id: "skull-lock-waist-charm",
+    slug: "skull-lock-waist-charm",
+    name: "Heavy Lock Waist Charm",
+    code: "N°19",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "waist-charms",
+    price: "Rs. 549.00",
+    originalPrice: "Rs. 849.00",
+    img: skullLockWaistCharmFront,
+    imgBack: skullLockWaistCharmAlt,
+    primaryImageLabel: "Macro",
+    altImageLabel: "On Denim",
+    ratio: "aspect-[3/4]",
+    description:
+      "A working miniature padlock charm with an embossed skull-plate graphic, tethered by a short 3-inch chunky link chain to a belt clasp.",
+    details: [
+      "Drop 03 · Accessories",
+      "Functioning mini spring-loaded padlock mechanism",
+      "Includes key charm pendant on secondary loop",
+      "Industrial trouser hardware",
+    ],
+    material: "[FILL IN: Brass & Stainless Steel]",
+    finish: "Industrial Antiqued Metal",
+    fit: "Total length: 135mm.",
+    washCare: ["Store dry", "Wipe clean after use"],
+    availableSizes: ["One Size"],
+    stock: { "One Size": 18 },
+    status: "coming-soon",
+    isUnisex: true,
+    tags: ["Drop 03", "Waist Charm"],
+    wearItWith: ["industrial-curb-waist-chain", "playboi-tee-white"],
+  },
+
+  // --- SUB-CATEGORY 5: NECKLACES & CHAINS ---
+  {
+    id: "liquid-silver-choker",
+    slug: "liquid-silver-choker",
+    name: "Liquid Silver Choker",
+    code: "N°20",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "necklaces",
+    price: "Rs. 1,199.00",
+    originalPrice: "Rs. 1,699.00",
+    img: liquidSilverChokerFront,
+    imgBack: liquidSilverChokerAlt,
+    primaryImageLabel: "Product",
+    altImageLabel: "On-body",
+    ratio: "aspect-[3/4]",
+    description:
+      "An organic, melting liquid-metal rigid choker that hugs the neck collar. Adjustable open-cuff back for custom comfort.",
+    details: [
+      "Drop 03 · Accessories",
+      "Continuous organic fluid molten texture",
+      "Flexible spring-tempered steel core for ergonomic fit",
+      "Laser engraved Yeoubi (여우비) trademark",
+    ],
+    material: "[FILL IN: Solid Cast Brass with Heavy Silver Plating / Stainless Spring Core]",
+    finish: "High-Gloss Molten Chrome",
+    fit: "Rigid neck torque with 2\" malleable flex opening. Fits 14\" to 17\" necks.",
+    washCare: [
+      "Always store in provided rigid case",
+      "Wipe clean after wear",
+      "Avoid direct chemical fragrances",
+      "[TODO: Confirm hypoallergenic certification]",
+    ],
+    availableSizes: ["Standard (14-16\")", "Large (16-18\")"],
+    stock: { "Standard (14-16\")": 14, "Large (16-18\")": 8 },
+    status: "coming-soon",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 03", "Choker", "Liquid Chrome"],
+    wearItWith: ["creator-tee-blue", "thorn-ear-cuff", "liquid-talon-ring"],
+    variantSpec: {
+      type: "length",
+      label: "Neck Size",
+      options: [
+        { id: "Standard (14-16\")", label: "Standard (14\"–16\" neck)", inStock: true },
+        { id: "Large (16-18\")", label: "Large (16\"–18\" neck)", inStock: true },
+      ],
+    },
+  },
+  {
+    id: "barbed-rosary-chain",
+    slug: "barbed-rosary-chain",
+    name: "Barbed Rosary Chain",
+    code: "N°21",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "necklaces",
+    price: "Rs. 1,299.00",
+    originalPrice: "Rs. 1,899.00",
+    img: barbedRosaryChainFront,
+    imgBack: barbedRosaryChainAlt,
+    primaryImageLabel: "Product",
+    altImageLabel: "On-body",
+    ratio: "aspect-[3/4]",
+    description:
+      "A dramatic gothic Y-necklace with twisted barbed metal beads and a spiked drop crucifix. Pairs effortlessly over oversized graphic tees.",
+    details: [
+      "Drop 03 · Accessories",
+      "Signature Y-silhouette drop rosary",
+      "Smooth rounded barb links (skin-safe, won't snag fabrics)",
+      "Branded Yeoubi lobster closure",
+    ],
+    material: "[FILL IN: 316L Surgical Stainless Steel]",
+    finish: "Polished Chrome & Shadow Oxidation",
+    fit: "22\" main loop + 3\" drop pendant.",
+    washCare: ["Store in pouch", "Clean with polishing cloth"],
+    availableSizes: ['20" Loop', '24" Loop'],
+    stock: { '20" Loop': 12, '24" Loop': 9 },
+    status: "coming-soon",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 03", "Rosary", "Necklace"],
+    wearItWith: ["playboi-tee-white", "vampire-fang-band", "dagger-charm"],
+    variantSpec: {
+      type: "length",
+      label: "Chain Length",
+      options: [
+        { id: '20" Loop', label: "20\" Loop + Drop", inStock: true },
+        { id: '24" Loop', label: "24\" Loop + Drop", priceDelta: 100, inStock: true },
+      ],
+    },
+  },
+  {
+    id: "gothic-cuban-link",
+    slug: "gothic-cuban-link",
+    name: "Gothic Cuban Chain",
+    code: "N°22",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "necklaces",
+    price: "Rs. 999.00",
+    originalPrice: "Rs. 1,399.00",
+    img: gothicCubanLinkFront,
+    imgBack: gothicCubanLinkAlt,
+    primaryImageLabel: "Product",
+    altImageLabel: "On-body",
+    ratio: "aspect-[3/4]",
+    description:
+      "An 8mm bevel-cut Cuban chain with subtle pointed link shoulders. Built from hypoallergenic 316L stainless steel that never tarnishes.",
+    details: [
+      "Drop 03 · Accessories",
+      "8mm width diamond-bevel links",
+      "Custom industrial box-lock clasp with safety latch",
+      "Waterproof & sweatproof stainless construction",
+    ],
+    material: "[FILL IN: 316L Stainless Steel]",
+    finish: "High-Polish Silver",
+    fit: "Available in 18\" (collarbone) and 20\" (mid-chest) lengths.",
+    washCare: ["Waterproof", "Rinse with tap water and dry with clean cloth"],
+    availableSizes: ['18" Length', '20" Length'],
+    stock: { '18" Length': 16, '20" Length': 14 },
+    status: "coming-soon",
+    isUnisex: true,
+    tags: ["Drop 03", "Cuban Chain"],
+    wearItWith: ["signature-tee-art-galleries", "bramble-thorn-ring"],
+    variantSpec: {
+      type: "length",
+      label: "Length",
+      options: [
+        { id: '18" Length', label: "18\" (Collarbone)", inStock: true },
+        { id: '20" Length', label: "20\" (Mid-Chest)", priceDelta: 100, inStock: true },
+      ],
+    },
+  },
+
+  // --- SUB-CATEGORY 6: RINGS ---
+  {
+    id: "liquid-talon-ring",
+    slug: "liquid-talon-ring",
+    name: "Liquid Talon Ring",
+    code: "N°23",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "rings",
+    price: "Rs. 699.00",
     originalPrice: "Rs. 999.00",
-    img: ringerFront,
-    imgBack: ringerBack,
+    img: liquidTalonRingFront,
+    imgBack: liquidTalonRingAlt,
+    primaryImageLabel: "Macro",
+    altImageLabel: "On Finger",
     ratio: "aspect-[3/4]",
     description:
-      "A classic contrast ringer silhouette on a heavyweight 240gsm blank. Unisex boxy fit, ribbed crew neck, pre-washed for effortless drape.",
+      "A split-claw ring sculpted from molten cyber-silver shapes. Wraps across two knuckles with comfortable articulate curvature.",
     details: [
-      "240gsm ring-spun cotton",
-      "Boxy unisex ringer fit",
-      "Pre-washed for softness",
+      "Drop 03 · Accessories",
+      "Open adjustable split-claw construction",
+      "Mirror-finish high reflective curvature",
+      "Comfort-fit beveled interior band",
     ],
-    fabric: "100% ring-spun cotton",
-    gsm: 240,
-    fit: "Boxy, unisex — true to size at the shoulder with a relaxed body.",
-    washCare: [
-      "Machine wash cold, inside out",
-      "Do not bleach",
-      "Tumble dry low or line dry",
-      "Warm iron only if needed",
-    ],
-    availableSizes: ["XS", "S", "M", "L", "XL"],
-    stock: { XS: 2, S: 4, M: 5, L: 3, XL: 1 },
+    material: "[FILL IN: 316L Stainless Steel / Sterling Dip]",
+    finish: "Molten Liquid Mirror",
+    fit: "Semi-adjustable: sizes 7 through 11.",
+    washCare: ["Store in pouch", "Wipe with polishing cloth", "[TODO: Confirm hypoallergenic certification]"],
+    availableSizes: ["Size 7 (15mm)", "Size 8 (16mm)", "Size 9 (17mm)", "Size 10 (18mm)", "Size 11 (19mm)"],
+    stock: {
+      "Size 7 (15mm)": 8,
+      "Size 8 (16mm)": 14,
+      "Size 9 (17mm)": 18,
+      "Size 10 (18mm)": 12,
+      "Size 11 (19mm)": 6,
+    },
+    status: "coming-soon",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 03", "Ring", "Liquid Metal"],
+    wearItWith: ["creator-tee-blue", "thorn-ear-cuff", "liquid-silver-choker"],
+    variantSpec: {
+      type: "ring_size",
+      label: "Ring Size (India)",
+      options: [
+        { id: "Size 7 (15mm)", label: "Size 7 (15.0 mm)", inStock: true },
+        { id: "Size 8 (16mm)", label: "Size 8 (15.3 mm)", inStock: true },
+        { id: "Size 9 (17mm)", label: "Size 9 (15.6 mm)", inStock: true },
+        { id: "Size 10 (18mm)", label: "Size 10 (16.0 mm)", inStock: true },
+        { id: "Size 11 (19mm)", label: "Size 11 (16.3 mm)", inStock: true },
+      ],
+    },
   },
   {
-    slug: "archive-project-tee",
-    name: "Archive Project Tee",
-    code: "N°03",
-    drop: "drop-01",
-    dropLabel: "Chapter 01 · Yeoubi Originals",
-    category: "tees",
-    price: "Rs. 899.00",
-    originalPrice: "Rs. 1,199.00",
-    img: archiveFront,
-    imgBack: archiveBack,
+    id: "bramble-thorn-ring",
+    slug: "bramble-thorn-ring",
+    name: "Bramble Thorn Crown Ring",
+    code: "N°24",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "rings",
+    price: "Rs. 749.00",
+    originalPrice: "Rs. 1,099.00",
+    img: brambleThornRingFront,
+    imgBack: brambleThornRingAlt,
+    primaryImageLabel: "Macro",
+    altImageLabel: "On Finger",
     ratio: "aspect-[3/4]",
     description:
-      "Vintage-washed earth canvas carrying our studio archive print. Heavy weight, heavy feel, built to outlast the season.",
+      "An intricate openwork bramble crown composed of interlocking metal thorns. Bold architectural ring with smooth inner comfort band.",
     details: [
-      "240gsm ring-spun cotton",
-      "Vintage-washed earth tone",
-      "Studio archive print",
-      "Garment dyed & washed",
+      "Drop 03 · Accessories",
+      "Intertwined thorny vine openwork pattern",
+      "Smooth polished inner comfort-fit surface",
+      "Antiqued shading in low crevices for depth",
     ],
-    fabric: "100% ring-spun cotton",
-    gsm: 240,
-    fit: "Relaxed fit — shoulders sit slightly dropped, body hangs loose.",
-    washCare: [
-      "Machine wash cold, inside out",
-      "Do not bleach",
-      "Tumble dry low or line dry",
-      "Warm iron only if needed, avoid the print",
+    material: "[FILL IN: Cast 316L Stainless Steel]",
+    finish: "High-Polish Chrome with Smoked Shadow Recesses",
+    fit: "True to size. Refer to Ring Size Chart.",
+    washCare: ["Waterproof", "Wipe with dry microfiber cloth"],
+    availableSizes: ["Size 8 (16mm)", "Size 9 (17mm)", "Size 10 (18mm)", "Size 12 (20mm)"],
+    stock: {
+      "Size 8 (16mm)": 10,
+      "Size 9 (17mm)": 15,
+      "Size 10 (18mm)": 14,
+      "Size 12 (20mm)": 8,
+    },
+    status: "coming-soon",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 03", "Ring", "Crown"],
+    wearItWith: ["signature-tee-art-galleries", "gothic-cuban-link"],
+    variantSpec: {
+      type: "ring_size",
+      label: "Ring Size (India)",
+      options: [
+        { id: "Size 8 (16mm)", label: "Size 8 (15.3 mm)", inStock: true },
+        { id: "Size 9 (17mm)", label: "Size 9 (15.6 mm)", inStock: true },
+        { id: "Size 10 (18mm)", label: "Size 10 (16.0 mm)", inStock: true },
+        { id: "Size 12 (20mm)", label: "Size 12 (16.7 mm)", inStock: true },
+      ],
+    },
+  },
+  {
+    id: "spider-signet-ring",
+    slug: "spider-signet-ring",
+    name: "Spider Signet Ring",
+    code: "N°25",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "rings",
+    price: "Rs. 799.00",
+    originalPrice: "Rs. 1,199.00",
+    img: spiderSignetRingFront,
+    imgBack: spiderSignetRingAlt,
+    primaryImageLabel: "Macro",
+    altImageLabel: "On Finger",
+    ratio: "aspect-[3/4]",
+    description:
+      "A heavy signet ring crowned with a 3D arachnid silhouette with obsidian-black cabochon stone center.",
+    details: [
+      "Drop 03 · Accessories",
+      "Sculpted spider setting with black gemstone center",
+      "Solid chunky signet shoulders",
+      "Mirror finished shank",
     ],
-    availableSizes: ["XS", "S", "M", "L", "XL"],
-    stock: { XS: 1, S: 3, M: 4, L: 4, XL: 2 },
+    material: "[FILL IN: 316L Stainless Steel & Synthetic Obsidian Onyx]",
+    finish: "Mirror Polish Silver",
+    fit: "Standard ring sizing (7-11).",
+    washCare: ["Store in pouch", "Clean with damp cloth and dry immediately"],
+    availableSizes: ["Size 7 (15mm)", "Size 8 (16mm)", "Size 9 (17mm)", "Size 10 (18mm)", "Size 11 (19mm)"],
+    stock: {
+      "Size 7 (15mm)": 6,
+      "Size 8 (16mm)": 11,
+      "Size 9 (17mm)": 12,
+      "Size 10 (18mm)": 9,
+      "Size 11 (19mm)": 4,
+    },
+    status: "coming-soon",
+    isUnisex: true,
+    tags: ["Drop 03", "Ring", "Signet"],
+    wearItWith: ["yeoubi-ringer-tee", "barbed-waist-chain"],
+    variantSpec: {
+      type: "ring_size",
+      label: "Ring Size (India)",
+      options: [
+        { id: "Size 7 (15mm)", label: "Size 7 (15.0 mm)", inStock: true },
+        { id: "Size 8 (16mm)", label: "Size 8 (15.3 mm)", inStock: true },
+        { id: "Size 9 (17mm)", label: "Size 9 (15.6 mm)", inStock: true },
+        { id: "Size 10 (18mm)", label: "Size 10 (16.0 mm)", inStock: true },
+        { id: "Size 11 (19mm)", label: "Size 11 (16.3 mm)", inStock: true },
+      ],
+    },
+  },
+  {
+    id: "vampire-fang-band",
+    slug: "vampire-fang-band",
+    name: "Vampire Fang Minimal Band",
+    code: "N°26",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "rings",
+    price: "Rs. 599.00",
+    originalPrice: "Rs. 899.00",
+    img: vampireFangBandFront,
+    imgBack: vampireFangBandAlt,
+    primaryImageLabel: "Macro",
+    altImageLabel: "On Finger",
+    ratio: "aspect-[3/4]",
+    description:
+      "A sleek minimalist silver band with subtle dual vampire fangs protruding slightly over the lower edge. Quiet yet lethal.",
+    details: [
+      "Drop 03 · Accessories",
+      "Minimal front profile with subtle fang accents",
+      "Subtle beveled edge",
+      "Stamped internal hallmark",
+    ],
+    material: "[FILL IN: 316L Stainless Steel]",
+    finish: "High-Gloss Liquid Chrome",
+    fit: "Comfort-fit band (Sizes 7-11).",
+    washCare: ["Waterproof", "Wipe clean with cloth"],
+    availableSizes: ["Size 7 (15mm)", "Size 8 (16mm)", "Size 9 (17mm)", "Size 10 (18mm)", "Size 11 (19mm)"],
+    stock: {
+      "Size 7 (15mm)": 8,
+      "Size 8 (16mm)": 15,
+      "Size 9 (17mm)": 16,
+      "Size 10 (18mm)": 10,
+      "Size 11 (19mm)": 5,
+    },
+    status: "coming-soon",
+    isUnisex: true,
+    tags: ["Drop 03", "Ring"],
+    wearItWith: ["playboi-tee-white", "barbed-rosary-chain"],
+    variantSpec: {
+      type: "ring_size",
+      label: "Ring Size (India)",
+      options: [
+        { id: "Size 7 (15mm)", label: "Size 7 (15.0 mm)", inStock: true },
+        { id: "Size 8 (16mm)", label: "Size 8 (15.3 mm)", inStock: true },
+        { id: "Size 9 (17mm)", label: "Size 9 (15.6 mm)", inStock: true },
+        { id: "Size 10 (18mm)", label: "Size 10 (16.0 mm)", inStock: true },
+        { id: "Size 11 (19mm)", label: "Size 11 (16.3 mm)", inStock: true },
+      ],
+    },
   },
 ];
 
+/** Helper lookup functions */
 export function getPieceBySlug(slug: string): Piece | undefined {
   return pieces.find((p) => p.slug === slug);
+}
+
+export function getPieceById(id: string): Piece | undefined {
+  return pieces.find((p) => p.id === id);
+}
+
+export function getPiecesByCategory(category: PieceCategory): Piece[] {
+  return pieces.filter((p) => p.category === category);
+}
+
+export function getPiecesBySubCategory(subCategory: AccessorySubCategory): Piece[] {
+  return pieces.filter((p) => p.subCategory === subCategory);
+}
+
+export function getPiecesByDrop(drop: DropChapter): Piece[] {
+  return pieces.filter((p) => p.drop === drop);
+}
+
+export function getFeaturedAccessories(): Piece[] {
+  return pieces.filter((p) => p.category === "accessories" && p.featured);
 }

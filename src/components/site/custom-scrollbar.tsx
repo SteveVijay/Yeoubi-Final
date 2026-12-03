@@ -45,7 +45,7 @@ export function CustomScrollbar() {
   if (!mounted) return null;
 
   return (
-    <div className="fixed right-2 top-6 bottom-6 z-50 w-3 select-none pointer-events-none">
+    <div className="hidden md:block fixed right-2 top-6 bottom-6 z-50 w-3 select-none pointer-events-none">
       <div ref={trackRef} className="relative h-full w-full">
         <motion.div
           style={{ top: springY, height: THUMB_HEIGHT }}

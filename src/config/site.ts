@@ -16,3 +16,11 @@ export const INSTAGRAM_URL = "https://ig.me/m/yeoubi.inc";
 export const BAG_KEY = "yeoubi.bag";
 export const DROP_LIST_KEY = "yeoubi.droplist";
 export const WISHLIST_KEY = "yeoubi.wishlist";
+
+/** Site-wide maintenance gate — set to false when launching Drop 03 on web. */
+export const MAINTENANCE_MODE = true;
+
+/** Seasonal December mode — set to false in January to revert cleanly. */
+export const CHRISTMAS_MODE = true;
+export const WINTER_PROMO_CODE = "WINTER10";
+export const WINTER_DISCOUNT_PERCENT = 10;

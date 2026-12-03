@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1067" width="800" height="1067" fill="none">
+    <defs>
+      <!-- Subtle Transparent Spotlight Glow fading seamlessly into page background -->
+      <radialGradient id="rimLight_spider-signet-ring_front" cx="50%" cy="46%" r="48%">
+        <stop offset="0%" stop-color="#3a3733" stop-opacity="0.45"/>
+        <stop offset="55%" stop-color="#242220" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#171615" stop-opacity="0"/>
+      </radialGradient>
+      
+      <!-- Liquid Chrome Metal Shading -->
+      <linearGradient id="metal_spider_signet_ring_front" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="18%" stop-color="#e8e8e8"/>
+        <stop offset="38%" stop-color="#8c8c8c"/>
+        <stop offset="52%" stop-color="#2e2e2e"/>
+        <stop offset="70%" stop-color="#d6d6d6"/>
+        <stop offset="85%" stop-color="#a6a6a6"/>
+        <stop offset="100%" stop-color="#4a4a4a"/>
+      </linearGradient>
+
+      <!-- Spherical Lighting -->
+      <radialGradient id="sphereShading" cx="35%" cy="32%" r="65%">
+        <stop offset="0%" stop-color="#55534f"/>
+        <stop offset="45%" stop-color="#1f1e1c"/>
+        <stop offset="90%" stop-color="#0d0c0b"/>
+      </radialGradient>
+
+      <radialGradient id="specularReflect" cx="30%" cy="25%" r="35%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Soft Drop Shadows & Ambient Occlusion -->
+      <filter id="dropGlow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000000" flood-opacity="0.9"/>
+        <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#ffffff" flood-opacity="0.15"/>
+      </filter>
+    </defs>
+
+    <rect width="100%" height="100%" fill="url(#rimLight_spider-signet-ring_front)"/>
+
+    <!-- Soft Floor Reflection / Contact Shadow -->
+    <ellipse cx="400" cy="580" rx="260" ry="70" fill="#060505" opacity="0.85" filter="blur(30px)"/>
+
+    <!-- 3D Studio Lit Product Silhouette -->
+    <g transform="translate(400, 480) scale(1.0)">
+      
+      <!-- Sculpted Gothic Metal Ring -->
+      <ellipse cx="0" cy="40" rx="110" ry="50" fill="none" stroke="#0a0a09" stroke-width="40"/>
+      <ellipse cx="0" cy="30" rx="110" ry="50" fill="none" stroke="url(#metal_spider_signet_ring_front)" stroke-width="32" filter="url(#dropGlow)"/>
+      <!-- Top Detailed Motif -->
+      <path d="M-80 -20 L-40 -80 L0 -30 L40 -80 L80 -20 L40 0 L-40 0 Z" 
+            fill="url(#metal_spider_signet_ring_front)" stroke="#ffffff" stroke-width="2" stroke-opacity="0.8"/>
+      <circle cx="0" cy="-30" r="14" fill="#0d0c0b" stroke="url(#metal_spider_signet_ring_front)" stroke-width="4"/>
+    
+    </g>
+  </svg>

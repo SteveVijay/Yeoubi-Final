@@ -8,6 +8,12 @@ import { safeStorage } from "@/lib/safe-storage";
  * Read credentials from Vite environment variables (VITE_FIREBASE_*)
  * with fallback initialization for local/dev environment.
  */
+const hasFirebaseConfig = Boolean(
+  import.meta.env.VITE_FIREBASE_API_KEY &&
+    import.meta.env.VITE_FIREBASE_PROJECT_ID &&
+    import.meta.env.VITE_FIREBASE_APP_ID
+);
+
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyYEOUBI_DEMO_API_KEY",
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "yeoubi-showcase.firebaseapp.com",
@@ -17,15 +23,17 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:123456789012:web:abc123def456",
 };
 
-// Initialize Firebase App singleton
-let app: FirebaseApp;
+// Initialize Firebase App singleton only when real credentials are configured
+let app: FirebaseApp | null = null;
 let db: Firestore | null = null;
 
-try {
-  app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-  db = getFirestore(app);
-} catch (error) {
-  console.warn("Firebase initialization warning (using local fallback mode):", error);
+if (hasFirebaseConfig) {
+  try {
+    app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+    db = getFirestore(app);
+  } catch (error) {
+    console.warn("Firebase initialization warning (using local fallback mode):", error);
+  }
 }
 
 export { app, db };

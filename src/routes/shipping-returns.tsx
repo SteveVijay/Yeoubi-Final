@@ -15,6 +15,7 @@ export const Route = createFileRoute("/shipping-returns")({
       { name: "twitter:title", content: PAGES_SEO.shippingReturns.title },
       { name: "twitter:description", content: PAGES_SEO.shippingReturns.description },
     ],
+    links: [{ rel: "canonical", href: "https://yeoubi.in/shipping-returns" }],
   }),
   component: ShippingReturnsPage,
 });
@@ -22,75 +23,61 @@ export const Route = createFileRoute("/shipping-returns")({
 function ShippingReturnsPage() {
   return (
     <PageShell>
-      <section className="px-6 pb-16 pt-32 md:pb-20 md:pt-40">
-        <p className="label">(01) — Shipping &amp; Returns</p>
-        <h1 className="text-display mt-4 text-5xl md:text-7xl">Shipping &amp; returns.</h1>
-        <p className="mt-6 max-w-lg text-muted-foreground">
-          Everything you need to know before you DM us an order.
+      <section className="px-6 pb-16 pt-32 md:pb-20 md:pt-40 max-w-6xl mx-auto">
+        <p className="label font-mono uppercase tracking-widest text-accent">(01) — Store Policies</p>
+        <h1 className="text-display mt-4 text-5xl md:text-7xl italic">Shipping &amp; returns.</h1>
+        <p className="mt-6 max-w-lg text-muted-foreground leading-relaxed">
+          Transparent, fair terms for our garments and cyber-gothic metal hardware.
         </p>
       </section>
 
-      <section className="grid grid-cols-1 gap-12 px-6 pb-24 md:grid-cols-3 md:pb-32">
-        <div>
-          <p className="label mb-4">Shipping</p>
-          <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
-            <li>— We ship within India and internationally.</li>
-            <li>— Tell us your shipping location when you DM your order.</li>
-            <li>— Orders are dispatched within one week of payment confirmation.</li>
-            <li>— Delivery takes up to one week after dispatch.</li>
-            <li>
-              — Your tracking link is shared and updated through our{" "}
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-foreground"
-              >
-                Instagram Stories
-              </a>
-              .
-            </li>
+      <section className="grid grid-cols-1 gap-12 px-6 pb-24 md:grid-cols-3 md:pb-32 max-w-6xl mx-auto">
+        {/* Shipping Column */}
+        <div className="rounded-xl border border-border/70 bg-surface/40 p-6 space-y-4">
+          <p className="label text-accent font-mono uppercase">Shipping &amp; Dispatch</p>
+          <ul className="space-y-2.5 text-xs sm:text-sm leading-relaxed text-muted-foreground font-mono">
+            <li>— Ships within India and internationally.</li>
+            <li>— Free standard shipping across India on all prepaid orders.</li>
+            <li>— <strong className="text-foreground">Dispatch Window:</strong> Hand-inspected and dispatched from our Kerala studio within 1 week of payment.</li>
+            <li>— <strong className="text-foreground">Delivery Window:</strong> Arrives within 1 week after courier dispatch.</li>
+            <li>— Tracking number sent directly to your phone &amp; email upon courier handover.</li>
           </ul>
         </div>
 
-        <div>
-          <p className="label mb-4">Payment</p>
-          <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
-            <li>— Prepaid only — we do not offer Cash on Delivery (COD).</li>
-            <li>— We accept UPI, bank transfer, and other prepaid methods.</li>
-            <li>— Payment details are shared after you DM us your order.</li>
-            <li>— Your order is confirmed only after payment is received.</li>
+        {/* Payment Column */}
+        <div className="rounded-xl border border-border/70 bg-surface/40 p-6 space-y-4">
+          <p className="label text-accent font-mono uppercase">Payment &amp; Prepaid Policy</p>
+          <ul className="space-y-2.5 text-xs sm:text-sm leading-relaxed text-muted-foreground font-mono">
+            <li>— <strong className="text-foreground">100% Prepaid only:</strong> We strictly do NOT offer Cash on Delivery (COD).</li>
+            <li>— We accept UPI (GPay, PhonePe, Paytm), Debit/Credit Cards, and Netbanking via Razorpay.</li>
+            <li>— You can also choose secondary manual checkout via Instagram DM.</li>
+            <li>— Your order is instantly queued into production once payment clears.</li>
             <li>
-              — Full details on{" "}
-              <Link to="/payment" className="underline hover:text-foreground">
-                payment &amp; security
+              — Learn more on our{" "}
+              <Link to="/payment" className="underline text-accent hover:text-foreground">
+                payment &amp; security guide
               </Link>
               .
             </li>
           </ul>
         </div>
 
-        <div>
-          <p className="label mb-4">Returns &amp; replacements</p>
-          <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
-            <li>— Defective or incorrect items are replaced at no additional cost.</li>
+        {/* Returns & Hygiene Policy Column */}
+        <div className="rounded-xl border border-border/70 bg-surface/40 p-6 space-y-4">
+          <p className="label text-accent font-mono uppercase">Returns, Exchanges &amp; Hygiene</p>
+          <ul className="space-y-2.5 text-xs sm:text-sm leading-relaxed text-muted-foreground font-mono">
+            <li>— Defective or incorrect items are replaced at zero cost.</li>
             <li>
-              — <span className="text-foreground">Video proof required:</span> you must send an
-              unboxing video to be eligible for a replacement.
+              — <strong className="text-foreground">Unboxing Video Required:</strong> You must record a continuous unboxing video upon opening the courier package to be eligible for defect replacement.
             </li>
-            <li>— No video proof means no replacement — this is how we verify claims fairly.</li>
+            <li>— Apparel size exchanges accepted within 7 days of delivery (unworn, unwashed, original tags attached).</li>
             <li>
-              — Size exchanges accepted within 7 days of delivery, unworn and unwashed, tags on.
+              — <strong className="text-amber-400">Hygiene Policy for Accessories:</strong> For sanitary and personal hygiene reasons, ear cuffs &amp; rings are strictly non-returnable and non-exchangeable unless received defective with video proof.
             </li>
-            <li>— We don't accept returns for change of mind.</li>
+            <li>— No change-of-mind refunds.</li>
             <li>
-              — To start a replacement or exchange, DM{" "}
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-foreground"
-              >
+              — For support, reach out to{" "}
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="underline hover:text-foreground">
                 @yeoubi.inc
               </a>{" "}
               or email{" "}
@@ -100,26 +87,6 @@ function ShippingReturnsPage() {
               .
             </li>
           </ul>
-        </div>
-      </section>
-
-      <section className="px-6 pb-24 md:pb-32">
-        <div className="flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-8">
-          <Link
-            to="/order-process"
-            className="label border-b border-foreground pb-1 hover:text-accent"
-          >
-            → How ordering works
-          </Link>
-          <Link
-            to="/size-chart"
-            className="label border-b border-foreground pb-1 hover:text-accent"
-          >
-            → Size chart
-          </Link>
-          <Link to="/contact" className="label border-b border-foreground pb-1 hover:text-accent">
-            → Contact us
-          </Link>
         </div>
       </section>
     </PageShell>

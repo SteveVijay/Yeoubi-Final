@@ -9,16 +9,24 @@ import { EASE } from "@/lib/motion";
  * Animates a single Yeoubi logo cleanly without duplication.
  */
 export function Preloader() {
-  const [gone, setGone] = useState(false);
+  const [gone, setGone] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return Boolean((window as Window & { __yeoubiLoaded?: boolean }).__yeoubiLoaded);
+  });
   if (gone) return null;
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background px-6"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background px-6 overflow-hidden"
       initial={{ y: 0 }}
       animate={{ y: "-100%" }}
       transition={{ duration: 1.1, ease: EASE, delay: 1.5 }}
-      onAnimationComplete={() => setGone(true)}
+      onAnimationComplete={() => {
+        if (typeof window !== "undefined") {
+          (window as Window & { __yeoubiLoaded?: boolean }).__yeoubiLoaded = true;
+        }
+        setGone(true);
+      }}
     >
       {/* Single Yeoubi Logo */}
       <motion.img

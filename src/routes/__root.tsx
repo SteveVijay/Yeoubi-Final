@@ -8,12 +8,15 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { CartProvider } from "@/lib/cart-context";
+import { WishlistProvider } from "@/lib/wishlist-context";
 import { CustomScrollbar } from "@/components/site/custom-scrollbar";
 
 import { SITE_SEO_CONFIG, ORGANIZATION_JSON_LD, WEBSITE_JSON_LD } from "@/config/seo-content";
+import { MAINTENANCE_MODE } from "@/config/site";
+import { MaintenanceScreen } from "@/components/site/maintenance-screen";
 
 import appCss from "../styles.css?url";
 
@@ -24,7 +27,7 @@ function NotFoundComponent() {
         <p className="label">404 — Not Found</p>
         <h1 className="text-display mt-6 text-6xl">Off the map.</h1>
         <p className="mt-4 text-sm text-muted-foreground">
-          This page has drifted out of the collection.
+          This piece or route has drifted out of the collection.
         </p>
         <div className="mt-8">
           <Link
@@ -74,7 +77,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1, viewport-fit=cover",
+      },
       { title: SITE_SEO_CONFIG.defaultTitle },
       { name: "description", content: SITE_SEO_CONFIG.defaultDescription },
       { name: "keywords", content: SITE_SEO_CONFIG.globalKeywords.join(", ") },
@@ -96,12 +102,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "canonical", href: SITE_SEO_CONFIG.siteUrl },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap",
       },
     ],
   }),
@@ -150,13 +155,22 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  if (MAINTENANCE_MODE) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <MaintenanceScreen />
+      </QueryClientProvider>
+    );
+  }
   return (
     <QueryClientProvider client={queryClient}>
-      <CartProvider>
-        <Outlet />
-        <CustomScrollbar />
-        <Toaster position="bottom-right" />
-      </CartProvider>
+      <WishlistProvider>
+        <CartProvider>
+          <Outlet />
+          <CustomScrollbar />
+          <Toaster position="bottom-right" />
+        </CartProvider>
+      </WishlistProvider>
     </QueryClientProvider>
   );
 }

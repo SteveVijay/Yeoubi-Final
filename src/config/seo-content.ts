@@ -1,8 +1,9 @@
 /**
  * YEOUBI — Centralized SEO & Metadata Configuration
  * 
- * Edit this file to manually update any SEO title, description, keywords,
- * OpenGraph attributes, or search engine metadata across the entire website.
+ * Accurately covers Drop 01, Drop 02, and Drop 03 Accessories.
+ * Fixes template bugs, generates per-page canonicals, and builds
+ * Product, Offer, and BreadcrumbList JSON-LD schemas.
  */
 
 export type PageSeoMeta = {
@@ -28,11 +29,11 @@ export const SITE_SEO_CONFIG = {
   contactEmail: "yeoubi.inc@gmail.com",
   country: "India",
   locale: "en_IN",
-  defaultTitle: "YEOUBI | 여우비 — Independent Streetwear Studio",
-  defaultDescription: "Independent streetwear studio based in India. Quiet garments for restless people. Heavyweight tees, oversized silhouettes, and limited seasonal drops.",
+  defaultTitle: "YEOUBI - Unisex Streetwear, Scarves & Accessories",
+  defaultDescription:
+    "Independent streetwear and cyber-gothic hardware studio from Kerala, India. Heavyweight 240 GSM combed cotton tees, poly-woven satin scarves, and surgical steel jewelry.",
   themeColor: "#161514",
 
-  /** Default fallback keywords across the entire site */
   globalKeywords: [
     "YEOUBI",
     "Yeoubi streetwear",
@@ -40,188 +41,235 @@ export const SITE_SEO_CONFIG = {
     "unisex streetwear India",
     "heavyweight cotton tees",
     "240 GSM t-shirts",
+    "poly-woven satin scarves",
+    "cyber-gothic jewelry India",
+    "ear cuffs without piercing",
+    "waist chains streetwear",
+    "liquid metal rings",
     "minimalist clothing brand",
     "quiet garments restless people",
-    "independent fashion studio India",
-    "boxy fit t-shirts",
-    "small run streetwear drops",
     "Kerala streetwear label",
+    "Drop 03 accessories",
   ],
 };
 
 /**
  * Static Page Metadata Configuration
- * Customize titles, meta descriptions, and keywords for every main route here.
  */
 export const PAGES_SEO: Record<string, PageSeoMeta> = {
   home: {
-    title: "YEOUBI - Unisex Streetwear & Heavyweight Tees | Chapter 01",
+    title: "YEOUBI - Unisex Streetwear, Tees, Scarves & Accessories",
     description:
-      "YEOUBI is an independent unisex streetwear label from India. Chapter 01 features 240 GSM ring-spun heavyweight cotton tees — Signature Art Galleries, Ringer, and Archive Project. Small runs, everyday, minimalist.",
+      "YEOUBI is an independent streetwear studio from Kerala, India. Explore Drop 01 Originals, Drop 02 Heated Drop tees & satin scarves, and Drop 03 cyber-gothic metal accessories. Quiet garments for restless people.",
     keywords: [
       "YEOUBI streetwear",
       "unisex streetwear India",
+      "Drop 01",
+      "Drop 02 Heated Drop",
+      "Drop 03 Accessories",
       "heavyweight cotton tees",
-      "240 GSM t-shirts",
-      "Chapter 01 drop",
-      "Signature Art Galleries tee",
-      "Yeoubi ringer tee",
-      "Archive project tee",
-      "minimalist boxy tees",
+      "satin scarves",
+      "ear cuffs",
+      "waist chains",
+      "Kerala fashion studio",
+    ],
+  },
+  accessories: {
+    title: "Drop 03 Accessories & Hardware | YEOUBI",
+    description:
+      "Explore Yeoubi Drop 03 accessories: surgical steel ear cuffs, industrial waist chains, modular charms, spiked waist pendants, and liquid metal rings.",
+    keywords: [
+      "YEOUBI accessories",
+      "Drop 03 hardware",
+      "cyber-gothic metal",
+      "ear cuffs no piercing",
+      "streetwear waist chains",
+      "liquid metal rings",
+      "316L stainless steel jewelry",
     ],
   },
   studio: {
-    title: "Studio — Brand Philosophy, Craftsmanship & Culture | YEOUBI",
+    title: "Studio — Collaborations, Photos & Customer Fits | YEOUBI",
     description:
-      "Inside the YEOUBI studio. Discover the Korean story of Yeoubi (sunshower), 240 GSM fabric engineering, small-batch manufacturing, and quiet streetwear culture.",
+      "YEOUBI Studio: creative collaborations, campaign photos and videos, and fits sent in by customers.",
     keywords: [
       "YEOUBI studio",
-      "Korean sunshower meaning",
-      "streetwear brand philosophy",
-      "heavyweight fabric engineering",
-      "small run apparel manufacturing",
-      "Indian streetwear label story",
-    ],
-  },
-  stockists: {
-    title: "Stockists & Drop 03 Countdown | YEOUBI Studio",
-    description:
-      "YEOUBI is an online-only independent streetwear studio. Count down to Drop 03, get drop list notifications, and find official release details.",
-    keywords: [
-      "YEOUBI stockists",
-      "YEOUBI drop 03 countdown",
-      "buy YEOUBI online",
-      "streetwear release dates India",
-      "drop list signup",
+      "YEOUBI collaborations",
+      "YEOUBI customer photos",
+      "streetwear lookbook archive",
     ],
   },
   journalIndex: {
-    title: "Journal — Studio Process Notes & Brand Story | YEOUBI",
+    title: "Journal — Notes from the Studio | YEOUBI",
     description:
-      "Read process notes, design stories, fabric research, and the four-year journey of building YEOUBI from Kerala to the world.",
+      "Unfiltered studio dispatches, process notes, and creative essays on garment construction and underground culture from YEOUBI.",
     keywords: [
       "YEOUBI journal",
-      "building a streetwear brand",
-      "clothing studio blog",
-      "four years to begin Yeoubi",
-      "fashion founder story India",
-    ],
-  },
-  sizeChart: {
-    title: "Size Chart & Fit Guide — Heavyweight Boxy Tees | YEOUBI",
-    description:
-      "Detailed size guide and garment measurements for YEOUBI Chapter 01 unisex tees. Check chest width, shoulder drop, and length specs.",
-    keywords: [
-      "YEOUBI size guide",
-      "heavyweight tee size chart",
-      "oversized boxy fit measurements",
-      "unisex t-shirt size guide",
-    ],
-  },
-  shippingReturns: {
-    title: "Shipping, Tracking & Easy Returns Policy | YEOUBI",
-    description:
-      "Everything about YEOUBI pan-India shipping timelines, dispatch updates, order tracking, and hassle-free returns & replacement terms.",
-    keywords: [
-      "YEOUBI shipping policy",
-      "pan India clothing delivery",
-      "streetwear returns policy",
-      "YEOUBI order tracking",
-    ],
-  },
-  contact: {
-    title: "Contact YEOUBI Studio — Customer Care & Collaborations",
-    description:
-      "Get in touch with the YEOUBI team for order help, sizing questions, press inquiries, and creative streetwear collaborations.",
-    keywords: [
-      "contact YEOUBI",
-      "YEOUBI customer support",
-      "YEOUBI email",
-      "streetwear collaboration India",
+      "streetwear design notes",
+      "studio dispatches",
+      "fashion archive India",
     ],
   },
   orderProcess: {
-    title: "Order Process & Direct Purchasing Guide | YEOUBI",
+    title: "How Ordering Works & Fulfillment Protocol | YEOUBI",
     description:
-      "How ordering works at YEOUBI studio. Step-by-step guide to securing your size in our limited small-run drops.",
+      "Instant online checkout via Razorpay (UPI, Cards, Netbanking) plus Instagram DM ordering. 100% prepaid with defect replacement guarantee.",
     keywords: [
-      "how to buy YEOUBI",
-      "YEOUBI order guide",
-      "small run streetwear purchase",
+      "how to order YEOUBI",
+      "YEOUBI order process",
+      "prepaid streetwear checkout",
+      "unboxing replacement guarantee",
     ],
   },
-  payment: {
-    title: "Payment Methods & Order Confirmation | YEOUBI",
+  shippingReturns: {
+    title: "Shipping & Returns Policy | YEOUBI",
     description:
-      "Accepted payment options at YEOUBI studio including UPI, net banking, and direct manual order confirmation.",
+      "Free shipping across India. Dispatch within 1 week of payment, delivery within 1 week of dispatch. 7-day apparel exchanges. Hygiene policy for jewelry.",
     keywords: [
-      "YEOUBI payment options",
-      "UPI payment streetwear",
-      "secure checkout Yeoubi",
+      "YEOUBI shipping policy",
+      "YEOUBI return policy",
+      "jewelry hygiene policy",
+      "dispatch timeline",
     ],
+  },
+  sizeChart: {
+    title: "Fit Guide & Size Charts — Tees, Scarves & Rings | YEOUBI",
+    description:
+      "Complete sizing guide for Drop 02 oversized tees, Drop 01 boxy tees, satin scarves, India ring sizes (7-20), waist chains, and necklace lengths.",
+    keywords: [
+      "YEOUBI size chart",
+      "oversized tee fit guide",
+      "India ring size chart",
+      "waist chain length guide",
+      "scarf dimensions",
+    ],
+  },
+  contact: {
+    title: "Contact & Studio Inquiry | YEOUBI",
+    description:
+      "Connect with the YEOUBI studio team in Kerala, India via Instagram DM @yeoubi.inc or email yeoubi.inc@gmail.com.",
+    keywords: ["contact YEOUBI", "Yeoubi Instagram", "studio email"],
+  },
+  payment: {
+    title: "Payment Methods & Security | YEOUBI",
+    description:
+      "Accepted prepaid payment options: UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, and Netbanking via Razorpay. 100% secure checkout.",
+    keywords: ["YEOUBI payment", "UPI payment", "Razorpay checkout", "prepaid only"],
   },
 };
 
 /**
  * Helper to build custom meta objects for Product pages
+ * Correctly distinguishes between Tees, Scarves, and Accessories
  */
 export function getProductSeo(piece: {
   name: string;
   description: string;
   price: string;
   code: string;
-  fabric: string;
+  category?: string;
+  subCategory?: string;
+  fabric?: string;
+  material?: string;
   gsm?: number;
   slug: string;
   img: string;
   drop?: string;
 }): PageSeoMeta & { jsonLd: object } {
-  const isDrop2 = piece.drop === "drop-02";
-  const title = `${piece.name} (${piece.code}) — ${isDrop2 ? "Heavyweight Oversized Tee" : "240 GSM Heavyweight Tee"} | YEOUBI`;
-  const description = `${piece.name}: ${piece.description} ${piece.gsm ? `${piece.gsm} GSM ` : ""}${piece.fabric}. ${isDrop2 ? "Unisex oversized fit" : "Unisex boxy fit"}. Price: ${piece.price}. Limited small run.`;
-  const fullUrl = `${SITE_SEO_CONFIG.siteUrl}/product/${piece.slug}`;
+  const isScarf = piece.category === "scarves";
+  const isAccessory = piece.category === "accessories";
+  const isDrop2Tee = piece.drop === "drop-02" && !isScarf && !isAccessory;
 
-  // Extract numeric price for Schema.org
-  const numericPrice = piece.price.replace(/[^0-9.]/g, "") || "899";
+  // Accurate title per category (fixes 'undefined GSM tee' / 'Heavyweight Oversized Tee' on scarf)
+  let title = `${piece.name} (${piece.code}) | YEOUBI`;
+  let schemaCategory = "Apparel > Clothing > Shirts & Tops";
+  const material = isAccessory ? piece.material || "316L Stainless Steel" : piece.fabric || "Cotton";
+
+  if (isAccessory) {
+    const subLabel = piece.subCategory ? piece.subCategory.replace("-", " ") : "hardware";
+    title = `${piece.name} (${piece.code}) — 316L ${subLabel} | YEOUBI`;
+    schemaCategory = `Apparel & Accessories > Jewelry > ${subLabel}`;
+  } else if (isScarf) {
+    title = `${piece.name} (${piece.code}) — Poly-Woven Satin Scarf | YEOUBI`;
+    schemaCategory = "Apparel & Accessories > Clothing Accessories > Scarves & Bandanas";
+  } else if (isDrop2Tee) {
+    title = `${piece.name} (${piece.code}) — 240 GSM Oversized Streetwear Tee | YEOUBI`;
+  } else {
+    title = `${piece.name} (${piece.code}) — 240 GSM Boxy Streetwear Tee | YEOUBI`;
+  }
+
+  const description = `${piece.name} (${piece.code}): ${piece.description} Price: ${piece.price}.`;
+  const fullUrl = `${SITE_SEO_CONFIG.siteUrl}/product/${piece.slug}`;
+  const numericPrice = piece.price.replace(/[^0-9.]/g, "") || "799";
 
   const jsonLd = {
     "@context": "https://schema.org/",
-    "@type": "Product",
-    name: piece.name,
-    image: [piece.img],
-    description: piece.description,
-    sku: piece.code,
-    brand: {
-      "@type": "Brand",
-      name: SITE_SEO_CONFIG.brandName,
-    },
-    offers: {
-      "@type": "Offer",
-      url: fullUrl,
-      priceCurrency: "INR",
-      price: numericPrice,
-      itemCondition: "https://schema.org/NewCondition",
-      availability: "https://schema.org/InStock",
-      seller: {
-        "@type": "Organization",
-        name: SITE_SEO_CONFIG.brandName,
+    "@graph": [
+      {
+        "@type": "Product",
+        name: piece.name,
+        image: [piece.img],
+        description: piece.description,
+        sku: piece.code,
+        brand: {
+          "@type": "Brand",
+          name: SITE_SEO_CONFIG.brandName,
+        },
+        offers: {
+          "@type": "Offer",
+          url: fullUrl,
+          priceCurrency: "INR",
+          price: numericPrice,
+          itemCondition: "https://schema.org/NewCondition",
+          availability: "https://schema.org/InStock",
+          seller: {
+            "@type": "Organization",
+            name: SITE_SEO_CONFIG.brandName,
+          },
+        },
+        material,
+        category: schemaCategory,
       },
-    },
-    material: piece.fabric,
-    category: "Apparel > Clothing > Shirts & Tops",
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_SEO_CONFIG.siteUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: isAccessory ? "Accessories" : isScarf ? "Scarves" : "Tees",
+            item: isAccessory
+              ? `${SITE_SEO_CONFIG.siteUrl}/accessories`
+              : `${SITE_SEO_CONFIG.siteUrl}/#collection`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: piece.name,
+            item: fullUrl,
+          },
+        ],
+      },
+    ],
   };
+
+  const keywords = [
+    piece.name,
+    piece.code,
+    "YEOUBI product",
+    isAccessory ? "streetwear jewelry India" : isScarf ? "satin scarf bandana" : `${piece.gsm || 240} GSM tee`,
+    material,
+  ];
 
   return {
     title,
     description,
-    keywords: [
-      piece.name,
-      piece.code,
-      `${piece.gsm} GSM tee`,
-      piece.fabric,
-      "YEOUBI product",
-      "buy heavyweight tee India",
-    ],
+    keywords,
     jsonLd,
   };
 }
