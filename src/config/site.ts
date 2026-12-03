@@ -18,7 +18,7 @@ export const DROP_LIST_KEY = "yeoubi.droplist";
 export const WISHLIST_KEY = "yeoubi.wishlist";
 
 /** Site-wide maintenance gate — set to false when launching Drop 03 on web. */
-export const MAINTENANCE_MODE = true;
+export const MAINTENANCE_MODE = false;
 
 /** Seasonal December mode — set to false in January to revert cleanly. */
 export const CHRISTMAS_MODE = true;
