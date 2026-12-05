@@ -215,19 +215,16 @@ function Hero() {
 
       <div className="relative z-10 flex flex-1 flex-col justify-between px-4 pb-8 pt-20 sm:px-6 sm:pb-12 sm:pt-28 md:pt-28 md:pb-16">
         <div className="flex items-start justify-between">
-          <motion.div
+          <motion.p
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 2.2 }}
-            className="mt-1 flex items-center gap-2 rounded-full border border-white/15 bg-background/40 px-3 py-1 sm:px-3.5 sm:py-1.5 backdrop-blur-md max-w-full"
+            className="label mt-1 text-[10px] sm:text-[11px] tracking-[0.16em] text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)]"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse shrink-0" />
-            <span className="label text-[9.5px] sm:text-[10px] tracking-[0.14em] sm:tracking-widest text-white/90 truncate">
-              {CHRISTMAS_MODE
-                ? "✦ IT'S TIMEEEEEEEEEEE · 2026"
-                : "DRP'01–02 · HEATED DROP · 2026"}
-            </span>
-          </motion.div>
+            {CHRISTMAS_MODE
+              ? "(04) — WINTER ✦ IT'S TIMEEEEEEEEEEE"
+              : "(04) — DRP'01–03 · ARCHIVE '26"}
+          </motion.p>
           <motion.p
             className="label hidden md:block max-w-[24ch] text-right text-white/75"
             initial={{ opacity: 0 }}

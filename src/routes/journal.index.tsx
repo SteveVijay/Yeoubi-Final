@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PAGES_SEO } from "@/config/seo-content";
-import journalBg from "@/assets/journal-bg.jpg";
+import journalBg from "@/assets/journal-bg.webp";
 import { Reveal } from "@/components/site/motion-bits";
 import { PageShell } from "@/components/site/page-shell";
 import { journalEntries } from "@/data/journal";
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/journal/")({
       { name: "twitter:title", content: PAGES_SEO.journalIndex.title },
       { name: "twitter:description", content: PAGES_SEO.journalIndex.description },
     ],
+    links: [{ rel: "preload", as: "image", href: journalBg }],
   }),
   component: JournalIndexPage,
 });
@@ -31,6 +32,11 @@ function JournalIndexPage() {
           <img
             src={journalBg}
             alt="Notes from the studio background"
+            width={1024}
+            height={682}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
             className="h-full w-full object-cover object-center opacity-40 filter contrast-105 brightness-95"
           />
           {/* Subtle gradient overlays for text readability */}
