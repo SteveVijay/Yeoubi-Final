@@ -7,6 +7,7 @@ import { Reveal, SplitWords } from "@/components/site/motion-bits";
 import { PageShell } from "@/components/site/page-shell";
 import { Preloader } from "@/components/site/preloader";
 import { HorizontalCollection } from "@/components/site/horizontal-collection";
+import { CampaignInterlude } from "@/components/site/campaign-interlude";
 import { DropCountdown } from "@/components/site/drop-countdown";
 import {
   Dialog,
@@ -25,6 +26,7 @@ import heroLeftFigure from "@/assets/hero-left-figure.png";
 import heroRightFigure from "@/assets/hero-right-figure.png";
 import manifestoBg from "@/assets/manifesto-bg.jpg";
 import look5 from "@/assets/look-05.webp";
+import campaignTees from "@/assets/campaign-tees.webp";
 import { PAGES_SEO } from "@/config/seo-content";
 import { CHRISTMAS_MODE, WINTER_DISCOUNT_PERCENT, WINTER_PROMO_CODE } from "@/config/site";
 import { pieces } from "@/data/pieces";
@@ -557,6 +559,16 @@ function Index() {
           description="Heavyweight 240 GSM combed ring-spun cotton. Custom boxy & oversized cuts engineered for everyday wear."
           viewAllLink={{ to: "/tees", text: "View All Tees" }}
           pieces={teePieces}
+        />
+
+        <CampaignInterlude
+          id="campaign-tees"
+          eyebrow="YEOUBI · GOLDEN HOUR"
+          headlineTop="Between the sun"
+          headlineAccent="and the storm."
+          note="Caught in the quiet hour before the rain comes down."
+          src={campaignTees}
+          alt="Three models wearing Yeoubi heavyweight streetwear tees on a concrete rooftop at dusk"
         />
 
         {/* 4. Horizontal Moving Collection: Satin Scarves */}
