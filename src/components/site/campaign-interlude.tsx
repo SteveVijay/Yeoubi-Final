@@ -57,7 +57,7 @@ export function CampaignInterlude({
     <section
       id={id}
       aria-label={alt}
-      className="w-full overflow-hidden border-b border-border/50"
+      className="w-full overflow-hidden bg-background"
     >
       <Reveal className="w-full">
         <figure className="relative w-full overflow-hidden [backface-visibility:hidden] [transform:translateZ(0)]">
@@ -86,6 +86,20 @@ export function CampaignInterlude({
               }`}
             />
           </picture>
+
+          {/* Subtle top & bottom seam blend into site obsidian background (leaves subjects untouched & sharp) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[14%] bg-gradient-to-b from-background/90 via-background/30 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[18%] bg-gradient-to-t from-background/95 via-background/35 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-[48%] bg-gradient-to-l from-background/45 via-background/12 to-transparent"
+          />
 
           <figcaption className="pointer-events-none absolute inset-y-0 right-0 z-10 flex w-[36%] sm:w-[36%] md:w-[35%] flex-col justify-center items-end pr-3 sm:pr-7 md:pr-12 lg:pr-16 text-right">
             <p className="hidden sm:block label text-[9px] md:text-[10.5px] tracking-[0.18em] !text-foreground/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
