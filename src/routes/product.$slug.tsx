@@ -194,7 +194,7 @@ function ProductPage() {
                 isAccessory
                   ? `object-cover p-0 ${activeImage === "front" ? piece.imageClass || "" : piece.imageClassBack || piece.imageClass || ""}`
                   : piece.drop === "drop-01"
-                    ? "object-cover scale-[1.12] p-0 mix-blend-lighten"
+                    ? `object-contain p-4 mix-blend-lighten ${activeImage === "front" ? piece.imageClass || "" : piece.imageClassBack || piece.imageClass || ""}`
                     : `object-contain p-4 ${activeImage === "front" ? piece.imageClass || "" : piece.imageClassBack || piece.imageClass || ""}`
               } transition-transform duration-700 ease-out ${
                 macroZoom ? "scale-150 cursor-zoom-out" : "group-hover:scale-105"
