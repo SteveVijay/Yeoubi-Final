@@ -40,10 +40,18 @@ export function CampaignInterlude({
     <section
       id={id}
       aria-label={alt}
-      className="w-full overflow-hidden border-b border-border/50"
+      className="w-full overflow-hidden bg-background"
     >
-      <figure className="relative w-full overflow-hidden [backface-visibility:hidden] [transform:translateZ(0)]">
-        <picture className="block w-full">
+      <figure className="relative w-full overflow-hidden bg-background [backface-visibility:hidden] [transform:translateZ(0)]">
+        <picture
+          className="block w-full"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.16) 2.5%, rgba(0,0,0,0.48) 5.5%, rgba(0,0,0,0.82) 9.5%, rgba(0,0,0,0.97) 12.5%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 83%, rgba(0,0,0,0.96) 86%, rgba(0,0,0,0.8) 90%, rgba(0,0,0,0.5) 94%, rgba(0,0,0,0.2) 97.5%, rgba(0,0,0,0) 100%)",
+            maskImage:
+              "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.16) 2.5%, rgba(0,0,0,0.48) 5.5%, rgba(0,0,0,0.82) 9.5%, rgba(0,0,0,0.97) 12.5%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 83%, rgba(0,0,0,0.96) 86%, rgba(0,0,0,0.8) 90%, rgba(0,0,0,0.5) 94%, rgba(0,0,0,0.2) 97.5%, rgba(0,0,0,0) 100%)",
+          }}
+        >
           {webpSrcSet ? (
             <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />
           ) : null}
@@ -63,6 +71,24 @@ export function CampaignInterlude({
             className="block w-full h-auto [backface-visibility:hidden] [transform:translateZ(0)]"
           />
         </picture>
+
+        {/* Subtle, tight edge feather keeping models and wall crisp */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-[42%]"
+          style={{
+            background:
+              "linear-gradient(to left, oklch(0.14 0.005 60 / 0.36) 0%, oklch(0.14 0.005 60 / 0.24) 22%, oklch(0.14 0.005 60 / 0.11) 50%, oklch(0.14 0.005 60 / 0.03) 78%, oklch(0.14 0.005 60 / 0) 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[8%]"
+          style={{
+            background:
+              "linear-gradient(to right, oklch(0.14 0.005 60 / 0.24) 0%, oklch(0.14 0.005 60 / 0.09) 45%, oklch(0.14 0.005 60 / 0) 100%)",
+          }}
+        />
 
           <figcaption className="pointer-events-none absolute inset-y-0 right-0 z-10 flex w-[36%] sm:w-[36%] md:w-[35%] flex-col justify-center items-end pr-3 sm:pr-7 md:pr-12 lg:pr-16 text-right">
             <p className="hidden sm:block label text-[9px] md:text-[10.5px] tracking-[0.18em] !text-foreground/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
