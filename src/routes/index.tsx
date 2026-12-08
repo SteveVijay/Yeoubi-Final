@@ -25,7 +25,7 @@ import heroSkyBg from "@/assets/hero-sky-bg.jpg";
 import heroLeftFigure from "@/assets/hero-left-figure.png";
 import heroRightFigure from "@/assets/hero-right-figure.png";
 import manifestoBg from "@/assets/manifesto-bg.jpg";
-import look5 from "@/assets/look-05.webp";
+import editorialTees from "@/assets/editorial-tees.webp";
 
 const CAMPAIGN_TEES_AVIF_SRCSET =
   "/images/campaign-tees/banner-1280.avif 1280w, /images/campaign-tees/banner-1920.avif 1920w, /images/campaign-tees/banner-2560.avif 2560w, /images/campaign-tees/banner-3840.avif 3840w";
@@ -506,14 +506,16 @@ function Editorial({ onOpenDrop }: { onOpenDrop: () => void }) {
       className="grid grid-cols-1 gap-8 px-6 py-12 md:grid-cols-12 md:py-20 border-t border-border/60"
     >
       <Reveal className="md:col-span-7">
-        <div className="aspect-[4/3] overflow-hidden rounded-lg border border-border/50 bg-surface">
+        <div className="aspect-square overflow-hidden rounded-lg border border-border/50 bg-surface">
           <img
-            src={look5}
-            alt="Knitwear still life"
-            className="h-full w-full object-cover transition duration-700 hover:scale-105"
+            src={editorialTees}
+            alt="Four models wearing Yeoubi heavyweight graphic tees and leopard satin scarf"
+            className="h-full w-full object-cover object-center transition duration-700 hover:scale-105"
             width={1600}
-            height={1200}
-            loading="lazy"
+            height={1600}
+            loading="eager"
+            decoding="async"
+            fetchPriority="low"
           />
         </div>
       </Reveal>
