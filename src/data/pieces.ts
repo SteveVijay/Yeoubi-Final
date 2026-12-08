@@ -48,8 +48,6 @@ import barbedRosaryChainFront from "@/assets/accessories/barbed-rosary-chain-fro
 import barbedRosaryChainAlt from "@/assets/accessories/barbed-rosary-chain-alt.svg";
 import gothicCubanLinkFront from "@/assets/accessories/gothic-cuban-link-front.svg";
 import gothicCubanLinkAlt from "@/assets/accessories/gothic-cuban-link-alt.svg";
-import liquidTalonRingFront from "@/assets/accessories/liquid-talon-ring-front.jpg";
-import liquidTalonRingAlt from "@/assets/accessories/liquid-talon-ring-alt.svg";
 import vangroveRingFront from "@/assets/accessories/vangrove-ring-front.webp";
 import vangroveRingAlt from "@/assets/accessories/vangrove-ring-alt.webp";
 import stardustRingFront from "@/assets/accessories/stardust-ring-front.webp";
@@ -244,7 +242,7 @@ export const pieces: Piece[] = [
     isUnisex: true,
     featured: true,
     tags: ["Drop 02", "Tee", "Heavyweight", "Oversized"],
-    wearItWith: ["brotherhood-scarf", "liquid-talon-ring", "liquid-silver-choker"],
+    wearItWith: ["brotherhood-scarf", "vangrove-ring", "liquid-silver-choker"],
   },
   {
     id: "playboi-tee-white",
@@ -621,7 +619,7 @@ export const pieces: Piece[] = [
     isUnisex: true,
     featured: true,
     tags: ["Drop 03", "Ear Cuff", "Hardware", "Cyber-Gothic"],
-    wearItWith: ["creator-tee-pink", "brotherhood-scarf", "liquid-talon-ring"],
+    wearItWith: ["creator-tee-pink", "brotherhood-scarf", "nova-ring"],
     variantSpec: {
       type: "pair_option",
       label: "Quantity",
@@ -971,7 +969,7 @@ export const pieces: Piece[] = [
     isUnisex: true,
     featured: true,
     tags: ["Drop 03", "Choker", "Liquid Chrome"],
-    wearItWith: ["creator-tee-blue", "thorn-ear-cuff", "liquid-talon-ring"],
+    wearItWith: ["creator-tee-blue", "thorn-ear-cuff", "stardust-ring"],
     variantSpec: {
       type: "length",
       label: "Neck Size",
@@ -1071,46 +1069,10 @@ export const pieces: Piece[] = [
 
   // --- SUB-CATEGORY 6: RINGS ---
   {
-    id: "liquid-talon-ring",
-    slug: "liquid-talon-ring",
-    name: "Liquid Talon Ring",
-    code: "N°23",
-    drop: "drop-03",
-    dropLabel: "Drop 03 · Accessories",
-    category: "accessories",
-    subCategory: "rings",
-    price: "Rs. 699.00",
-    originalPrice: "Rs. 999.00",
-    img: liquidTalonRingFront,
-    imgBack: liquidTalonRingAlt,
-    primaryImageLabel: "Macro",
-    altImageLabel: "On Finger",
-    ratio: "aspect-[3/4]",
-    description:
-      "A split-claw ring sculpted from molten cyber-silver shapes. Wraps across two knuckles with comfortable articulate curvature.",
-    details: [
-      "Drop 03 · Accessories",
-      "Open adjustable split-claw construction",
-      "Mirror-finish high reflective curvature",
-      "Comfort-fit beveled interior band",
-    ],
-    material: "Cast Silver-Toned Metal Alloy",
-    finish: "Molten Liquid Mirror",
-    fit: "Free Size — open adjustable split-claw band that flexes to fit most fingers.",
-    washCare: ["Store in pouch", "Wipe with polishing cloth", "[TODO: Confirm hypoallergenic certification]"],
-    availableSizes: ["Free Size"],
-    stock: { "Free Size": 24 },
-    status: "coming-soon",
-    isUnisex: true,
-    featured: true,
-    tags: ["Drop 03", "Ring", "Liquid Metal"],
-    wearItWith: ["creator-tee-blue", "thorn-ear-cuff", "liquid-silver-choker"],
-  },
-  {
     id: "vangrove-ring",
     slug: "vangrove-ring",
     name: "Vangrove Ring",
-    code: "N°24",
+    code: "N°23",
     drop: "drop-03",
     dropLabel: "Drop 03 · Accessories",
     category: "accessories",
@@ -1147,7 +1109,7 @@ export const pieces: Piece[] = [
     id: "stardust-ring",
     slug: "stardust-ring",
     name: "Stardust Ring",
-    code: "N°25",
+    code: "N°24",
     drop: "drop-03",
     dropLabel: "Drop 03 · Accessories",
     category: "accessories",
@@ -1183,7 +1145,7 @@ export const pieces: Piece[] = [
     id: "nova-ring",
     slug: "nova-ring",
     name: "Nova Ring",
-    code: "N°26",
+    code: "N°25",
     drop: "drop-03",
     dropLabel: "Drop 03 · Accessories",
     category: "accessories",

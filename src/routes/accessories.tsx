@@ -72,7 +72,7 @@ function AccessoriesPage() {
           </h1>
           <p className="mt-4 max-w-xl text-sm md:text-base text-muted-foreground leading-relaxed">
             Spiky cyber-gothic metal, liquid-chrome finishes, and modular talismans. Ear cuffs with
-            zero piercing required, draping waist chains, and sculpted talon rings.
+            zero piercing required, draping waist chains, and free-size sculpted rings.
           </p>
         </div>
       </section>
