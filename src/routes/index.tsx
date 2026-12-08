@@ -26,7 +26,13 @@ import heroLeftFigure from "@/assets/hero-left-figure.png";
 import heroRightFigure from "@/assets/hero-right-figure.png";
 import manifestoBg from "@/assets/manifesto-bg.jpg";
 import look5 from "@/assets/look-05.webp";
-import campaignTees from "@/assets/campaign-tees.webp";
+
+const CAMPAIGN_TEES_AVIF_SRCSET =
+  "/images/campaign-tees/banner-1280.avif 1280w, /images/campaign-tees/banner-1920.avif 1920w, /images/campaign-tees/banner-2560.avif 2560w, /images/campaign-tees/banner-3840.avif 3840w";
+const CAMPAIGN_TEES_WEBP_SRCSET =
+  "/images/campaign-tees/banner-1280.webp 1280w, /images/campaign-tees/banner-1920.webp 1920w, /images/campaign-tees/banner-2560.webp 2560w, /images/campaign-tees/banner-3840.webp 3840w";
+const CAMPAIGN_TEES_JPG_SRCSET =
+  "/images/campaign-tees/banner-1280.jpg 1280w, /images/campaign-tees/banner-1920.jpg 1920w, /images/campaign-tees/banner-2560.jpg 2560w, /images/campaign-tees/banner-3840.jpg 3840w";
 import { PAGES_SEO } from "@/config/seo-content";
 import { CHRISTMAS_MODE, WINTER_DISCOUNT_PERCENT, WINTER_PROMO_CODE } from "@/config/site";
 import { pieces } from "@/data/pieces";
@@ -567,7 +573,14 @@ function Index() {
           headlineTop="For the"
           headlineAccent="long walk home."
           note="Heavy cotton, cut quiet for every mile back."
-          src={campaignTees}
+          src="/images/campaign-tees/banner-1920.jpg"
+          avifSrcSet={CAMPAIGN_TEES_AVIF_SRCSET}
+          webpSrcSet={CAMPAIGN_TEES_WEBP_SRCSET}
+          srcSet={CAMPAIGN_TEES_JPG_SRCSET}
+          sizes="100vw"
+          width={3840}
+          height={1440}
+          priority={false}
           alt="Three models wearing Yeoubi heavyweight streetwear tees against concrete wall shadow"
         />
 

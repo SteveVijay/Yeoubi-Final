@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/site/motion-bits";
 
 export interface CampaignInterludeProps {
@@ -7,15 +8,20 @@ export interface CampaignInterludeProps {
   headlineAccent: string;
   note: string;
   src: string;
+  avifSrcSet?: string;
+  webpSrcSet?: string;
+  srcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
+  priority?: boolean;
   alt: string;
 }
 
 /**
- * Full-bleed editorial lookbook plate:
- * - Mobile (< 640px): crops neatly onto the three models in 16:9 so subjects read clearly,
- *   with typography placed in a clean strip below so no face or tee is covered.
- * - Tablet/Desktop (sm+): spans 100% edge-to-edge at native 8:3 with dark editorial ink
- *   sitting cleanly over the sunlit right concrete wall (no muddy black overlay).
+ * Edge-to-edge editorial lookbook banner rendered strictly in the image's natural ratio
+ * (w-full h-auto) with multi-width AVIF/WebP/JPEG responsive sources, lazy fade-in,
+ * GPU-pinned layer compositing, and theme typography over the right concrete negative space.
  */
 export function CampaignInterlude({
   id,
@@ -24,58 +30,78 @@ export function CampaignInterlude({
   headlineAccent,
   note,
   src,
+  avifSrcSet,
+  webpSrcSet,
+  srcSet,
+  sizes = "100vw",
+  width = 3840,
+  height = 1440,
+  priority = false,
   alt,
 }: CampaignInterludeProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [loaded, setLoaded] = useState(priority);
+
+  const markLoaded = useCallback(() => {
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src, avifSrcSet, webpSrcSet, srcSet]);
+
   return (
     <section
       id={id}
       aria-label={alt}
-      className="w-full overflow-hidden bg-background border-y border-border/50"
+      className="w-full overflow-hidden border-b border-border/50"
     >
       <Reveal className="w-full">
-        <figure className="w-full bg-background">
-          <div className="relative aspect-[16/9] sm:aspect-[1024/384] w-full overflow-hidden bg-background">
+        <figure className="relative w-full overflow-hidden [backface-visibility:hidden] [transform:translateZ(0)]">
+          <picture className="block w-full">
+            {avifSrcSet ? (
+              <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />
+            ) : null}
+            {webpSrcSet ? (
+              <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />
+            ) : null}
             <img
+              ref={imgRef}
               src={src}
+              srcSet={srcSet}
+              sizes={srcSet ? sizes : undefined}
               alt={alt}
-              width={1024}
-              height={384}
-              loading="eager"
+              width={width}
+              height={height}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
               decoding="async"
-              className="h-full w-full object-cover object-[4%_center] sm:object-center"
+              onLoad={markLoaded}
+              onError={markLoaded}
+              className={`block w-full h-auto transition-opacity duration-500 ease-out [backface-visibility:hidden] [transform:translateZ(0)] ${
+                loaded ? "opacity-100" : "opacity-0"
+              }`}
             />
+          </picture>
 
-            {/* Desktop/tablet editorial copy directly over the sunlit right concrete wall */}
-            <figcaption className="pointer-events-none hidden sm:flex absolute inset-y-0 right-0 z-10 w-[36%] md:w-[35%] flex-col justify-center items-end pr-6 md:pr-12 lg:pr-16 text-right">
-              <p className="label text-[9px] md:text-[10.5px] tracking-[0.18em] !text-foreground/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
-                {eyebrow}
-              </p>
-              <p className="text-display mt-1.5 text-2xl md:text-4xl lg:text-5xl text-foreground leading-[0.95] drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
-                {headlineTop}
-                <br />
-                <span className="italic text-accent drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
-                  {headlineAccent}
-                </span>
-              </p>
-              <p className="hidden md:block mt-2.5 max-w-[26ch] text-xs lg:text-sm text-foreground/85 leading-relaxed drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]">
-                {note}
-              </p>
-            </figcaption>
-          </div>
-
-          {/* Mobile editorial caption below the image so faces and tees stay completely clear */}
-          <div className="sm:hidden px-4 py-4 bg-background flex flex-col items-start text-left border-t border-border/40">
-            <p className="label text-[9.5px] tracking-[0.16em] text-accent">
+          <figcaption className="pointer-events-none absolute inset-y-0 right-0 z-10 flex w-[36%] sm:w-[36%] md:w-[35%] flex-col justify-center items-end pr-3 sm:pr-7 md:pr-12 lg:pr-16 text-right">
+            <p className="hidden sm:block label text-[9px] md:text-[10.5px] tracking-[0.18em] !text-foreground/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
               {eyebrow}
             </p>
-            <p className="text-display mt-1 text-2xl text-foreground leading-[1.02]">
-              {headlineTop}{" "}
-              <span className="italic text-accent">{headlineAccent}</span>
+            <p className="text-display mt-0 sm:mt-1.5 text-sm leading-[0.95] sm:text-3xl md:text-4xl lg:text-5xl text-foreground drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+              {headlineTop}
+              <br />
+              <span className="italic text-accent drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+                {headlineAccent}
+              </span>
             </p>
-            <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+            <p className="hidden md:block mt-2.5 max-w-[26ch] text-xs lg:text-sm text-foreground/85 leading-relaxed drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]">
               {note}
             </p>
-          </div>
+          </figcaption>
         </figure>
       </Reveal>
     </section>
