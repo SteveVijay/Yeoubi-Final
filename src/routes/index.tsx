@@ -506,11 +506,11 @@ function Editorial({ onOpenDrop }: { onOpenDrop: () => void }) {
       className="grid grid-cols-1 gap-8 px-6 py-12 md:grid-cols-12 md:py-20 border-t border-border/60"
     >
       <Reveal className="md:col-span-7">
-        <div className="aspect-square overflow-hidden rounded-lg border border-border/50 bg-surface">
+        <div className="relative w-full aspect-square overflow-hidden rounded-lg border border-border/50 bg-surface">
           <img
             src={editorialTees}
             alt="Four models wearing Yeoubi heavyweight graphic tees and leopard satin scarf"
-            className="h-full w-full object-cover object-center transition duration-700 hover:scale-105"
+            className="absolute inset-0 block h-full w-full object-cover object-center transition duration-700 hover:scale-105"
             width={1600}
             height={1600}
             loading="eager"
