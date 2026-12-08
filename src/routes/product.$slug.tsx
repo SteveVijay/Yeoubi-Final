@@ -192,10 +192,10 @@ function ProductPage() {
               alt={`${piece.name} — ${activeImage === "front" ? primaryLabel : altLabel}`}
               className={`absolute inset-0 h-full w-full ${
                 isAccessory
-                  ? `object-cover p-0 ${piece.imageClass || ""}`
+                  ? `object-cover p-0 ${activeImage === "front" ? piece.imageClass || "" : piece.imageClassBack || piece.imageClass || ""}`
                   : piece.drop === "drop-01"
                     ? "object-cover scale-[1.12] p-0 mix-blend-lighten"
-                    : "object-contain p-4"
+                    : `object-contain p-4 ${activeImage === "front" ? piece.imageClass || "" : piece.imageClassBack || piece.imageClass || ""}`
               } transition-transform duration-700 ease-out ${
                 macroZoom ? "scale-150 cursor-zoom-out" : "group-hover:scale-105"
               }`}
@@ -300,8 +300,39 @@ function ProductPage() {
             {piece.description}
           </p>
 
+          {/* Colorway Selector (when piece has alternate color editions) */}
+          {piece.colorways && piece.colorways.length > 1 && (
+            <div className="mt-6 rounded-lg border border-border/80 bg-surface/30 px-5 py-4 backdrop-blur-sm">
+              <p className="label text-foreground mb-2.5">Colorway</p>
+              <div className="flex flex-wrap gap-2.5">
+                {piece.colorways.map((cw) => {
+                  const isCurrent = cw.slug === piece.slug;
+                  return (
+                    <Link
+                      key={cw.slug}
+                      to="/product/$slug"
+                      params={{ slug: cw.slug }}
+                      className={`inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-xs font-mono uppercase tracking-wider transition ${
+                        isCurrent
+                          ? "border-foreground bg-foreground text-background font-bold"
+                          : "border-border bg-surface text-foreground hover:border-accent"
+                      }`}
+                    >
+                      <span
+                        className="h-3.5 w-3.5 rounded-full border border-white/25 shrink-0"
+                        style={{ backgroundColor: cw.swatch }}
+                        aria-hidden="true"
+                      />
+                      <span>{cw.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Variant Selector Box */}
-          <div className="mt-8 rounded-lg border border-border/80 bg-surface/30 p-5 backdrop-blur-sm">
+          <div className={`${piece.colorways && piece.colorways.length > 1 ? "mt-4" : "mt-8"} rounded-lg border border-border/80 bg-surface/30 p-5 backdrop-blur-sm`}>
             <div className="mb-3 flex items-center justify-between">
               <p className="label text-foreground">
                 Select{" "}

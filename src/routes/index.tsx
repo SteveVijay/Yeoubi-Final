@@ -277,7 +277,7 @@ function Hero() {
             </button>
             <div className="flex items-center gap-2">
               <span className="label font-mono text-[10px] text-muted-foreground">
-                (DROP 01 &amp; 02 · 11 PIECES)
+                (DROP 01 &amp; 02 · 12 PIECES)
               </span>
             </div>
           </motion.div>

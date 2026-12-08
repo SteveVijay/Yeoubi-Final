@@ -17,6 +17,9 @@ import creatorBlueBack from "@/assets/drop2/creator-blue-back.webp";
 import playboiWhiteFront from "@/assets/drop2/playboi-white-front.webp";
 import playboiWhiteBack from "@/assets/drop2/playboi-white-back.webp";
 
+import playboiBlackFront from "@/assets/drop2/playboi-black-front.webp";
+import playboiBlackBack from "@/assets/drop2/playboi-black-back.webp";
+
 import playboiButterFront from "@/assets/drop2/playboi-butter-front.webp";
 import playboiButterBack from "@/assets/drop2/playboi-butter-back.webp";
 
@@ -140,6 +143,12 @@ export type Piece = {
   wearItWith?: string[];
   /** Variant specifications for interactive selectors */
   variantSpec?: VariantSpec;
+  /** Linked colorways for switching finishes on the product page */
+  colorways?: {
+    label: string;
+    slug: string;
+    swatch: string;
+  }[];
   /** Bundle / Stack group id */
   bundleGroup?: string;
 };
@@ -282,6 +291,56 @@ export const pieces: Piece[] = [
     isUnisex: true,
     featured: true,
     tags: ["Drop 02", "Tee", "Heavyweight"],
+    colorways: [
+      { label: "White", slug: "playboi-tee-white", swatch: "#f4f4f0" },
+      { label: "Black", slug: "playboi-tee-black", swatch: "#141414" },
+    ],
+    wearItWith: ["barbed-rosary-chain", "nova-ring", "dagger-charm"],
+  },
+  {
+    id: "playboi-tee-black",
+    slug: "playboi-tee-black",
+    name: "Playboi Tee — Black (I AM MUSIC)",
+    code: "N°06B",
+    drop: "drop-02",
+    dropLabel: "Drop 02 · Heated Drop",
+    category: "tees",
+    price: "Rs. 799.00",
+    originalPrice: "Rs. 1,199.00",
+    img: playboiBlackFront,
+    imgBack: playboiBlackBack,
+    primaryImageLabel: "Front",
+    altImageLabel: "Back",
+    imageClass: "drop-shadow-[0_0_16px_rgba(255,255,255,0.09)]",
+    imageClassBack: "drop-shadow-[0_0_16px_rgba(255,255,255,0.09)]",
+    ratio: "aspect-[3/4]",
+    description:
+      "Jet-black edition of our Playboi Tee. 240 GSM heavyweight combed cotton printed with stark white I AM MUSIC typography up front and monochrome Carti silhouette across the back.",
+    details: [
+      "Drop 02 · Heated Drop",
+      "Oversized cut with drop shoulder geometry",
+      "High-contrast crisp white graphic hits on jet-black cotton",
+      "Internal comfort collar band",
+    ],
+    fabric: "100% Super-Combed Ring-Spun Cotton · 240 GSM Heavyweight Terry Jersey",
+    gsm: 240,
+    fit: "Oversized Fit. Wide body with substantial boxy drape.",
+    washCare: [
+      "Machine wash cold, inside out",
+      "Wash with similar darks",
+      "Line dry in shade",
+      "Iron inside-out on reverse only",
+    ],
+    availableSizes: ["XS", "S", "M", "L", "XL", "2XL"],
+    stock: { XS: 4, S: 9, M: 13, L: 10, XL: 6, "2XL": 2 },
+    status: "live",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 02", "Tee", "Heavyweight"],
+    colorways: [
+      { label: "White", slug: "playboi-tee-white", swatch: "#f4f4f0" },
+      { label: "Black", slug: "playboi-tee-black", swatch: "#141414" },
+    ],
     wearItWith: ["barbed-rosary-chain", "nova-ring", "dagger-charm"],
   },
   {
