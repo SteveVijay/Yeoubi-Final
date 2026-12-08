@@ -60,8 +60,16 @@ export function CampaignInterlude({
       className="w-full overflow-hidden bg-background"
     >
       <Reveal className="w-full">
-        <figure className="relative w-full overflow-hidden [backface-visibility:hidden] [transform:translateZ(0)]">
-          <picture className="block w-full">
+        <figure className="relative w-full overflow-hidden bg-background [backface-visibility:hidden] [transform:translateZ(0)]">
+          <picture
+            className="block w-full"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.22) 2.5%, rgba(0,0,0,0.52) 6%, rgba(0,0,0,0.78) 10.5%, rgba(0,0,0,0.93) 16%, rgba(0,0,0,0.99) 22%, rgba(0,0,0,1) 26%, rgba(0,0,0,1) 72%, rgba(0,0,0,0.98) 77%, rgba(0,0,0,0.9) 82.5%, rgba(0,0,0,0.72) 88%, rgba(0,0,0,0.46) 93%, rgba(0,0,0,0.2) 97%, rgba(0,0,0,0) 100%)",
+              maskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.22) 2.5%, rgba(0,0,0,0.52) 6%, rgba(0,0,0,0.78) 10.5%, rgba(0,0,0,0.93) 16%, rgba(0,0,0,0.99) 22%, rgba(0,0,0,1) 26%, rgba(0,0,0,1) 72%, rgba(0,0,0,0.98) 77%, rgba(0,0,0,0.9) 82.5%, rgba(0,0,0,0.72) 88%, rgba(0,0,0,0.46) 93%, rgba(0,0,0,0.2) 97%, rgba(0,0,0,0) 100%)",
+            }}
+          >
             {avifSrcSet ? (
               <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />
             ) : null}
@@ -87,18 +95,22 @@ export function CampaignInterlude({
             />
           </picture>
 
-          {/* Subtle top & bottom seam blend into site obsidian background (leaves subjects untouched & sharp) */}
+          {/* Ultra-smooth multi-stop right & edge atmospheric feather into obsidian background */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[14%] bg-gradient-to-b from-background/90 via-background/30 to-transparent"
+            className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-[58%]"
+            style={{
+              background:
+                "linear-gradient(to left, oklch(0.14 0.005 60 / 0.56) 0%, oklch(0.14 0.005 60 / 0.42) 14%, oklch(0.14 0.005 60 / 0.25) 34%, oklch(0.14 0.005 60 / 0.11) 58%, oklch(0.14 0.005 60 / 0.03) 80%, oklch(0.14 0.005 60 / 0) 100%)",
+            }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[18%] bg-gradient-to-t from-background/95 via-background/35 to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-[48%] bg-gradient-to-l from-background/45 via-background/12 to-transparent"
+            className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[14%]"
+            style={{
+              background:
+                "linear-gradient(to right, oklch(0.14 0.005 60 / 0.42) 0%, oklch(0.14 0.005 60 / 0.18) 38%, oklch(0.14 0.005 60 / 0.04) 74%, oklch(0.14 0.005 60 / 0) 100%)",
+            }}
           />
 
           <figcaption className="pointer-events-none absolute inset-y-0 right-0 z-10 flex w-[36%] sm:w-[36%] md:w-[35%] flex-col justify-center items-end pr-3 sm:pr-7 md:pr-12 lg:pr-16 text-right">
