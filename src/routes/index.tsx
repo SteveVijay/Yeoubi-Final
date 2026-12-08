@@ -416,7 +416,7 @@ function Manifesto() {
   let currentIndex = 0;
 
   return (
-    <section id="manifesto" ref={ref} className="relative overflow-hidden px-6 py-20 sm:py-28 md:py-36 bg-background">
+    <section id="manifesto" ref={ref} className="relative overflow-hidden px-6 py-10 sm:py-14 md:py-16 bg-background">
       <motion.div
         style={{ y: bgY, scale: bgScale }}
         className="absolute inset-0 pointer-events-none will-change-transform transform-gpu"
@@ -433,7 +433,7 @@ function Manifesto() {
       </motion.div>
 
       <div className="relative z-10 w-full">
-        <p className="label mb-6 md:mb-10 text-accent">(02) — Manifesto</p>
+        <p className="label mb-3 sm:mb-4 md:mb-6 text-accent">(02) — Manifesto</p>
         <p className="text-display text-[2.2rem] leading-[1.2] sm:text-[3.1rem] sm:leading-[1.15] md:text-[3.85vw] lg:text-[3.95vw] md:leading-[1.1] max-w-none text-left drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
           <span className="inline md:block">
             {line1.map((w) => {
