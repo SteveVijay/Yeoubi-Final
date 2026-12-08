@@ -192,7 +192,7 @@ function ProductPage() {
               alt={`${piece.name} — ${activeImage === "front" ? primaryLabel : altLabel}`}
               className={`absolute inset-0 h-full w-full ${
                 isAccessory
-                  ? "object-cover p-0"
+                  ? `object-cover p-0 ${piece.imageClass || ""}`
                   : piece.drop === "drop-01"
                     ? "object-cover scale-[1.12] p-0 mix-blend-lighten"
                     : piece.slug === "leopard-rosette-scarf" || piece.slug === "raining-cats-and-dogs-scarf"

@@ -50,8 +50,8 @@ import gothicCubanLinkFront from "@/assets/accessories/gothic-cuban-link-front.s
 import gothicCubanLinkAlt from "@/assets/accessories/gothic-cuban-link-alt.svg";
 import liquidTalonRingFront from "@/assets/accessories/liquid-talon-ring-front.jpg";
 import liquidTalonRingAlt from "@/assets/accessories/liquid-talon-ring-alt.svg";
-import brambleThornRingFront from "@/assets/accessories/bramble-thorn-ring-front.svg";
-import brambleThornRingAlt from "@/assets/accessories/bramble-thorn-ring-alt.svg";
+import vangroveRingFront from "@/assets/accessories/vangrove-ring-front.webp";
+import vangroveRingAlt from "@/assets/accessories/vangrove-ring-alt.webp";
 import spiderSignetRingFront from "@/assets/accessories/spider-signet-ring-front.svg";
 import spiderSignetRingAlt from "@/assets/accessories/spider-signet-ring-alt.svg";
 import vampireFangBandFront from "@/assets/accessories/vampire-fang-band-front.svg";
@@ -362,7 +362,7 @@ export const pieces: Piece[] = [
     isUnisex: true,
     featured: true,
     tags: ["Originals", "Tee", "Archival"],
-    wearItWith: ["brotherhood-scarf", "bramble-thorn-ring", "gothic-cuban-link"],
+    wearItWith: ["brotherhood-scarf", "vangrove-ring", "gothic-cuban-link"],
   },
   {
     id: "yeoubi-ringer-tee",
@@ -1058,7 +1058,7 @@ export const pieces: Piece[] = [
     status: "coming-soon",
     isUnisex: true,
     tags: ["Drop 03", "Cuban Chain"],
-    wearItWith: ["signature-tee-art-galleries", "bramble-thorn-ring"],
+    wearItWith: ["signature-tee-art-galleries", "vangrove-ring"],
     variantSpec: {
       type: "length",
       label: "Length",
@@ -1124,9 +1124,9 @@ export const pieces: Piece[] = [
     },
   },
   {
-    id: "bramble-thorn-ring",
-    slug: "bramble-thorn-ring",
-    name: "Bramble Thorn Crown Ring",
+    id: "vangrove-ring",
+    slug: "vangrove-ring",
+    name: "Vangrove Ring",
     code: "N°24",
     drop: "drop-03",
     dropLabel: "Drop 03 · Accessories",
@@ -1134,22 +1134,23 @@ export const pieces: Piece[] = [
     subCategory: "rings",
     price: "Rs. 749.00",
     originalPrice: "Rs. 1,099.00",
-    img: brambleThornRingFront,
-    imgBack: brambleThornRingAlt,
-    primaryImageLabel: "Macro",
-    altImageLabel: "On Finger",
+    img: vangroveRingFront,
+    imgBack: vangroveRingAlt,
+    imageClass: "mix-blend-lighten",
+    primaryImageLabel: "3/4",
+    altImageLabel: "Front Band",
     ratio: "aspect-[3/4]",
     description:
-      "An intricate openwork bramble crown composed of interlocking metal thorns. Bold architectural ring with smooth inner comfort band.",
+      "An open-cuff silver band sculpted in relief with interlocking botanical scrollwork. Dark oxidized crevices frame the high-polish filigree vines over a distressed brushed interior.",
     details: [
       "Drop 03 · Accessories",
-      "Intertwined thorny vine openwork pattern",
-      "Smooth polished inner comfort-fit surface",
-      "Antiqued shading in low crevices for depth",
+      "Relief-carved botanical vine filigree around the outer band",
+      "Open-cuff silhouette with triple circular interior hallmark stamps",
+      "Oxidized shadow recesses with bright brushed interior finish",
     ],
-    material: "[FILL IN: Cast 316L Stainless Steel]",
-    finish: "High-Polish Chrome with Smoked Shadow Recesses",
-    fit: "True to size. Refer to Ring Size Chart.",
+    material: "Cast 316L Stainless Steel",
+    finish: "Antiqued Oxidized Crevices & Brushed Silver",
+    fit: "Open adjustable cuff. Sizes 8 through 12.",
     washCare: ["Waterproof", "Wipe with dry microfiber cloth"],
     availableSizes: ["Size 8 (16mm)", "Size 9 (17mm)", "Size 10 (18mm)", "Size 12 (20mm)"],
     stock: {
@@ -1161,7 +1162,7 @@ export const pieces: Piece[] = [
     status: "coming-soon",
     isUnisex: true,
     featured: true,
-    tags: ["Drop 03", "Ring", "Crown"],
+    tags: ["Drop 03", "Ring", "Scrollwork"],
     wearItWith: ["signature-tee-art-galleries", "gothic-cuban-link"],
     variantSpec: {
       type: "ring_size",
