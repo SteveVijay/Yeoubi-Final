@@ -563,12 +563,12 @@ function Index() {
 
         <CampaignInterlude
           id="campaign-tees"
-          eyebrow="YEOUBI · GOLDEN HOUR"
-          headlineTop="Between the sun"
-          headlineAccent="and the storm."
-          note="Caught in the quiet hour before the rain comes down."
+          eyebrow="YEOUBI · ARCHIVE"
+          headlineTop="For the"
+          headlineAccent="long walk home."
+          note="Heavy cotton, cut quiet for every mile back."
           src={campaignTees}
-          alt="Three models wearing Yeoubi heavyweight streetwear tees on a concrete rooftop at dusk"
+          alt="Three models wearing Yeoubi heavyweight streetwear tees against concrete wall shadow"
         />
 
         {/* 4. Horizontal Moving Collection: Satin Scarves */}
