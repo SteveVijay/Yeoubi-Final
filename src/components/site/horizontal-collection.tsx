@@ -17,6 +17,7 @@ interface HorizontalCollectionProps {
     hash?: string;
   };
   pieces: Piece[];
+  hideBottomBorder?: boolean;
 }
 
 export function HorizontalCollection({
@@ -26,6 +27,7 @@ export function HorizontalCollection({
   description,
   viewAllLink,
   pieces,
+  hideBottomBorder = false,
 }: HorizontalCollectionProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -63,7 +65,10 @@ export function HorizontalCollection({
   };
 
   return (
-    <section id={id} className="py-7 sm:py-9 md:py-12 border-b border-border/60">
+    <section
+      id={id}
+      className={`py-7 sm:py-9 md:py-12 ${hideBottomBorder ? "" : "border-b border-border/60"}`}
+    >
       {/* Header Row */}
       <div className="px-4 sm:px-6 mb-4 md:mb-7 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
         <div>

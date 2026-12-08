@@ -565,6 +565,7 @@ function Index() {
           description="Heavyweight 240 GSM combed ring-spun cotton. Custom boxy & oversized cuts engineered for everyday wear."
           viewAllLink={{ to: "/tees", text: "View All Tees" }}
           pieces={teePieces}
+          hideBottomBorder
         />
 
         <CampaignInterlude
