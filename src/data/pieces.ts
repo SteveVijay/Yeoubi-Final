@@ -54,8 +54,8 @@ import vangroveRingFront from "@/assets/accessories/vangrove-ring-front.webp";
 import vangroveRingAlt from "@/assets/accessories/vangrove-ring-alt.webp";
 import stardustRingFront from "@/assets/accessories/stardust-ring-front.webp";
 import stardustRingAlt from "@/assets/accessories/stardust-ring-alt.webp";
-import vampireFangBandFront from "@/assets/accessories/vampire-fang-band-front.svg";
-import vampireFangBandAlt from "@/assets/accessories/vampire-fang-band-alt.svg";
+import novaRingFront from "@/assets/accessories/nova-ring-front.webp";
+import novaRingAlt from "@/assets/accessories/nova-ring-alt.webp";
 
 /** Available sizes across apparel pieces. */
 export const SIZES = ["XS", "S", "M", "L", "XL", "2XL"] as const;
@@ -284,7 +284,7 @@ export const pieces: Piece[] = [
     isUnisex: true,
     featured: true,
     tags: ["Drop 02", "Tee", "Heavyweight"],
-    wearItWith: ["barbed-rosary-chain", "vampire-fang-band", "dagger-charm"],
+    wearItWith: ["barbed-rosary-chain", "nova-ring", "dagger-charm"],
   },
   {
     id: "boring-baby-tee-butter",
@@ -1015,7 +1015,7 @@ export const pieces: Piece[] = [
     isUnisex: true,
     featured: true,
     tags: ["Drop 03", "Rosary", "Necklace"],
-    wearItWith: ["playboi-tee-white", "vampire-fang-band", "dagger-charm"],
+    wearItWith: ["playboi-tee-white", "nova-ring", "dagger-charm"],
     variantSpec: {
       type: "length",
       label: "Chain Length",
@@ -1229,33 +1229,34 @@ export const pieces: Piece[] = [
     },
   },
   {
-    id: "vampire-fang-band",
-    slug: "vampire-fang-band",
-    name: "Vampire Fang Minimal Band",
+    id: "nova-ring",
+    slug: "nova-ring",
+    name: "Nova Ring",
     code: "N°26",
     drop: "drop-03",
     dropLabel: "Drop 03 · Accessories",
     category: "accessories",
     subCategory: "rings",
-    price: "Rs. 599.00",
-    originalPrice: "Rs. 899.00",
-    img: vampireFangBandFront,
-    imgBack: vampireFangBandAlt,
-    primaryImageLabel: "Macro",
-    altImageLabel: "On Finger",
+    price: "Rs. 699.00",
+    originalPrice: "Rs. 999.00",
+    img: novaRingFront,
+    imgBack: novaRingAlt,
+    imageClass: "mix-blend-lighten",
+    primaryImageLabel: "Front",
+    altImageLabel: "Top Cuff",
     ratio: "aspect-[3/4]",
     description:
-      "A sleek minimalist silver band with subtle dual vampire fangs protruding slightly over the lower edge. Quiet yet lethal.",
+      "An open-cuff architectural ring centered with a cross-axis starburst nova crest flanked by symmetrical winged filigree cut-outs over oxidized recessed shadow.",
     details: [
       "Drop 03 · Accessories",
-      "Minimal front profile with subtle fang accents",
-      "Subtle beveled edge",
-      "Stamped internal hallmark",
+      "Cross-axis starburst crest with bifurcated cyber-wing relief",
+      "Deeply oxidized shadow recesses for sculpted metallic depth",
+      "Open-cuff adjustable band with brushed silver interior",
     ],
-    material: "[FILL IN: 316L Stainless Steel]",
-    finish: "High-Gloss Liquid Chrome",
-    fit: "Comfort-fit band (Sizes 7-11).",
-    washCare: ["Waterproof", "Wipe clean with cloth"],
+    material: "Cast 316L Stainless Steel",
+    finish: "Brushed Silver Crest with Oxidized Recesses",
+    fit: "Open adjustable cuff. Sizes 7 through 11.",
+    washCare: ["Waterproof", "Wipe clean with dry microfiber cloth"],
     availableSizes: ["Size 7 (15mm)", "Size 8 (16mm)", "Size 9 (17mm)", "Size 10 (18mm)", "Size 11 (19mm)"],
     stock: {
       "Size 7 (15mm)": 8,
@@ -1266,7 +1267,7 @@ export const pieces: Piece[] = [
     },
     status: "coming-soon",
     isUnisex: true,
-    tags: ["Drop 03", "Ring"],
+    tags: ["Drop 03", "Ring", "Starburst"],
     wearItWith: ["playboi-tee-white", "barbed-rosary-chain"],
     variantSpec: {
       type: "ring_size",
