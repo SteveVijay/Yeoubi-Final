@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+
 export interface CampaignInterludeProps {
   id: string;
   eyebrow: string;
@@ -36,6 +38,24 @@ export function CampaignInterlude({
   priority = false,
   alt,
 }: CampaignInterludeProps) {
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img) return;
+    const preDecode = () => {
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => {});
+      }
+    };
+    if (img.complete && img.naturalWidth > 0) {
+      preDecode();
+    } else {
+      img.addEventListener("load", preDecode, { once: true });
+      return () => img.removeEventListener("load", preDecode);
+    }
+  }, [src, webpSrcSet]);
+
   return (
     <section
       id={id}
@@ -59,6 +79,7 @@ export function CampaignInterlude({
             <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />
           ) : null}
           <img
+            ref={imgRef}
             src={src}
             srcSet={srcSet}
             sizes={srcSet ? sizes : undefined}
@@ -66,8 +87,8 @@ export function CampaignInterlude({
             width={width}
             height={height}
             loading="eager"
-            fetchPriority={priority ? "high" : "low"}
-            decoding="async"
+            fetchPriority={priority ? "high" : "auto"}
+            decoding="sync"
             className="block w-full h-auto [backface-visibility:hidden] [transform:translateZ(0)]"
           />
         </picture>

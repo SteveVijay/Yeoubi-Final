@@ -28,11 +28,11 @@ import manifestoBg from "@/assets/manifesto-bg.jpg";
 import editorialTees from "@/assets/editorial-tees.webp";
 
 const CAMPAIGN_TEES_AVIF_SRCSET =
-  "/images/campaign-tees/banner-1280.avif 1280w, /images/campaign-tees/banner-1920.avif 1920w, /images/campaign-tees/banner-2560.avif 2560w, /images/campaign-tees/banner-3840.avif 3840w";
+  "/images/campaign-tees/banner-1280.avif 1280w, /images/campaign-tees/banner-1920.avif 1920w, /images/campaign-tees/banner-2560.avif 2560w";
 const CAMPAIGN_TEES_WEBP_SRCSET =
-  "/images/campaign-tees/banner-1280.webp 1280w, /images/campaign-tees/banner-1920.webp 1920w, /images/campaign-tees/banner-2560.webp 2560w, /images/campaign-tees/banner-3840.webp 3840w";
+  "/images/campaign-tees/banner-1280.webp 1280w, /images/campaign-tees/banner-1920.webp 1920w, /images/campaign-tees/banner-2560.webp 2560w";
 const CAMPAIGN_TEES_JPG_SRCSET =
-  "/images/campaign-tees/banner-1280.jpg 1280w, /images/campaign-tees/banner-1920.jpg 1920w, /images/campaign-tees/banner-2560.jpg 2560w, /images/campaign-tees/banner-3840.jpg 3840w";
+  "/images/campaign-tees/banner-1280.jpg 1280w, /images/campaign-tees/banner-1920.jpg 1920w, /images/campaign-tees/banner-2560.jpg 2560w";
 import { PAGES_SEO } from "@/config/seo-content";
 import { CHRISTMAS_MODE, WINTER_DISCOUNT_PERCENT, WINTER_PROMO_CODE } from "@/config/site";
 import { pieces } from "@/data/pieces";
@@ -50,7 +50,16 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: PAGES_SEO.home.title },
       { name: "twitter:description", content: PAGES_SEO.home.description },
     ],
-    links: [{ rel: "canonical", href: "https://yeoubi.in" }],
+    links: [
+      { rel: "canonical", href: "https://yeoubi.in" },
+      {
+        rel: "preload",
+        as: "image",
+        href: "/images/campaign-tees/banner-1920.webp",
+        imageSrcSet: CAMPAIGN_TEES_WEBP_SRCSET,
+        imageSizes: "100vw",
+      },
+    ],
   }),
   component: Index,
 });
@@ -582,9 +591,9 @@ function Index() {
           webpSrcSet={CAMPAIGN_TEES_WEBP_SRCSET}
           srcSet={CAMPAIGN_TEES_JPG_SRCSET}
           sizes="100vw"
-          width={3840}
-          height={1440}
-          priority={false}
+          width={2560}
+          height={960}
+          priority
           alt="Three models wearing Yeoubi heavyweight streetwear tees against concrete wall shadow"
         />
 
