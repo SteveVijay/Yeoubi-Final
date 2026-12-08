@@ -3,21 +3,26 @@ import { useRef, type ReactNode } from "react";
 
 import { EASE } from "@/lib/motion";
 
-/** Splits text into words and reveals them with a staggered upward slide. */
-export function SplitWords({ text, className = "" }: { text: string; className?: string }) {
+/** Splits text into words and reveals them with a smooth upward glide without clip-box glyph cropping. */
+export function SplitWords({
+  text,
+  className = "",
+  delay = 0.12,
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+}) {
   const words = text.split(" ");
   return (
     <span className={className}>
       {words.map((w, i) => (
-        <span
-          key={i}
-          className="inline-block overflow-hidden align-bottom pr-[0.25em] px-[0.1em] -mx-[0.05em] py-[0.4em] -my-[0.4em]"
-        >
+        <span key={i} className="inline-block pr-[0.22em] overflow-visible">
           <motion.span
-            className="inline-block"
-            initial={{ y: "110%" }}
-            animate={{ y: "0%" }}
-            transition={{ duration: 1.1, ease: EASE, delay: 0.15 + i * 0.06 }}
+            className="inline-block will-change-transform [backface-visibility:hidden]"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE, delay: delay + i * 0.06 }}
           >
             {w}
           </motion.span>

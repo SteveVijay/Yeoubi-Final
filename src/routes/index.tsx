@@ -144,6 +144,7 @@ function Hero() {
   const enterDelay = isFirstLoad ? 1.75 : 0.15;
   const enterDuration = isFirstLoad ? 1.85 : 1.35;
   const settleDelay = enterDelay + enterDuration - 0.35;
+  const headlineBaseDelay = isFirstLoad ? 1.85 : 0.08;
 
   return (
     <section ref={ref} className="grain relative min-h-[100svh] flex flex-col w-full overflow-hidden bg-background">
@@ -246,14 +247,14 @@ function Hero() {
 
         <div>
           <h1 className="text-display font-medium md:font-semibold text-[13vw] sm:text-[13vw] md:text-[11vw] lg:text-[10.5vw] leading-[0.92] tracking-tight pt-1 pb-3 sm:pb-4 md:pb-6 overflow-visible">
-            <SplitWords text="Quiet" />
+            <SplitWords text="Quiet" delay={headlineBaseDelay} />
             <br />
-            <span className="inline-block italic text-accent drop-shadow-sm">
-              <SplitWords text="garments," />
+            <span className="inline-block italic text-accent">
+              <SplitWords text="garments," delay={headlineBaseDelay + 0.08} />
             </span>{" "}
-            <SplitWords text="restless" />
+            <SplitWords text="restless" delay={headlineBaseDelay + 0.16} />
             <br />
-            <SplitWords text="people." />
+            <SplitWords text="people." delay={headlineBaseDelay + 0.24} />
           </h1>
           <motion.div
             className="mt-4 sm:mt-6 flex flex-col gap-3 sm:gap-4 sm:flex-row sm:items-end sm:justify-between md:mt-10"
