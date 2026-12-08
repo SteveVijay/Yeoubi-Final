@@ -195,11 +195,7 @@ function ProductPage() {
                   ? `object-cover p-0 ${piece.imageClass || ""}`
                   : piece.drop === "drop-01"
                     ? "object-cover scale-[1.12] p-0 mix-blend-lighten"
-                    : piece.slug === "leopard-rosette-scarf" || piece.slug === "raining-cats-and-dogs-scarf"
-                      ? "object-contain p-4 scale-[1.08] mix-blend-lighten"
-                      : isScarf
-                        ? "object-contain p-4 scale-[1.08]"
-                        : "object-contain p-4"
+                    : "object-contain p-4"
               } transition-transform duration-700 ease-out ${
                 macroZoom ? "scale-150 cursor-zoom-out" : "group-hover:scale-105"
               }`}

@@ -22,10 +22,7 @@ export function ProductCard({ piece, priority = false }: ProductCardProps) {
   const isComingSoon = piece.status === "coming-soon";
   const isSoldOut = piece.status === "sold-out";
 
-  const hasDarkOpaqueBackdrop =
-    isDrop1 ||
-    piece.slug === "leopard-rosette-scarf" ||
-    piece.slug === "raining-cats-and-dogs-scarf";
+  const hasDarkOpaqueBackdrop = isDrop1;
 
   const topCategoryLabel = isScarf
     ? "Poly-Woven Satin · 2 Sizes"
@@ -34,13 +31,13 @@ export function ProductCard({ piece, priority = false }: ProductCardProps) {
       : `${piece.gsm || 240} GSM · ${piece.drop === "drop-02" ? "Oversize Fit" : "Boxy Fit"}`;
 
   // Category-specific framing to remove wasted top/bottom blank space
-  const wrapperPadding = isAccessory || isDrop1 ? "p-0" : "p-2 sm:px-2 sm:pt-7 sm:pb-1.5";
+  const wrapperPadding = isAccessory || isDrop1 ? "p-0" : isScarf ? "p-2.5 sm:px-3 sm:pt-8 sm:pb-2.5" : "p-2 sm:px-2 sm:pt-7 sm:pb-1.5";
   const imgFitClass = isAccessory
     ? "object-cover object-center"
     : isDrop1
       ? "object-cover object-center scale-[1.12]"
       : isScarf
-        ? "object-contain scale-[1.12]"
+        ? "object-contain"
         : "object-contain scale-[1.04]";
   const blendClass = hasDarkOpaqueBackdrop ? "mix-blend-lighten" : "";
 
