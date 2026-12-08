@@ -103,8 +103,8 @@ export const HOW_TO_MEASURE = [
     body: "Measure from the highest point of the shoulder seam straight down to the bottom hem.",
   },
   {
-    title: "Ring Size",
-    body: "Wrap a strip of paper around the base of your finger. Mark where the ends meet, then measure the length in millimetres with a ruler. Match this circumference to the India size chart.",
+    title: "Rings (Free Size)",
+    body: "All current Yeoubi Drop 03 rings feature an open adjustable cuff design in universal Free Size. Gently flex the band once to fit comfortably on your chosen finger without over-bending.",
   },
   {
     title: "Waist & Hip Chain",

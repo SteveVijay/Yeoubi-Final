@@ -18,7 +18,7 @@ export const Route = createFileRoute("/shop")({
       {
         name: "description",
         content:
-          "Browse the complete Yeoubi catalog — 240 GSM heavyweight streetwear tees, poly-woven satin scarves, and Drop 03 cyber-gothic 316L accessories.",
+          "Browse the complete Yeoubi catalog — 240 GSM heavyweight streetwear tees, poly-woven satin scarves, and Drop 03 cyber-gothic metal accessories.",
       },
       { property: "og:title", content: "Shop All Pieces | YEOUBI" },
       {
@@ -75,7 +75,7 @@ function ShopAllPage() {
           </h1>
           <p className="mt-4 max-w-xl text-sm md:text-base text-muted-foreground leading-relaxed">
             Every garment and accessory released by Yeoubi — 240 GSM combed cotton tees,
-            poly-woven satin scarves, and 316L metal hardware.
+            poly-woven satin scarves, and sculpted metal hardware.
           </p>
         </div>
       </section>

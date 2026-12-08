@@ -33,7 +33,7 @@ export const SITE_SEO_CONFIG = {
   locale: "en_IN",
   defaultTitle: "YEOUBI - Unisex Streetwear, Scarves & Accessories",
   defaultDescription:
-    "Independent streetwear and cyber-gothic hardware studio from Kerala, India. Heavyweight 240 GSM combed cotton tees, poly-woven satin scarves, and surgical steel jewelry.",
+    "Independent streetwear and cyber-gothic hardware studio from Kerala, India. Heavyweight 240 GSM combed cotton tees, poly-woven satin scarves, and silver-toned metal jewelry.",
   themeColor: "#161514",
 
   globalKeywords: [
@@ -79,15 +79,15 @@ export const PAGES_SEO: Record<string, PageSeoMeta> = {
   accessories: {
     title: "Drop 03 Accessories & Hardware | YEOUBI",
     description:
-      "Explore Yeoubi Drop 03 accessories: surgical steel ear cuffs, industrial waist chains, modular charms, spiked waist pendants, and liquid metal rings.",
+      "Explore Yeoubi Drop 03 accessories: sculpted metal ear cuffs, industrial waist chains, modular charms, spiked waist pendants, and adjustable free-size rings.",
     keywords: [
       "YEOUBI accessories",
       "Drop 03 hardware",
       "cyber-gothic metal",
       "ear cuffs no piercing",
       "streetwear waist chains",
-      "liquid metal rings",
-      "316L stainless steel jewelry",
+      "adjustable streetwear rings",
+      "cyber-gothic metal jewelry",
     ],
   },
   studio: {
@@ -135,13 +135,13 @@ export const PAGES_SEO: Record<string, PageSeoMeta> = {
     ],
   },
   sizeChart: {
-    title: "Fit Guide & Size Charts — Tees, Scarves & Rings | YEOUBI",
+    title: "Fit Guide & Size Charts — Tees, Scarves & Hardware | YEOUBI",
     description:
-      "Complete sizing guide for Drop 02 oversized tees, Drop 01 boxy tees, satin scarves, India ring sizes (7-20), waist chains, and necklace lengths.",
+      "Complete sizing guide for Drop 02 oversized tees, Drop 01 boxy tees, satin scarves, free-size adjustable rings, waist chains, and necklace lengths.",
     keywords: [
       "YEOUBI size chart",
       "oversized tee fit guide",
-      "India ring size chart",
+      "free size adjustable rings",
       "waist chain length guide",
       "scarf dimensions",
     ],
@@ -185,11 +185,11 @@ export function getProductSeo(piece: {
   // Accurate title per category (fixes 'undefined GSM tee' / 'Heavyweight Oversized Tee' on scarf)
   let title = `${piece.name} (${piece.code}) | YEOUBI`;
   let schemaCategory = "Apparel > Clothing > Shirts & Tops";
-  const material = isAccessory ? piece.material || "316L Stainless Steel" : piece.fabric || "Cotton";
+  const material = isAccessory ? piece.material || "Silver-Toned Metal Alloy" : piece.fabric || "Cotton";
 
   if (isAccessory) {
     const subLabel = piece.subCategory ? piece.subCategory.replace("-", " ") : "hardware";
-    title = `${piece.name} (${piece.code}) — 316L ${subLabel} | YEOUBI`;
+    title = `${piece.name} (${piece.code}) — Drop 03 ${subLabel} | YEOUBI`;
     schemaCategory = `Apparel & Accessories > Jewelry > ${subLabel}`;
   } else if (isScarf) {
     title = `${piece.name} (${piece.code}) — Poly-Woven Satin Scarf | YEOUBI`;

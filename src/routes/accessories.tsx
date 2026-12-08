@@ -19,7 +19,7 @@ export const Route = createFileRoute("/accessories")({
       {
         name: "description",
         content:
-          "Explore Drop 03 Accessories by Yeoubi — cyber-gothic ear cuffs, waist chains, talismans, neck chains and liquid metal rings forged in 316L stainless steel.",
+          "Explore Drop 03 Accessories by Yeoubi — cyber-gothic ear cuffs, waist chains, talismans, neck chains and adjustable free-size rings.",
       },
       { property: "og:title", content: "Accessories Hardware · Drop 03 | YEOUBI" },
       {
@@ -64,7 +64,7 @@ function AccessoriesPage() {
               Drop 03 · Hardware Launch
             </span>
             <span className="font-mono text-[9px] px-2 py-0.5 rounded bg-surface border border-border text-foreground">
-              316L Surgical Steel
+              Unisex Hardware
             </span>
           </div>
           <h1 className="text-display text-4xl sm:text-6xl md:text-8xl italic">

@@ -34,7 +34,7 @@ export const Route = createFileRoute("/size-chart")({
 
 const SIZE_TABS = [
   { id: "tees", label: "Streetwear Tees" },
-  { id: "rings", label: "Rings (India Sizes)" },
+  { id: "rings", label: "Rings (Free Size)" },
   { id: "waist", label: "Waist & Hip Chains" },
   { id: "necklaces", label: "Necklaces & Rosaries" },
   { id: "scarves", label: "Satin Scarves" },
@@ -72,7 +72,7 @@ function SizeChartPage() {
         <h1 className="text-display mt-3 text-5xl sm:text-7xl md:text-8xl italic">Fit guide.</h1>
         <p className="mt-4 max-w-xl text-sm md:text-base text-muted-foreground leading-relaxed">
           All Yeoubi streetwear tees are unisex — Drop 02 features an oversized drop-shoulder fit,
-          Originals carry a signature boxy cut, and Drop 03 hardware follows standard India millimeter specifications.
+          Originals carry a signature boxy cut, and all Drop 03 rings come in an adjustable Free Size fit.
         </p>
 
         {/* Category Navigation Pills */}
@@ -151,10 +151,10 @@ function SizeChartPage() {
               {activeTab === "rings" ? (
                 <div>
                   <p className="font-mono text-2xl font-bold text-accent mt-1">
-                    India Size {recommendedRing.indiaSize}
+                    Free Size (Adjustable)
                   </p>
                   <p className="text-xs text-muted-foreground font-mono mt-1">
-                    Inside Diameter: {recommendedRing.diameterMm} mm · Circumference: {recommendedRing.circumferenceMm} mm (US {recommendedRing.usSize})
+                    Open-cuff ring flexes across ~15.0 mm – 18.0 mm (approx. India Size {recommendedRing.indiaSize} / US {recommendedRing.usSize}).
                   </p>
                 </div>
               ) : (
@@ -189,7 +189,9 @@ function SizeChartPage() {
 
         {activeTab === "rings" && (
           <div>
-            <p className="label mb-4 text-accent">Drop 03 Rings — Standard India &amp; Metric Millimeter Chart</p>
+            <p className="label mb-4 text-accent">
+              Drop 03 Rings — Free Size Open Adjustable Fit (Reference Diameter Range)
+            </p>
             <RingSizeChartTable />
           </div>
         )}

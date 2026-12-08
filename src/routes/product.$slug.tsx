@@ -336,7 +336,7 @@ function ProductPage() {
                   <DialogHeader>
                     <DialogTitle className="text-display text-2xl font-normal">
                       {isRing
-                        ? "India Ring Sizing & Diameter Guide"
+                        ? "Free Size Ring Fit & Adjustment Guide"
                         : isWaist
                           ? "Waist & Hip Chain Fit Guide"
                           : isNeck
@@ -349,7 +349,7 @@ function ProductPage() {
                     </DialogTitle>
                     <DialogDescription>
                       {isRing
-                        ? "Measure finger circumference with string or paper. All rings follow standard India sizes."
+                        ? "All current Yeoubi Drop 03 rings ship in an open adjustable Free Size cuff (fits roughly India 7–16 / ~15–18 mm inside diameter). Gently flex the open band to match your finger."
                         : isWaist
                           ? "Designed to drape freely across denim waistlines or belt loops. Adjustable extension links included."
                           : isNeck

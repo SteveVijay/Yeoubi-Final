@@ -30,7 +30,7 @@ export function ProductCard({ piece, priority = false }: ProductCardProps) {
   const topCategoryLabel = isScarf
     ? "Poly-Woven Satin · 2 Sizes"
     : isAccessory
-      ? `${piece.subCategory ? piece.subCategory.replace("-", " ").toUpperCase() : "ACCESSORY"} · 316L METAL`
+      ? `${piece.subCategory ? piece.subCategory.replace("-", " ").toUpperCase() : "ACCESSORY"} · HARDWARE`
       : `${piece.gsm || 240} GSM · ${piece.drop === "drop-02" ? "Oversize Fit" : "Boxy Fit"}`;
 
   // Category-specific framing to remove wasted top/bottom blank space

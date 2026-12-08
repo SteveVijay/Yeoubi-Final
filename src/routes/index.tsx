@@ -599,7 +599,7 @@ function Index() {
           id="accessories"
           tag="(03) — Drop 03 Hardware"
           title="The Accessories."
-          description="Cyber-gothic 316L stainless steel & liquid chrome. Ear cuffs, waist chains, rings, and talismans."
+          description="Cyber-gothic sculpted metal & liquid chrome. Ear cuffs, waist chains, rings, and talismans."
           viewAllLink={{ to: "/accessories", text: "Explore All Accessories" }}
           pieces={accessoryPieces}
         />
