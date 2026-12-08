@@ -90,18 +90,18 @@ export function CampaignInterlude({
           }}
         />
 
-          <figcaption className="pointer-events-none absolute inset-y-0 right-0 z-10 flex w-[36%] sm:w-[36%] md:w-[35%] flex-col justify-center items-end pr-3 sm:pr-7 md:pr-12 lg:pr-16 text-right">
-            <p className="hidden sm:block label text-[9px] md:text-[10.5px] tracking-[0.18em] !text-foreground/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
+          <figcaption className="pointer-events-none absolute inset-y-0 right-0 z-10 flex w-[38%] sm:w-[36%] md:w-[35%] flex-col justify-center items-end pr-2.5 sm:pr-7 md:pr-12 lg:pr-16 text-right -translate-y-0.5 sm:translate-y-0">
+            <p className="label text-[6.5px] leading-none sm:text-[9px] md:text-[10.5px] tracking-[0.14em] sm:tracking-[0.18em] !text-foreground/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
               {eyebrow}
             </p>
-            <p className="text-display mt-0 sm:mt-1.5 text-sm leading-[0.95] sm:text-3xl md:text-4xl lg:text-5xl text-foreground drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+            <p className="text-display mt-0.5 sm:mt-1.5 text-[15px] leading-[0.95] sm:text-3xl md:text-4xl lg:text-5xl text-foreground drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
               {headlineTop}
               <br />
               <span className="italic text-accent drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
                 {headlineAccent}
               </span>
             </p>
-            <p className="hidden md:block mt-2.5 max-w-[26ch] text-xs lg:text-sm text-foreground/85 leading-relaxed drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]">
+            <p className="mt-1 sm:mt-2 md:mt-2.5 max-w-[24ch] sm:max-w-[26ch] text-[7px] leading-[1.2] sm:text-[11px] md:text-xs lg:text-sm text-foreground/85 sm:leading-relaxed drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]">
               {note}
             </p>
           </figcaption>
