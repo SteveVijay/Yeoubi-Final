@@ -52,8 +52,8 @@ import liquidTalonRingFront from "@/assets/accessories/liquid-talon-ring-front.j
 import liquidTalonRingAlt from "@/assets/accessories/liquid-talon-ring-alt.svg";
 import vangroveRingFront from "@/assets/accessories/vangrove-ring-front.webp";
 import vangroveRingAlt from "@/assets/accessories/vangrove-ring-alt.webp";
-import spiderSignetRingFront from "@/assets/accessories/spider-signet-ring-front.svg";
-import spiderSignetRingAlt from "@/assets/accessories/spider-signet-ring-alt.svg";
+import stardustRingFront from "@/assets/accessories/stardust-ring-front.webp";
+import stardustRingAlt from "@/assets/accessories/stardust-ring-alt.webp";
 import vampireFangBandFront from "@/assets/accessories/vampire-fang-band-front.svg";
 import vampireFangBandAlt from "@/assets/accessories/vampire-fang-band-alt.svg";
 
@@ -396,7 +396,7 @@ export const pieces: Piece[] = [
     status: "live",
     isUnisex: true,
     tags: ["Originals", "Ringer", "Tee"],
-    wearItWith: ["spider-signet-ring", "barbed-waist-chain"],
+    wearItWith: ["stardust-ring", "barbed-waist-chain"],
   },
   {
     id: "archive-project-tee",
@@ -1176,9 +1176,9 @@ export const pieces: Piece[] = [
     },
   },
   {
-    id: "spider-signet-ring",
-    slug: "spider-signet-ring",
-    name: "Spider Signet Ring",
+    id: "stardust-ring",
+    slug: "stardust-ring",
+    name: "Stardust Ring",
     code: "N°25",
     drop: "drop-03",
     dropLabel: "Drop 03 · Accessories",
@@ -1186,23 +1186,24 @@ export const pieces: Piece[] = [
     subCategory: "rings",
     price: "Rs. 799.00",
     originalPrice: "Rs. 1,199.00",
-    img: spiderSignetRingFront,
-    imgBack: spiderSignetRingAlt,
-    primaryImageLabel: "Macro",
-    altImageLabel: "On Finger",
+    img: stardustRingFront,
+    imgBack: stardustRingAlt,
+    imageClass: "mix-blend-lighten",
+    primaryImageLabel: "3/4",
+    altImageLabel: "Front Band",
     ratio: "aspect-[3/4]",
     description:
-      "A heavy signet ring crowned with a 3D arachnid silhouette with obsidian-black cabochon stone center.",
+      "An open-cuff silver statement ring crowned with a raised five-pointed star centerpiece over heavily textured, blackened orbital tracks and scattered metallic stardust accents.",
     details: [
       "Drop 03 · Accessories",
-      "Sculpted spider setting with black gemstone center",
-      "Solid chunky signet shoulders",
-      "Mirror finished shank",
+      "Sculpted 3D five-point star crest centered on a curved band",
+      "Deeply textured ribbed channels with oxidized shadow contrast",
+      "Open-cuff adjustable silhouette with smooth comfort-fit interior",
     ],
-    material: "[FILL IN: 316L Stainless Steel & Synthetic Obsidian Onyx]",
-    finish: "Mirror Polish Silver",
-    fit: "Standard ring sizing (7-11).",
-    washCare: ["Store in pouch", "Clean with damp cloth and dry immediately"],
+    material: "Cast 316L Stainless Steel",
+    finish: "Polished Star Crest with Blackened Orbit Channels",
+    fit: "Open adjustable cuff. Sizes 7 through 11.",
+    washCare: ["Waterproof", "Wipe clean with dry microfiber cloth"],
     availableSizes: ["Size 7 (15mm)", "Size 8 (16mm)", "Size 9 (17mm)", "Size 10 (18mm)", "Size 11 (19mm)"],
     stock: {
       "Size 7 (15mm)": 6,
@@ -1213,7 +1214,7 @@ export const pieces: Piece[] = [
     },
     status: "coming-soon",
     isUnisex: true,
-    tags: ["Drop 03", "Ring", "Signet"],
+    tags: ["Drop 03", "Ring", "Statement"],
     wearItWith: ["yeoubi-ringer-tee", "barbed-waist-chain"],
     variantSpec: {
       type: "ring_size",
