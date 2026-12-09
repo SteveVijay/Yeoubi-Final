@@ -3,23 +3,21 @@ import { useState, useMemo } from "react";
 import { PageShell } from "@/components/site/page-shell";
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/site/motion-bits";
+import { buildCollectionJsonLd, PAGES_SEO } from "@/config/seo-content";
 import { pieces } from "@/data/pieces";
 import { sortPieces, type SortOption } from "@/lib/catalog";
 
 export const Route = createFileRoute("/scarves")({
   head: () => ({
     meta: [
-      { title: "Satin Scarves · Liquid Poly-Woven Satin | YEOUBI" },
-      {
-        name: "description",
-        content:
-          "Shop Yeoubi Satin Scarves — high-sheen poly-woven satin available in 55×55 cm bandana and 80×80 cm draped shawl cuts.",
-      },
-      { property: "og:title", content: "Satin Scarves | YEOUBI" },
-      {
-        property: "og:description",
-        content: "Poly-woven silk-finish satin scarves by YEOUBI.",
-      },
+      { title: PAGES_SEO.scarves.title },
+      { name: "description", content: PAGES_SEO.scarves.description },
+      { name: "keywords", content: PAGES_SEO.scarves.keywords?.join(", ") },
+      { property: "og:title", content: PAGES_SEO.scarves.title },
+      { property: "og:description", content: PAGES_SEO.scarves.description },
+      { property: "og:url", content: "https://yeoubi.in/scarves" },
+      { name: "twitter:title", content: PAGES_SEO.scarves.title },
+      { name: "twitter:description", content: PAGES_SEO.scarves.description },
     ],
     links: [{ rel: "canonical", href: "https://yeoubi.in/scarves" }],
   }),
@@ -34,8 +32,23 @@ function ScarvesPage() {
     return sortPieces(base, sortBy);
   }, [sortBy]);
 
+  const scarvesJsonLd = useMemo(
+    () =>
+      buildCollectionJsonLd({
+        name: PAGES_SEO.scarves.title,
+        description: PAGES_SEO.scarves.description,
+        url: "https://yeoubi.in/scarves",
+        items: scarfPieces,
+      }),
+    [scarfPieces]
+  );
+
   return (
     <PageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(scarvesJsonLd) }}
+      />
       {/* Header Banner */}
       <section className="px-6 pb-12 pt-28 md:pb-16 md:pt-36 bg-background border-b border-border/60">
         <div className="max-w-6xl mx-auto">

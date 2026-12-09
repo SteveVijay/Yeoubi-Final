@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Core Static Pages -->
   <url>
     <loc>https://yeoubi.in/</loc>
     <changefreq>weekly</changefreq>
@@ -61,25 +60,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-
-  <!-- Drop 01 Tees -->
-  <url>
-    <loc>https://yeoubi.in/product/signature-tee-art-galleries</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://yeoubi.in/product/yeoubi-ringer-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://yeoubi.in/product/archive-project-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Drop 02 Tees & Scarves -->
   <url>
     <loc>https://yeoubi.in/product/creator-tee-pink</loc>
     <changefreq>weekly</changefreq>
@@ -96,32 +76,50 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://yeoubi.in/product/playboi-tee-black</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://yeoubi.in/product/boring-baby-tee-butter</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeoubi.in/product/signature-tee-art-galleries</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeoubi.in/product/yeoubi-ringer-tee</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeoubi.in/product/archive-project-tee</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yeoubi.in/product/brotherhood-scarf</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yeoubi.in/product/algae-scarf</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yeoubi.in/product/raining-cats-and-dogs-scarf</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yeoubi.in/product/leopard-rosette-scarf</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
-
-  <!-- Drop 03 Accessories Hardware -->
   <url>
     <loc>https://yeoubi.in/product/thorn-ear-cuff</loc>
     <changefreq>weekly</changefreq>
@@ -145,22 +143,22 @@
   <url>
     <loc>https://yeoubi.in/product/dagger-charm</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yeoubi.in/product/eightball-charm</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yeoubi.in/product/spiked-cross-waist-charm</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yeoubi.in/product/skull-lock-waist-charm</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yeoubi.in/product/liquid-silver-choker</loc>
@@ -178,27 +176,20 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://yeoubi.in/product/liquid-talon-ring</loc>
+    <loc>https://yeoubi.in/product/vangrove-ring</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://yeoubi.in/product/bramble-thorn-ring</loc>
+    <loc>https://yeoubi.in/product/stardust-ring</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://yeoubi.in/product/spider-signet-ring</loc>
+    <loc>https://yeoubi.in/product/nova-ring</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-  <url>
-    <loc>https://yeoubi.in/product/vampire-fang-band</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Journals -->
   <url>
     <loc>https://yeoubi.in/journal/four-years-to-begin</loc>
     <changefreq>monthly</changefreq>

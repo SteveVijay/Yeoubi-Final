@@ -16,7 +16,7 @@ export function Footer() {
             yeoubi.
           </Link>
           <p className="mt-4 max-w-xs text-sm text-muted-foreground leading-relaxed">
-            Independent unisex streetwear &amp; accessories from Kerala, India.
+            Independent streetwear clothing brand &amp; accessories store from Kerala, India — 240 GSM tees, satin scarves, waist charms &amp; sculpted jewellery.
           </p>
           <div className="mt-6 space-y-1 text-xs font-mono text-muted-foreground">
             <p>

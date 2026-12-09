@@ -4,7 +4,7 @@ import { useEffect, useState, useMemo, useRef } from "react";
 import { ArrowLeft, Heart, Instagram, Ruler, ShieldCheck, Sparkles, ZoomIn } from "lucide-react";
 import { toast } from "sonner";
 
-import { getProductSeo } from "@/config/seo-content";
+import { getProductSeo, SITE_SEO_CONFIG, toAbsoluteUrl } from "@/config/seo-content";
 import { parsePriceNum } from "@/lib/catalog";
 import { PageShell } from "@/components/site/page-shell";
 import { ProductCard } from "@/components/site/product-card";
@@ -39,21 +39,24 @@ export const Route = createFileRoute("/product/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [] };
     const seo = getProductSeo(loaderData);
+    const absImg = toAbsoluteUrl(loaderData.img);
+    const canonicalUrl = `${SITE_SEO_CONFIG.siteUrl}/product/${loaderData.slug}`;
     return {
       meta: [
-        { title: `${loaderData.name} — ${loaderData.code} | YEOUBI` },
+        { title: seo.title },
         { name: "description", content: seo.description },
         { name: "keywords", content: seo.keywords?.join(", ") },
-        { property: "og:title", content: `${loaderData.name} | YEOUBI` },
+        { property: "og:title", content: seo.title },
         { property: "og:description", content: seo.description },
-        { property: "og:image", content: loaderData.img },
+        { property: "og:image", content: absImg },
+        { property: "og:url", content: canonicalUrl },
         { property: "og:type", content: "product" },
-        { name: "twitter:title", content: `${loaderData.name} | YEOUBI` },
+        { name: "twitter:title", content: seo.title },
         { name: "twitter:description", content: seo.description },
-        { name: "twitter:image", content: loaderData.img },
+        { name: "twitter:image", content: absImg },
       ],
       links: [
-        { rel: "canonical", href: `https://yeoubi.in/product/${loaderData.slug}` },
+        { rel: "canonical", href: canonicalUrl },
       ],
     };
   },
@@ -147,8 +150,14 @@ function ProductPage() {
   const primaryLabel = piece.primaryImageLabel || (isAccessory ? "Macro" : isScarf ? "Full" : "Front");
   const altLabel = piece.altImageLabel || (isAccessory ? "On-body" : isScarf ? "Detail" : "Back");
 
+  const productJsonLd = useMemo(() => getProductSeo(piece).jsonLd, [piece]);
+
   return (
     <PageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
       {/* Prominent Top Back Bar (Returns to exact previous page) */}
       <div className="px-4 sm:px-6 pt-20 sm:pt-24 md:pt-32 max-w-7xl mx-auto flex items-center justify-between gap-4">
         <button

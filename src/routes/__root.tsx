@@ -85,6 +85,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: SITE_SEO_CONFIG.defaultDescription },
       { name: "keywords", content: SITE_SEO_CONFIG.globalKeywords.join(", ") },
       { name: "author", content: SITE_SEO_CONFIG.brandName },
+      { name: "geo.region", content: SITE_SEO_CONFIG.regionCode },
+      { name: "geo.placename", content: SITE_SEO_CONFIG.regionName },
       { name: "theme-color", content: SITE_SEO_CONFIG.themeColor },
       { name: "robots", content: "index, follow" },
       { property: "og:title", content: SITE_SEO_CONFIG.defaultTitle },

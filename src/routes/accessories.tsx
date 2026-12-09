@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PageShell } from "@/components/site/page-shell";
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/site/motion-bits";
+import { buildCollectionJsonLd, PAGES_SEO } from "@/config/seo-content";
 import { pieces } from "@/data/pieces";
 import { ACCESSORY_SUBCATEGORIES } from "@/config/drop";
 import { matchesPriceRange, sortPieces, type PriceRange, type SortOption } from "@/lib/catalog";
@@ -15,17 +16,14 @@ export const Route = createFileRoute("/accessories")({
   },
   head: () => ({
     meta: [
-      { title: "Accessories Hardware · Drop 03 | YEOUBI" },
-      {
-        name: "description",
-        content:
-          "Explore Drop 03 Accessories by Yeoubi — cyber-gothic ear cuffs, waist chains, talismans, neck chains and adjustable free-size rings.",
-      },
-      { property: "og:title", content: "Accessories Hardware · Drop 03 | YEOUBI" },
-      {
-        property: "og:description",
-        content: "Cyber-gothic metal & liquid silver streetwear hardware by YEOUBI.",
-      },
+      { title: PAGES_SEO.accessories.title },
+      { name: "description", content: PAGES_SEO.accessories.description },
+      { name: "keywords", content: PAGES_SEO.accessories.keywords?.join(", ") },
+      { property: "og:title", content: PAGES_SEO.accessories.title },
+      { property: "og:description", content: PAGES_SEO.accessories.description },
+      { property: "og:url", content: "https://yeoubi.in/accessories" },
+      { name: "twitter:title", content: PAGES_SEO.accessories.title },
+      { name: "twitter:description", content: PAGES_SEO.accessories.description },
     ],
     links: [{ rel: "canonical", href: "https://yeoubi.in/accessories" }],
   }),
@@ -54,8 +52,23 @@ function AccessoriesPage() {
     return sortPieces(filtered, sortBy);
   }, [accessoryPieces, selectedSub, priceRange, sortBy]);
 
+  const accessoriesJsonLd = useMemo(
+    () =>
+      buildCollectionJsonLd({
+        name: PAGES_SEO.accessories.title,
+        description: PAGES_SEO.accessories.description,
+        url: "https://yeoubi.in/accessories",
+        items: accessoryPieces,
+      }),
+    [accessoryPieces]
+  );
+
   return (
     <PageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(accessoriesJsonLd) }}
+      />
       {/* Header Banner */}
       <section className="px-6 pb-12 pt-28 md:pb-16 md:pt-36 bg-background border-b border-border/60">
         <div className="max-w-6xl mx-auto">
@@ -71,8 +84,8 @@ function AccessoriesPage() {
             Accessories.
           </h1>
           <p className="mt-4 max-w-xl text-sm md:text-base text-muted-foreground leading-relaxed">
-            Spiky cyber-gothic metal, liquid-chrome finishes, and modular talismans. Ear cuffs with
-            zero piercing required, draping waist chains, and free-size sculpted rings.
+            Streetwear jewellery &amp; sculpted cyber-gothic metal from Kerala, India: non-piercing
+            ear cuffs, draping waist chains, clip-on waist charms, necklaces &amp; free-size rings.
           </p>
         </div>
       </section>

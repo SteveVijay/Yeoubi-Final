@@ -3,23 +3,21 @@ import { useState, useMemo } from "react";
 import { PageShell } from "@/components/site/page-shell";
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/site/motion-bits";
+import { buildCollectionJsonLd, PAGES_SEO } from "@/config/seo-content";
 import { pieces } from "@/data/pieces";
 import { sortPieces, type SortOption } from "@/lib/catalog";
 
 export const Route = createFileRoute("/tees")({
   head: () => ({
     meta: [
-      { title: "Yeoubi Original Tees · 240 GSM Streetwear | YEOUBI" },
-      {
-        name: "description",
-        content:
-          "Shop Yeoubi Original Tees — 240 GSM combed ring-spun cotton streetwear t-shirts in boxy and oversized fits.",
-      },
-      { property: "og:title", content: "Yeoubi Original Tees | YEOUBI" },
-      {
-        property: "og:description",
-        content: "Heavyweight 240 GSM cotton tees cut for everyday wear.",
-      },
+      { title: PAGES_SEO.tees.title },
+      { name: "description", content: PAGES_SEO.tees.description },
+      { name: "keywords", content: PAGES_SEO.tees.keywords?.join(", ") },
+      { property: "og:title", content: PAGES_SEO.tees.title },
+      { property: "og:description", content: PAGES_SEO.tees.description },
+      { property: "og:url", content: "https://yeoubi.in/tees" },
+      { name: "twitter:title", content: PAGES_SEO.tees.title },
+      { name: "twitter:description", content: PAGES_SEO.tees.description },
     ],
     links: [{ rel: "canonical", href: "https://yeoubi.in/tees" }],
   }),
@@ -47,8 +45,23 @@ function TeesPage() {
     return sortPieces(filtered, sortBy);
   }, [teePieces, fitFilter, sortBy]);
 
+  const teesJsonLd = useMemo(
+    () =>
+      buildCollectionJsonLd({
+        name: PAGES_SEO.tees.title,
+        description: PAGES_SEO.tees.description,
+        url: "https://yeoubi.in/tees",
+        items: teePieces,
+      }),
+    [teePieces]
+  );
+
   return (
     <PageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(teesJsonLd) }}
+      />
       {/* Header Banner */}
       <section className="px-6 pb-12 pt-28 md:pb-16 md:pt-36 bg-background border-b border-border/60">
         <div className="max-w-6xl mx-auto">

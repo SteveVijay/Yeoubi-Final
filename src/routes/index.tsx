@@ -33,7 +33,7 @@ const CAMPAIGN_TEES_WEBP_SRCSET =
   "/images/campaign-tees/banner-1280.webp 1280w, /images/campaign-tees/banner-1920.webp 1920w, /images/campaign-tees/banner-2560.webp 2560w";
 const CAMPAIGN_TEES_JPG_SRCSET =
   "/images/campaign-tees/banner-1280.jpg 1280w, /images/campaign-tees/banner-1920.jpg 1920w, /images/campaign-tees/banner-2560.jpg 2560w";
-import { PAGES_SEO } from "@/config/seo-content";
+import { buildCollectionJsonLd, PAGES_SEO } from "@/config/seo-content";
 import { CHRISTMAS_MODE, WINTER_DISCOUNT_PERCENT, WINTER_PROMO_CODE } from "@/config/site";
 import { pieces } from "@/data/pieces";
 import { subscribeToDropList } from "@/lib/firebase";
@@ -47,6 +47,7 @@ export const Route = createFileRoute("/")({
       { name: "keywords", content: PAGES_SEO.home.keywords?.join(", ") },
       { property: "og:title", content: PAGES_SEO.home.title },
       { property: "og:description", content: PAGES_SEO.home.description },
+      { property: "og:url", content: "https://yeoubi.in" },
       { name: "twitter:title", content: PAGES_SEO.home.title },
       { name: "twitter:description", content: PAGES_SEO.home.description },
     ],
@@ -558,9 +559,19 @@ function Index() {
   const teePieces = pieces.filter((p) => p.category === "tees");
   const scarfPieces = pieces.filter((p) => p.category === "scarves");
   const accessoryPieces = pieces.filter((p) => p.category === "accessories");
+  const homeCollectionJsonLd = buildCollectionJsonLd({
+    name: PAGES_SEO.home.title,
+    description: PAGES_SEO.home.description,
+    url: "https://yeoubi.in",
+    items: pieces,
+  });
 
   return (
     <PageShell navVariant="overlay">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeCollectionJsonLd) }}
+      />
       <Preloader />
       <main className="relative overflow-x-clip">
         {/* 1. Exact 1:1 Reference Hero */}
@@ -612,7 +623,7 @@ function Index() {
           id="accessories"
           tag="(03) — Drop 03 Hardware"
           title="The Accessories."
-          description="Cyber-gothic sculpted metal & liquid chrome. Ear cuffs, waist chains, rings, and talismans."
+          description="Streetwear jewellery & cyber-gothic sculpted metal: ear cuffs, waist chains, waist charms, necklaces & free-size rings."
           viewAllLink={{ to: "/accessories", text: "Explore All Accessories" }}
           pieces={accessoryPieces}
         />

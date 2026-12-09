@@ -14,10 +14,14 @@ export const Route = createFileRoute("/journal/")({
       { name: "keywords", content: PAGES_SEO.journalIndex.keywords?.join(", ") },
       { property: "og:title", content: PAGES_SEO.journalIndex.title },
       { property: "og:description", content: PAGES_SEO.journalIndex.description },
+      { property: "og:url", content: "https://yeoubi.in/journal" },
       { name: "twitter:title", content: PAGES_SEO.journalIndex.title },
       { name: "twitter:description", content: PAGES_SEO.journalIndex.description },
     ],
-    links: [{ rel: "preload", as: "image", href: journalBg }],
+    links: [
+      { rel: "canonical", href: "https://yeoubi.in/journal" },
+      { rel: "preload", as: "image", href: journalBg },
+    ],
   }),
   component: JournalIndexPage,
 });

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PageShell } from "@/components/site/page-shell";
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/site/motion-bits";
+import { buildCollectionJsonLd, PAGES_SEO } from "@/config/seo-content";
 import { pieces } from "@/data/pieces";
 import { matchesPriceRange, sortPieces, type PriceRange, type SortOption } from "@/lib/catalog";
 
@@ -14,17 +15,14 @@ export const Route = createFileRoute("/shop")({
   },
   head: () => ({
     meta: [
-      { title: "Shop All Pieces | YEOUBI" },
-      {
-        name: "description",
-        content:
-          "Browse the complete Yeoubi catalog — 240 GSM heavyweight streetwear tees, poly-woven satin scarves, and Drop 03 cyber-gothic metal accessories.",
-      },
-      { property: "og:title", content: "Shop All Pieces | YEOUBI" },
-      {
-        property: "og:description",
-        content: "Every garment and hardware object crafted by Yeoubi.",
-      },
+      { title: PAGES_SEO.shop.title },
+      { name: "description", content: PAGES_SEO.shop.description },
+      { name: "keywords", content: PAGES_SEO.shop.keywords?.join(", ") },
+      { property: "og:title", content: PAGES_SEO.shop.title },
+      { property: "og:description", content: PAGES_SEO.shop.description },
+      { property: "og:url", content: "https://yeoubi.in/shop" },
+      { name: "twitter:title", content: PAGES_SEO.shop.title },
+      { name: "twitter:description", content: PAGES_SEO.shop.description },
     ],
     links: [{ rel: "canonical", href: "https://yeoubi.in/shop" }],
   }),
@@ -60,8 +58,23 @@ function ShopAllPage() {
     return sortPieces(filtered, sortBy);
   }, [selectedCat, priceRange, sortBy]);
 
+  const shopJsonLd = useMemo(
+    () =>
+      buildCollectionJsonLd({
+        name: PAGES_SEO.shop.title,
+        description: PAGES_SEO.shop.description,
+        url: "https://yeoubi.in/shop",
+        items: pieces,
+      }),
+    []
+  );
+
   return (
     <PageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(shopJsonLd) }}
+      />
       {/* Header Banner */}
       <section className="px-6 pb-12 pt-28 md:pb-16 md:pt-36 bg-background border-b border-border/60">
         <div className="max-w-6xl mx-auto">
@@ -74,8 +87,9 @@ function ShopAllPage() {
             Shop All.
           </h1>
           <p className="mt-4 max-w-xl text-sm md:text-base text-muted-foreground leading-relaxed">
-            Every garment and accessory released by Yeoubi — 240 GSM combed cotton tees,
-            poly-woven satin scarves, and sculpted metal hardware.
+            Every piece released by YEOUBI in Kerala, India — heavyweight 240 GSM combed cotton tees,
+            poly-woven satin scarves, and streetwear jewellery including waist charms, waist chains,
+            ear cuffs &amp; adjustable rings.
           </p>
         </div>
       </section>
