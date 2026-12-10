@@ -51,6 +51,9 @@ import barbedRosaryChainFront from "@/assets/accessories/barbed-rosary-chain-fro
 import barbedRosaryChainAlt from "@/assets/accessories/barbed-rosary-chain-alt.svg";
 import gothicCubanLinkFront from "@/assets/accessories/gothic-cuban-link-front.svg";
 import gothicCubanLinkAlt from "@/assets/accessories/gothic-cuban-link-alt.svg";
+import vesperChainFront from "@/assets/accessories/vesper-chain-front.webp";
+import vesperChainAlt from "@/assets/accessories/vesper-chain-alt.webp";
+import vesperChainDetail from "@/assets/accessories/vesper-chain-detail.webp";
 import vangroveRingFront from "@/assets/accessories/vangrove-ring-front.webp";
 import vangroveRingAlt from "@/assets/accessories/vangrove-ring-alt.webp";
 import stardustRingFront from "@/assets/accessories/stardust-ring-front.webp";
@@ -111,6 +114,8 @@ export type Piece = {
   imgBack?: string;
   /** Gallery images array for deep inspection */
   images?: string[];
+  /** Custom labels per gallery image when more than two views exist */
+  imageLabels?: string[];
   /** Label for primary image view ("Front" or "Macro" or "Product") */
   primaryImageLabel?: string;
   /** Label for alternate image view ("Back" or "On-body" or "Detail") */
@@ -1122,6 +1127,54 @@ export const pieces: Piece[] = [
       options: [
         { id: '18" Length', label: "18\" (Collarbone)", inStock: true },
         { id: '20" Length', label: "20\" (Mid-Chest)", priceDelta: 100, inStock: true },
+      ],
+    },
+  },
+  {
+    id: "vesper-chain",
+    slug: "vesper-chain",
+    name: "Vesper Chain",
+    code: "N°26",
+    drop: "drop-03",
+    dropLabel: "Drop 03 · Accessories",
+    category: "accessories",
+    subCategory: "necklaces",
+    price: "Rs. 1,199.00",
+    originalPrice: "Rs. 1,699.00",
+    img: vesperChainFront,
+    imgBack: vesperChainAlt,
+    images: [vesperChainFront, vesperChainAlt, vesperChainDetail],
+    imageLabels: ["Full Chain", "Heart Crest", "Flame Link"],
+    imageClass: "mix-blend-lighten",
+    imageClassBack: "mix-blend-lighten",
+    primaryImageLabel: "Full Chain",
+    altImageLabel: "Heart Crest",
+    ratio: "aspect-[3/4]",
+    description:
+      "A sculpted cyber-gothic neckpiece featuring twin tribal flame wings flowing into an asymmetrical thorn-heart crest and suspended four-point star. Hung on a heavyweight rolo link chain.",
+    details: [
+      "Drop 03 · Accessories",
+      "Tribal flame-wing centerpiece framing an open thorn heart & four-point star",
+      "Articulated heavyweight rolo link neck chain with polished jump rings",
+      "Mirror-polished liquid chrome finish with dark recessed shadow relief",
+    ],
+    material: "Cast Silver-Toned Alloy",
+    finish: "Mirror Polish Liquid Chrome",
+    fit: "Available in 18\" (collarbone) and 20\" (upper-chest) drape lengths.",
+    washCare: ["Waterproof", "Wipe clean with dry microfiber cloth", "Store flat in pouch"],
+    availableSizes: ['18" Length', '20" Length'],
+    stock: { '18" Length': 15, '20" Length': 12 },
+    status: "coming-soon",
+    isUnisex: true,
+    featured: true,
+    tags: ["Drop 03", "Neckpiece", "Chain", "Tribal Chrome"],
+    wearItWith: ["playboi-tee-black", "nova-ring", "thorn-ear-cuff"],
+    variantSpec: {
+      type: "length",
+      label: "Chain Length",
+      options: [
+        { id: '18" Length', label: "18\" (Collarbone)", inStock: true },
+        { id: '20" Length', label: "20\" (Upper Chest)", priceDelta: 100, inStock: true },
       ],
     },
   },

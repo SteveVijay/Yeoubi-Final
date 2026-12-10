@@ -74,13 +74,13 @@ function ProductPage() {
     piece.availableSizes[0] || "One Size"
   );
   const [justAdded, setJustAdded] = useState(false);
-  const [activeImage, setActiveImage] = useState<"front" | "back">("front");
+  const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [macroZoom, setMacroZoom] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     setSelectedVariant(piece.availableSizes[0] || "One Size");
-    setActiveImage("front");
+    setActiveImgIdx(0);
     setMacroZoom(false);
   }, [piece.slug, piece.availableSizes]);
 
@@ -149,6 +149,19 @@ function ProductPage() {
 
   const primaryLabel = piece.primaryImageLabel || (isAccessory ? "Macro" : isScarf ? "Full" : "Front");
   const altLabel = piece.altImageLabel || (isAccessory ? "On-body" : isScarf ? "Detail" : "Back");
+  const galleryImages = useMemo(() => {
+    if (piece.images && piece.images.length > 0) return piece.images;
+    if (piece.imgBack) return [piece.img, piece.imgBack];
+    return [piece.img];
+  }, [piece]);
+  const galleryLabels = useMemo(() => {
+    if (piece.imageLabels && piece.imageLabels.length === galleryImages.length) {
+      return piece.imageLabels;
+    }
+    return galleryImages.map((_, i) => (i === 0 ? primaryLabel : i === 1 ? altLabel : `Detail ${i}`));
+  }, [piece.imageLabels, galleryImages, primaryLabel, altLabel]);
+  const currentImgSrc = galleryImages[activeImgIdx] || piece.img;
+  const currentImgLabel = galleryLabels[activeImgIdx] || primaryLabel;
 
   const productJsonLd = useMemo(() => getProductSeo(piece).jsonLd, [piece]);
 
@@ -187,24 +200,28 @@ function ProductPage() {
               touchStartX.current = e.touches[0]?.clientX ?? null;
             }}
             onTouchEnd={(e) => {
-              if (!piece.imgBack || touchStartX.current === null) return;
+              if (galleryImages.length < 2 || touchStartX.current === null) return;
               const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
               const diff = endX - touchStartX.current;
               touchStartX.current = null;
               if (Math.abs(diff) > 36) {
-                setActiveImage((prev) => (prev === "front" ? "back" : "front"));
+                setActiveImgIdx((prev) =>
+                  diff < 0
+                    ? (prev + 1) % galleryImages.length
+                    : (prev - 1 + galleryImages.length) % galleryImages.length
+                );
               }
             }}
           >
             <img
-              src={activeImage === "front" ? piece.img : piece.imgBack || piece.img}
-              alt={`${piece.name} — ${activeImage === "front" ? primaryLabel : altLabel}`}
+              src={currentImgSrc}
+              alt={`${piece.name} — ${currentImgLabel}`}
               className={`absolute inset-0 h-full w-full ${
                 isAccessory
-                  ? `object-cover p-0 ${activeImage === "front" ? piece.imageClass || "" : piece.imageClassBack || piece.imageClass || ""}`
+                  ? `object-cover p-0 ${activeImgIdx === 0 ? piece.imageClass || "" : piece.imageClassBack || piece.imageClass || ""}`
                   : piece.drop === "drop-01"
-                    ? `object-contain p-4 mix-blend-lighten ${activeImage === "front" ? piece.imageClass || "" : piece.imageClassBack || piece.imageClass || ""}`
-                    : `object-contain p-4 ${activeImage === "front" ? piece.imageClass || "" : piece.imageClassBack || piece.imageClass || ""}`
+                    ? `object-contain p-4 mix-blend-lighten ${activeImgIdx === 0 ? piece.imageClass || "" : piece.imageClassBack || piece.imageClass || ""}`
+                    : `object-contain p-4 ${activeImgIdx === 0 ? piece.imageClass || "" : piece.imageClassBack || piece.imageClass || ""}`
               } transition-transform duration-700 ease-out ${
                 macroZoom ? "scale-150 cursor-zoom-out" : "group-hover:scale-105"
               }`}
@@ -219,41 +236,33 @@ function ProductPage() {
             {/* On-Body / Material watermark tag */}
             <div className="absolute bottom-4 left-4 z-10 pointer-events-none">
               <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground/80 px-2 py-0.5 rounded bg-black/60 border border-white/10">
-                {activeImage === "front" ? `${primaryLabel} View` : `${altLabel} View`}
+                {currentImgLabel} View
               </span>
             </div>
           </div>
 
-          {/* Dual Image Toggle Buttons */}
-          {piece.imgBack && (
-            <div className="mt-4 flex items-center justify-between">
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveImage("front")}
-                  className={`label text-xs px-4 py-1.5 rounded transition ${
-                    activeImage === "front"
-                      ? "bg-foreground text-background font-bold border border-foreground"
-                      : "bg-surface text-muted-foreground border border-border hover:text-foreground"
-                  }`}
-                >
-                  {primaryLabel}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveImage("back")}
-                  className={`label text-xs px-4 py-1.5 rounded transition ${
-                    activeImage === "back"
-                      ? "bg-foreground text-background font-bold border border-foreground"
-                      : "bg-surface text-muted-foreground border border-border hover:text-foreground"
-                  }`}
-                >
-                  {altLabel}
-                </button>
+          {/* Multi-Image Toggle Buttons */}
+          {galleryImages.length > 1 && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-2">
+                {galleryImages.map((_, idx) => (
+                  <button
+                    key={galleryLabels[idx]}
+                    type="button"
+                    onClick={() => setActiveImgIdx(idx)}
+                    className={`label text-xs px-4 py-1.5 rounded transition ${
+                      activeImgIdx === idx
+                        ? "bg-foreground text-background font-bold border border-foreground"
+                        : "bg-surface text-muted-foreground border border-border hover:text-foreground"
+                    }`}
+                  >
+                    {galleryLabels[idx]}
+                  </button>
+                ))}
               </div>
 
               <span className="font-mono text-xs text-muted-foreground">
-                2 Views · 1:1 Scale
+                {galleryImages.length} Views · 1:1 Scale
               </span>
             </div>
           )}
