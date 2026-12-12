@@ -556,9 +556,9 @@ function Editorial({ onOpenDrop }: { onOpenDrop: () => void }) {
 function Index() {
   const [dropOpen, setDropOpen] = useState(false);
 
-  const teePieces = pieces.filter((p) => p.category === "tees");
+  const teePieces = pieces.filter((p) => p.category === "tees").slice(0, 5);
   const scarfPieces = pieces.filter((p) => p.category === "scarves");
-  const accessoryPieces = pieces.filter((p) => p.category === "accessories");
+  const accessoryPieces = pieces.filter((p) => p.category === "accessories").slice(0, 4);
   const homeCollectionJsonLd = buildCollectionJsonLd({
     name: PAGES_SEO.home.title,
     description: PAGES_SEO.home.description,
@@ -624,7 +624,7 @@ function Index() {
           tag="(03) — Drop 03 Hardware"
           title="The Accessories."
           description="Streetwear jewellery & cyber-gothic sculpted metal: ear cuffs, waist chains, waist charms, necklaces & free-size rings."
-          viewAllLink={{ to: "/accessories", text: "Explore All Accessories" }}
+          viewAllLink={{ to: "/accessories", text: "View All Accessories" }}
           pieces={accessoryPieces}
         />
 

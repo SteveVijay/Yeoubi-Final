@@ -35,10 +35,10 @@ import solsticeWaistChainFront from "@/assets/accessories/solstice-waist-chain-f
 import solsticeWaistChainAlt from "@/assets/accessories/solstice-waist-chain-alt.webp";
 import relicBloomWaistChainFront from "@/assets/accessories/relic-bloom-waist-chain-front.webp";
 import relicBloomWaistChainAlt from "@/assets/accessories/relic-bloom-waist-chain-alt.webp";
-import spikedCrossWaistCharmFront from "@/assets/accessories/spiked-cross-waist-charm-front.jpg";
-import spikedCrossWaistCharmAlt from "@/assets/accessories/spiked-cross-waist-charm-alt.svg";
-import skullLockWaistCharmFront from "@/assets/accessories/skull-lock-waist-charm-front.svg";
-import skullLockWaistCharmAlt from "@/assets/accessories/skull-lock-waist-charm-alt.svg";
+import spikedCrossWaistCharmFront from "@/assets/accessories/spiked-cross-waist-charm-front.webp";
+import spikedCrossWaistCharmAlt from "@/assets/accessories/spiked-cross-waist-charm-alt.webp";
+import skullLockWaistCharmFront from "@/assets/accessories/skull-lock-waist-charm-front.webp";
+import skullLockWaistCharmAlt from "@/assets/accessories/skull-lock-waist-charm-alt.webp";
 import vesperChainFront from "@/assets/accessories/vesper-chain-front.webp";
 import vesperChainAlt from "@/assets/accessories/vesper-chain-alt.webp";
 import vesperChainDetail from "@/assets/accessories/vesper-chain-detail.webp";
