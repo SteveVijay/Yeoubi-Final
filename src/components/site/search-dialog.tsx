@@ -61,7 +61,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           {!cleanQuery ? (
             <div className="py-8 text-center text-muted-foreground">
               <p className="font-mono text-xs uppercase tracking-widest text-accent mb-2">Instant Search</p>
-              <p className="text-sm">Type any piece code (N°01–N°29), material, or accessory type.</p>
+              <p className="text-sm">Type any piece code (N°01–N°22), material, or accessory type.</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
                 {["Ear Cuffs", "Rings", "Waist Chains", "Waist Charms", "Drop 02", "Scarves"].map((tag) => (
                   <button

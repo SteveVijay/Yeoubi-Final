@@ -46,7 +46,7 @@ const DEMO_ORDERS: OrderRecord[] = [
         slug: "creator-tee-pink",
       },
       {
-        code: "N°28",
+        code: "N°13",
         name: "Orbit Earcuffs",
         size: "Single Piece",
         price: "Rs. 599.00",
