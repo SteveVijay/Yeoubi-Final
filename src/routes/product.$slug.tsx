@@ -95,6 +95,7 @@ function ProductPage() {
     }
   }
   const isDrop2Tee = piece.drop === "drop-02" && !isScarf && !isAccessory;
+  const isEarCuff = piece.subCategory === "ear-cuffs";
   const isRing = piece.subCategory === "rings";
   const isWaist = piece.subCategory === "waist-chains" || piece.subCategory === "waist-charms";
   const isNeck = piece.subCategory === "necklaces";
@@ -366,62 +367,64 @@ function ProductPage() {
                           : "Size")}
               </p>
 
-              {/* Sizing Guide Modal Trigger */}
-              <Dialog>
-                <DialogTrigger asChild>
-                  <button
-                    type="button"
-                    className="label text-accent hover:underline flex items-center gap-1"
-                  >
-                    <Ruler className="h-3 w-3" />
-                    <span>Fit Guide</span>
-                  </button>
-                </DialogTrigger>
-                <DialogContent className="sm:max-w-xl max-h-[85vh] overflow-y-auto">
-                  <DialogHeader>
-                    <DialogTitle className="text-display text-2xl font-normal">
-                      {isRing
-                        ? "Free Size Ring Fit & Adjustment Guide"
-                        : isWaist
-                          ? "Waist & Hip Chain Fit Guide"
-                          : isNeck
-                            ? "Necklace Length Placement Guide"
-                            : isScarf
-                              ? "Scarf Dimensions & Guide"
-                              : isDrop2Tee
-                                ? "Drop 02 Unisex Oversized T-Shirt Size Chart"
-                                : "Tee Size Chart"}
-                    </DialogTitle>
-                    <DialogDescription>
-                      {isRing
-                        ? "All current Yeoubi Drop 03 rings ship in an open adjustable Free Size cuff (fits roughly India 7–16 / ~15–18 mm inside diameter). Gently flex the open band to match your finger."
-                        : isWaist
-                          ? "Designed to drape freely across denim waistlines or belt loops. Adjustable extension links included."
-                          : isNeck
-                            ? "From 16-inch high chokers to 24-inch drop rosary chains."
-                            : isScarf
-                              ? "Square satin scarves in 55×55 cm (bandana) and 80×80 cm (full head-wrap / shawl)."
-                              : "All measurements taken flat in inches across garment."}
-                    </DialogDescription>
-                  </DialogHeader>
+              {/* Sizing Guide Modal Trigger (omitted for earcuffs — single universal piece) */}
+              {!isEarCuff && (
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <button
+                      type="button"
+                      className="label text-accent hover:underline flex items-center gap-1"
+                    >
+                      <Ruler className="h-3 w-3" />
+                      <span>Fit Guide</span>
+                    </button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-xl max-h-[85vh] overflow-y-auto">
+                    <DialogHeader>
+                      <DialogTitle className="text-display text-2xl font-normal">
+                        {isRing
+                          ? "Free Size Ring Fit & Adjustment Guide"
+                          : isWaist
+                            ? "Waist & Hip Chain Fit Guide"
+                            : isNeck
+                              ? "Necklace Length Placement Guide"
+                              : isScarf
+                                ? "Scarf Dimensions & Guide"
+                                : isDrop2Tee
+                                  ? "Drop 02 Unisex Oversized T-Shirt Size Chart"
+                                  : "Tee Size Chart"}
+                      </DialogTitle>
+                      <DialogDescription>
+                        {isRing
+                          ? "All current Yeoubi Drop 03 rings ship in an open adjustable Free Size cuff (fits roughly India 7–16 / ~15–18 mm inside diameter). Gently flex the open band to match your finger."
+                          : isWaist
+                            ? "Each Yeoubi waist chain drops in a single fixed size tailored to that design. Individual piece dimensions are listed on the spec sheet."
+                            : isNeck
+                              ? "All Yeoubi Drop 03 neckpieces ship in one fixed standard length with no alternate length options."
+                              : isScarf
+                                ? "Square satin scarves in 55×55 cm (bandana) and 80×80 cm (full head-wrap / shawl)."
+                                : "All measurements taken flat in inches across garment."}
+                      </DialogDescription>
+                    </DialogHeader>
 
-                  <div className="mt-4">
-                    {isRing ? (
-                      <RingSizeChartTable />
-                    ) : isWaist ? (
-                      <WaistChainSizeChartTable />
-                    ) : isNeck ? (
-                      <NecklaceLengthTable />
-                    ) : isScarf ? (
-                      <ScarfSizeChartTable />
-                    ) : isDrop2Tee ? (
-                      <SizeChartTable rows={DROP2_TEE_SIZE_CHART} unit="inches" />
-                    ) : (
-                      <SizeChartTable rows={TEE_SIZE_CHART} unit="inches" />
-                    )}
-                  </div>
-                </DialogContent>
-              </Dialog>
+                    <div className="mt-4">
+                      {isRing ? (
+                        <RingSizeChartTable />
+                      ) : isWaist ? (
+                        <WaistChainSizeChartTable />
+                      ) : isNeck ? (
+                        <NecklaceLengthTable />
+                      ) : isScarf ? (
+                        <ScarfSizeChartTable />
+                      ) : isDrop2Tee ? (
+                        <SizeChartTable rows={DROP2_TEE_SIZE_CHART} unit="inches" />
+                      ) : (
+                        <SizeChartTable rows={TEE_SIZE_CHART} unit="inches" />
+                      )}
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              )}
             </div>
 
             {/* Variant Option Pills */}

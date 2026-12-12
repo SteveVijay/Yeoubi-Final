@@ -121,32 +121,22 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://yeoubi.in/product/thorn-ear-cuff</loc>
+    <loc>https://yeoubi.in/product/orbit-earcuffs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://yeoubi.in/product/cyber-claw-ear-wrap</loc>
+    <loc>https://yeoubi.in/product/chrome-fang-earcuffs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://yeoubi.in/product/barbed-waist-chain</loc>
+    <loc>https://yeoubi.in/product/solstice-waist-chain</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://yeoubi.in/product/industrial-curb-waist-chain</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://yeoubi.in/product/dagger-charm</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://yeoubi.in/product/eightball-charm</loc>
+    <loc>https://yeoubi.in/product/relic-bloom-waist-chain</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -161,22 +151,12 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://yeoubi.in/product/liquid-silver-choker</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://yeoubi.in/product/barbed-rosary-chain</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://yeoubi.in/product/gothic-cuban-link</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://yeoubi.in/product/vesper-chain</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeoubi.in/product/bloodline-chain</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

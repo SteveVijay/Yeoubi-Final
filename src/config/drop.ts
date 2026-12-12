@@ -46,13 +46,6 @@ export const ACCESSORY_SUBCATEGORIES: SubCategoryConfig[] = [
     tagline: "Heavy draping steel hardware.",
   },
   {
-    id: "charms",
-    slug: "charms",
-    name: "Charms",
-    description: "Detachable modular charms for chains, belt loops, bags and scarves.",
-    tagline: "Modular talisman hardware.",
-  },
-  {
     id: "waist-charms",
     slug: "waist-charms",
     name: "Waist Charms",

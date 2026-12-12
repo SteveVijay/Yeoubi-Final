@@ -86,11 +86,14 @@ export const NECKLACE_LENGTH_CHART: LengthGuideRow[] = [
   { length: '22" Low-Chest', inches: 22, cm: 55.9, placement: "Long chain drape, great for pairing with pendants" },
 ];
 
-/** Waist Chains — sizing & adjustable range. */
+/** Waist Chains — single size per chain (measurements vary by silhouette). */
 export const WAIST_CHAIN_SIZE_CHART = [
-  { size: "S/M (26-32\")", rangeInches: "26\" – 32\"", rangeCm: "66 – 81 cm", fit: "Fits waist sizes 26 to 32 with 2\" extension links" },
-  { size: "L/XL (32-38\")", rangeInches: "32\" – 38\"", rangeCm: "81 – 96 cm", fit: "Fits waist sizes 32 to 38 with 2\" extension links" },
-  { size: "Custom / One-Size", rangeInches: "28\" – 40\"", rangeCm: "71 – 102 cm", fit: "Fully adjustable carabiner links across any belt loop or denim rise" },
+  {
+    size: "One Size",
+    rangeInches: "Piece-specific",
+    rangeCm: "Updating soon",
+    fit: "Each waist chain ships in a single fixed size specific to that piece (no S/M/L/XL variants)",
+  },
 ];
 
 export const HOW_TO_MEASURE = [
@@ -108,11 +111,11 @@ export const HOW_TO_MEASURE = [
   },
   {
     title: "Waist & Hip Chain",
-    body: "Wrap a flexible tape measure around where you want the chain to drape — either at your natural waist for a high fit, or across your hip bones for a relaxed low-rise streetwear drop.",
+    body: "Each waist chain ships in a single size unique to its silhouette. Measure where you want it to sit — high waist or low hip — against the piece's listed length.",
   },
   {
     title: "Necklace Length",
-    body: "Use a piece of string cut to 16\", 18\", or 20\". Drape it around your neck to see where the pendant or link chain sits against your tee neckline.",
+    body: "All Yeoubi Drop 03 neckpieces come in one fixed standard length with no alternate length variants.",
   },
   {
     title: "Scarves",
