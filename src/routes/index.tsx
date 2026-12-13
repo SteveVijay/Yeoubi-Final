@@ -245,12 +245,13 @@ function Hero() {
               : "(04) — DRP'01–03 · ARCHIVE '26"}
           </motion.p>
           <motion.p
-            className="label hidden md:block max-w-[24ch] text-right text-white/75"
+            className="label hidden md:block max-w-[30ch] text-right text-white/75"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 2.4 }}
           >
-            HEATED TEES &amp; SATIN SCARVES. <br />
+            HEATED TEES, SATIN SCARVES <br />
+            &amp; ACCESSORIES. <br />
             CUT FOR EVERYONE.
           </motion.p>
         </div>
