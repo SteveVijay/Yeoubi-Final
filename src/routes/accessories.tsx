@@ -45,6 +45,12 @@ function AccessoriesPage() {
     return pieces.filter((p) => p.category === "accessories");
   }, []);
 
+  const visibleSubcategories = useMemo(() => {
+    return ACCESSORY_SUBCATEGORIES.filter((sub) =>
+      accessoryPieces.some((p) => p.subCategory === sub.id)
+    );
+  }, [accessoryPieces]);
+
   const filteredPieces = useMemo(() => {
     const filtered = accessoryPieces.filter((p) => {
       if (selectedSub !== "all" && p.subCategory !== selectedSub) return false;
@@ -132,9 +138,9 @@ function AccessoriesPage() {
                   : "bg-surface text-muted-foreground border border-border/50 hover:text-foreground"
               }`}
             >
-              All Hardware ({accessoryPieces.length})
+              All Accessories ({accessoryPieces.length})
             </button>
-            {ACCESSORY_SUBCATEGORIES.map((sub) => {
+            {visibleSubcategories.map((sub) => {
               const count = accessoryPieces.filter((p) => p.subCategory === sub.id).length;
               return (
                 <button

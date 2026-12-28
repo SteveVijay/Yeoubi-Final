@@ -34,7 +34,7 @@ const CAMPAIGN_TEES_WEBP_SRCSET =
 const CAMPAIGN_TEES_JPG_SRCSET =
   "/images/campaign-tees/banner-1280.jpg 1280w, /images/campaign-tees/banner-1920.jpg 1920w, /images/campaign-tees/banner-2560.jpg 2560w";
 import { buildCollectionJsonLd, PAGES_SEO } from "@/config/seo-content";
-import { CHRISTMAS_MODE, SHOW_ACCESSORIES, WINTER_DISCOUNT_PERCENT, WINTER_PROMO_CODE } from "@/config/site";
+import { CHRISTMAS_MODE, SHOW_ACCESSORIES, SHOW_DROP_COUNTDOWN, WINTER_DISCOUNT_PERCENT, WINTER_PROMO_CODE } from "@/config/site";
 import { pieces } from "@/data/pieces";
 import { subscribeToDropList } from "@/lib/firebase";
 import { scrollToId } from "@/lib/scroll";
@@ -630,9 +630,9 @@ function Index() {
         {SHOW_ACCESSORIES && accessoryPieces.length > 0 && (
           <HorizontalCollection
             id="accessories"
-            tag="(03) — Drop 03 Hardware"
+            tag="(03) — Drop 03 Accessories"
             title="The Accessories."
-            description="Streetwear jewellery & cyber-gothic sculpted metal: ear cuffs, waist chains, waist charms, necklaces & free-size rings."
+            description="Sculpted metal cooling glasses & hardware accessories."
             viewAllLink={{ to: "/accessories", text: "View All Accessories" }}
             pieces={accessoryPieces}
           />
@@ -645,7 +645,7 @@ function Index() {
         <Editorial onOpenDrop={() => setDropOpen(true)} />
 
         {/* 9. Countdown at the Very Bottom of Homepage Only */}
-        {SHOW_ACCESSORIES && (
+        {SHOW_DROP_COUNTDOWN && (
           <section id="countdown" className="px-4 sm:px-6 py-12 md:py-16 border-t border-border/60 max-w-6xl mx-auto">
             <DropCountdown />
           </section>

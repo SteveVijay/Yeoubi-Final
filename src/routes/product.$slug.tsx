@@ -96,6 +96,7 @@ function ProductPage() {
   }
   const isDrop2Tee = piece.drop === "drop-02" && !isScarf && !isAccessory;
   const isEarCuff = piece.subCategory === "ear-cuffs";
+  const isGlasses = piece.subCategory === "cooling-glasses";
   const isRing = piece.subCategory === "rings";
   const isWaist = piece.subCategory === "waist-chains" || piece.subCategory === "waist-charms";
   const isNeck = piece.subCategory === "necklaces";
@@ -367,8 +368,8 @@ function ProductPage() {
                           : "Size")}
               </p>
 
-              {/* Sizing Guide Modal Trigger (omitted for earcuffs — single universal piece) */}
-              {!isEarCuff && (
+              {/* Sizing Guide Modal Trigger (omitted for earcuffs & eyewear — universal one size) */}
+              {!isEarCuff && !isGlasses && (
                 <Dialog>
                   <DialogTrigger asChild>
                     <button

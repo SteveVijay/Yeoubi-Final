@@ -32,38 +32,17 @@ export interface SubCategoryConfig {
 
 export const ACCESSORY_SUBCATEGORIES: SubCategoryConfig[] = [
   {
-    id: "ear-cuffs",
-    slug: "ear-cuffs",
-    name: "Ear Cuffs",
-    description: "No piercing required. Clip-on, wrap and cartilage cuffs in liquid chrome finish.",
-    tagline: "Spiky cyber-gothic metal without piercing.",
+    id: "cooling-glasses",
+    slug: "cooling-glasses",
+    name: "Cooling Glasses",
+    description: "Sculpted metal wraparound frames with polarized mirror and smoke lenses.",
+    tagline: "Sculpted metal wrap frames.",
   },
   {
-    id: "waist-chains",
-    slug: "waist-chains",
-    name: "Waist Chains",
-    description: "Heavyweight steel link & curb chains with adjustable carabiner clasps.",
-    tagline: "Heavy draping steel hardware.",
-  },
-  {
-    id: "waist-charms",
-    slug: "waist-charms",
-    name: "Waist Charms",
-    description: "Carabiner drop charms and key-ring pendants crafted for trousers and belts.",
-    tagline: "Drape from belt loops and pockets.",
-  },
-  {
-    id: "necklaces",
-    slug: "necklaces",
-    name: "Neck Pieces & Chains",
-    description: "Liquid chrome chokers, barbed link chains, and layered gothic rosary chains.",
-    tagline: "Sharp silhouette neckwear.",
-  },
-  {
-    id: "rings",
-    slug: "rings",
-    name: "Rings",
-    description: "Thorn bands, liquid metal signets, claw rings, and sculptured gothic bands.",
-    tagline: "Heavyweight chrome silver bands.",
+    id: "chains",
+    slug: "chains",
+    name: "Chains",
+    description: "Sculpted cyber-gothic chains & neckpieces dropping soon.",
+    tagline: "Sharp silhouette chain hardware.",
   },
 ];

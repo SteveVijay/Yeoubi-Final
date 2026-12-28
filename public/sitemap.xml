@@ -121,6 +121,31 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://yeoubi.in/product/blue-metal-juliet</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeoubi.in/product/grey-metal-juliet</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeoubi.in/product/pink-metal-juliet</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeoubi.in/product/red-metal-juliet</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeoubi.in/product/black-metal-juliet</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://yeoubi.in/journal/four-years-to-begin</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

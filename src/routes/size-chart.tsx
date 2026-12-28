@@ -4,7 +4,7 @@ import { Ruler, Sparkles } from "lucide-react";
 
 import { PageShell } from "@/components/site/page-shell";
 import { PAGES_SEO } from "@/config/seo-content";
-import { SHOW_ACCESSORIES } from "@/config/site";
+import { pieces } from "@/data/pieces";
 import {
   HowToMeasure,
   NecklaceLengthTable,
@@ -44,9 +44,15 @@ const ALL_SIZE_TABS = [
 type SizeTabId = (typeof ALL_SIZE_TABS)[number]["id"];
 
 function SizeChartPage() {
-  const SIZE_TABS = SHOW_ACCESSORIES
-    ? ALL_SIZE_TABS
-    : ALL_SIZE_TABS.filter((t) => t.id === "tees" || t.id === "scarves");
+  const hasRings = pieces.some((p) => p.subCategory === "rings");
+  const hasWaist = pieces.some((p) => p.subCategory === "waist-chains");
+  const hasNecklaces = pieces.some((p) => p.subCategory === "necklaces");
+  const SIZE_TABS = ALL_SIZE_TABS.filter((t) => {
+    if (t.id === "rings") return hasRings;
+    if (t.id === "waist") return hasWaist;
+    if (t.id === "necklaces") return hasNecklaces;
+    return true;
+  });
   const [activeTab, setActiveTab] = useState<SizeTabId>("tees");
 
   // Interactive Size Helper Calculator
@@ -75,9 +81,8 @@ function SizeChartPage() {
         <p className="label text-accent font-mono uppercase tracking-widest">(09) — Precision Fit</p>
         <h1 className="text-display mt-3 text-5xl sm:text-7xl md:text-8xl italic">Fit guide.</h1>
         <p className="mt-4 max-w-xl text-sm md:text-base text-muted-foreground leading-relaxed">
-          {SHOW_ACCESSORIES
-            ? "All Yeoubi streetwear tees are unisex — Drop 02 features an oversized drop-shoulder fit, Originals carry a signature boxy cut, and all Drop 03 rings come in an adjustable Free Size fit."
-            : "All Yeoubi streetwear tees are unisex — Drop 02 features an oversized drop-shoulder fit and Originals carry a signature boxy cut, alongside 55×55 cm and 80×80 cm satin scarves."}
+          All Yeoubi streetwear tees are unisex — Drop 02 features an oversized drop-shoulder fit and
+          Originals carry a signature boxy cut, alongside 55×55 cm and 80×80 cm satin scarves.
         </p>
 
         {/* Category Navigation Pills */}

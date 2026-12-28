@@ -6,6 +6,9 @@ import { pieces } from "@/data/pieces";
 export function Footer() {
   const tees = pieces.filter((p) => p.category === "tees");
   const scarves = pieces.filter((p) => p.category === "scarves");
+  const activeSubcategories = ACCESSORY_SUBCATEGORIES.filter((sub) =>
+    pieces.some((p) => p.category === "accessories" && p.subCategory === sub.id)
+  );
 
   return (
     <footer className="border-t border-border px-6 py-12 md:py-16 bg-background">
@@ -17,7 +20,7 @@ export function Footer() {
           </Link>
           <p className="mt-4 max-w-xs text-sm text-muted-foreground leading-relaxed">
             {SHOW_ACCESSORIES
-              ? "Independent streetwear clothing brand & accessories store from Kerala, India — 240 GSM tees, satin scarves, waist charms & sculpted jewellery."
+              ? "Independent streetwear clothing brand & accessories store from Kerala, India — 240 GSM tees, satin scarves & cooling glasses."
               : "Independent streetwear clothing brand from Kerala, India — 240 GSM combed cotton tees & poly-woven satin scarves."}
           </p>
           <div className="mt-6 space-y-1 text-xs font-mono text-muted-foreground">
@@ -99,7 +102,7 @@ export function Footer() {
                   All Accessories →
                 </Link>
               </li>
-              {ACCESSORY_SUBCATEGORIES.map((sub) => (
+              {activeSubcategories.map((sub) => (
                 <li key={sub.id}>
                   <Link
                     to="/accessories"
