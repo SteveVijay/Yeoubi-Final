@@ -20,7 +20,7 @@ export function Footer() {
           </Link>
           <p className="mt-4 max-w-xs text-sm text-muted-foreground leading-relaxed">
             {SHOW_ACCESSORIES
-              ? "Independent streetwear clothing brand & accessories store from Kerala, India — 240 GSM tees, satin scarves & cooling glasses."
+              ? "Independent streetwear clothing brand & accessories store from Kerala, India — 240 GSM tees, satin scarves, cooling glasses & chains."
               : "Independent streetwear clothing brand from Kerala, India — 240 GSM combed cotton tees & poly-woven satin scarves."}
           </p>
           <div className="mt-6 space-y-1 text-xs font-mono text-muted-foreground">

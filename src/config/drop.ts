@@ -42,7 +42,7 @@ export const ACCESSORY_SUBCATEGORIES: SubCategoryConfig[] = [
     id: "chains",
     slug: "chains",
     name: "Chains",
-    description: "Sculpted cyber-gothic chains & neckpieces dropping soon.",
-    tagline: "Sharp silhouette chain hardware.",
+    description: "Articulated serpent herringbone & sculpted neck chains.",
+    tagline: "Fluid articulated serpent chain hardware.",
   },
 ];

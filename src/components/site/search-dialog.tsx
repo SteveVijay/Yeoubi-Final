@@ -64,12 +64,12 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
               <p className="font-mono text-xs uppercase tracking-widest text-accent mb-2">Instant Search</p>
               <p className="text-sm">
                 {SHOW_ACCESSORIES
-                  ? "Type any piece code (N°01–N°16), eyewear, tee, or scarf name."
+                  ? "Type any piece code (N°01–N°19), eyewear, chain, tee, or scarf name."
                   : "Type any piece code (N°01–N°11), fabric, tee, or scarf name."}
               </p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
                 {(SHOW_ACCESSORIES
-                  ? ["Metal Juliet", "Cooling Glasses", "Tees", "Scarves", "Drop 02", "Drop 03"]
+                  ? ["Metal Juliet", "Serpent Chain", "Cooling Glasses", "Chains", "Tees", "Scarves"]
                   : ["Tees", "Scarves", "Drop 01", "Drop 02", "Satin", "240 GSM"]
                 ).map((tag) => (
                   <button

@@ -126,12 +126,27 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://yeoubi.in/product/crimson-serpent-chain</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://yeoubi.in/product/grey-metal-juliet</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://yeoubi.in/product/bronze-serpent-chain</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://yeoubi.in/product/pink-metal-juliet</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeoubi.in/product/amber-serpent-chain</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

@@ -99,7 +99,7 @@ function ProductPage() {
   const isGlasses = piece.subCategory === "cooling-glasses";
   const isRing = piece.subCategory === "rings";
   const isWaist = piece.subCategory === "waist-chains" || piece.subCategory === "waist-charms";
-  const isNeck = piece.subCategory === "necklaces";
+  const isNeck = piece.subCategory === "necklaces" || piece.subCategory === "chains";
   const isComingSoon = piece.status === "coming-soon";
   const isSaved = isInWishlist(piece.slug);
 
@@ -368,8 +368,8 @@ function ProductPage() {
                           : "Size")}
               </p>
 
-              {/* Sizing Guide Modal Trigger (omitted for earcuffs & eyewear — universal one size) */}
-              {!isEarCuff && !isGlasses && (
+              {/* Sizing Guide Modal Trigger (omitted for fixed one-size accessories) */}
+              {!isEarCuff && !isGlasses && !isNeck && (
                 <Dialog>
                   <DialogTrigger asChild>
                     <button
