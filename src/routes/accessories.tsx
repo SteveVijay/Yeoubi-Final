@@ -1,9 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { PageShell } from "@/components/site/page-shell";
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/site/motion-bits";
 import { buildCollectionJsonLd, PAGES_SEO } from "@/config/seo-content";
+import { SHOW_ACCESSORIES } from "@/config/site";
 import { pieces } from "@/data/pieces";
 import { ACCESSORY_SUBCATEGORIES } from "@/config/drop";
 import { matchesPriceRange, sortPieces, type PriceRange, type SortOption } from "@/lib/catalog";
@@ -84,13 +85,40 @@ function AccessoriesPage() {
             Accessories.
           </h1>
           <p className="mt-4 max-w-xl text-sm md:text-base text-muted-foreground leading-relaxed">
-            Streetwear jewellery &amp; sculpted cyber-gothic metal from Kerala, India: non-piercing
-            ear cuffs, draping waist chains, clip-on waist charms, necklaces &amp; free-size rings.
+            {SHOW_ACCESSORIES && accessoryPieces.length > 0
+              ? "Streetwear accessories from Kerala, India: cooling glasses & sculpted chain hardware."
+              : "Upcoming Yeoubi accessories — cooling glasses and new chains dropping soon."}
           </p>
         </div>
       </section>
 
-      {/* Filter and Control Bar (Sticky on Mobile) */}
+      {!SHOW_ACCESSORIES || accessoryPieces.length === 0 ? (
+        <section className="px-6 py-24 max-w-4xl mx-auto text-center">
+          <p className="label font-mono uppercase tracking-widest text-accent mb-3">Coming Soon</p>
+          <h2 className="text-display text-3xl sm:text-5xl italic text-foreground">
+            Cooling glasses &amp; chains dropping soon.
+          </h2>
+          <p className="mt-4 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+            We&apos;re curating our new accessories lineup. Explore our 240 GSM tees and satin scarves in the meantime.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link
+              to="/tees"
+              className="rounded-full bg-foreground text-background px-6 py-2.5 text-xs font-mono uppercase tracking-wider font-semibold hover:bg-accent transition"
+            >
+              View All Tees
+            </Link>
+            <Link
+              to="/scarves"
+              className="rounded-full border border-border px-6 py-2.5 text-xs font-mono uppercase tracking-wider text-foreground hover:border-foreground transition"
+            >
+              View All Scarves
+            </Link>
+          </div>
+        </section>
+      ) : (
+        <>
+          {/* Filter and Control Bar (Sticky on Mobile) */}
       <div className="sticky top-[51px] sm:top-[55px] md:top-[57px] z-20 border-b border-border/80 bg-background/95 backdrop-blur-md px-4 sm:px-6 py-3 transition-shadow">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           {/* Sub-Category Pills */}
@@ -196,6 +224,8 @@ function AccessoriesPage() {
           </div>
         )}
       </section>
+        </>
+      )}
     </PageShell>
   );
 }

@@ -3,6 +3,7 @@ import { ChevronDown, Heart, Menu, Search, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
+import { SHOW_ACCESSORIES } from "@/config/site";
 import { useCart } from "@/lib/cart-context";
 import { useWishlist } from "@/lib/wishlist-context";
 import yeoubiWordmark from "@/assets/yeoubi-wordmark.png";
@@ -202,9 +203,11 @@ export function Nav({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
           <Link to="/shop" className={linkClass}>
             Shop All
           </Link>
-          <Link to="/accessories" className={linkClass}>
-            Accessories
-          </Link>
+          {SHOW_ACCESSORIES && (
+            <Link to="/accessories" className={linkClass}>
+              Accessories
+            </Link>
+          )}
           <Link to="/studio" className={linkClass}>
             Studio
           </Link>
@@ -300,13 +303,15 @@ export function Nav({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
               >
                 Scarves
               </Link>
-              <Link
-                to="/accessories"
-                onClick={() => setCollectionMenuOpen(false)}
-                className="block px-3 py-2.5 rounded-lg text-sm font-mono text-white hover:bg-white/10 hover:text-accent transition"
-              >
-                Accessories
-              </Link>
+              {SHOW_ACCESSORIES && (
+                <Link
+                  to="/accessories"
+                  onClick={() => setCollectionMenuOpen(false)}
+                  className="block px-3 py-2.5 rounded-lg text-sm font-mono text-white hover:bg-white/10 hover:text-accent transition"
+                >
+                  Accessories
+                </Link>
+              )}
             </div>
           </motion.div>
         )}
@@ -366,13 +371,15 @@ export function Nav({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
                 >
                   Scarves
                 </Link>
-                <Link
-                  to="/accessories"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-display text-3xl text-foreground hover:text-accent transition"
-                >
-                  Accessories
-                </Link>
+                {SHOW_ACCESSORIES && (
+                  <Link
+                    to="/accessories"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block text-display text-3xl text-foreground hover:text-accent transition"
+                  >
+                    Accessories
+                  </Link>
+                )}
               </div>
 
               <div className="space-y-3 pt-4 border-t border-border/60">

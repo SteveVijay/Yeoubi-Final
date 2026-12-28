@@ -4,6 +4,7 @@ import { Ruler, Sparkles } from "lucide-react";
 
 import { PageShell } from "@/components/site/page-shell";
 import { PAGES_SEO } from "@/config/seo-content";
+import { SHOW_ACCESSORIES } from "@/config/site";
 import {
   HowToMeasure,
   NecklaceLengthTable,
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/size-chart")({
   component: SizeChartPage,
 });
 
-const SIZE_TABS = [
+const ALL_SIZE_TABS = [
   { id: "tees", label: "Streetwear Tees" },
   { id: "rings", label: "Rings (Free Size)" },
   { id: "waist", label: "Waist & Hip Chains" },
@@ -40,9 +41,12 @@ const SIZE_TABS = [
   { id: "scarves", label: "Satin Scarves" },
 ] as const;
 
-type SizeTabId = (typeof SIZE_TABS)[number]["id"];
+type SizeTabId = (typeof ALL_SIZE_TABS)[number]["id"];
 
 function SizeChartPage() {
+  const SIZE_TABS = SHOW_ACCESSORIES
+    ? ALL_SIZE_TABS
+    : ALL_SIZE_TABS.filter((t) => t.id === "tees" || t.id === "scarves");
   const [activeTab, setActiveTab] = useState<SizeTabId>("tees");
 
   // Interactive Size Helper Calculator
@@ -71,8 +75,9 @@ function SizeChartPage() {
         <p className="label text-accent font-mono uppercase tracking-widest">(09) — Precision Fit</p>
         <h1 className="text-display mt-3 text-5xl sm:text-7xl md:text-8xl italic">Fit guide.</h1>
         <p className="mt-4 max-w-xl text-sm md:text-base text-muted-foreground leading-relaxed">
-          All Yeoubi streetwear tees are unisex — Drop 02 features an oversized drop-shoulder fit,
-          Originals carry a signature boxy cut, and all Drop 03 rings come in an adjustable Free Size fit.
+          {SHOW_ACCESSORIES
+            ? "All Yeoubi streetwear tees are unisex — Drop 02 features an oversized drop-shoulder fit, Originals carry a signature boxy cut, and all Drop 03 rings come in an adjustable Free Size fit."
+            : "All Yeoubi streetwear tees are unisex — Drop 02 features an oversized drop-shoulder fit and Originals carry a signature boxy cut, alongside 55×55 cm and 80×80 cm satin scarves."}
         </p>
 
         {/* Category Navigation Pills */}

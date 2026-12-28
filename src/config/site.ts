@@ -20,6 +20,9 @@ export const WISHLIST_KEY = "yeoubi.wishlist";
 /** Site-wide maintenance gate — set to false when launching Drop 03 on web. */
 export const MAINTENANCE_MODE = false;
 
+/** Accessories showcase gate — set to true once cooling glasses & new chains are added. */
+export const SHOW_ACCESSORIES = false;
+
 /** Seasonal December mode — set to false in January to revert cleanly. */
 export const CHRISTMAS_MODE = true;
 export const WINTER_PROMO_CODE = "WINTER10";

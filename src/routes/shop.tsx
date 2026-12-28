@@ -4,6 +4,7 @@ import { PageShell } from "@/components/site/page-shell";
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/site/motion-bits";
 import { buildCollectionJsonLd, PAGES_SEO } from "@/config/seo-content";
+import { SHOW_ACCESSORIES } from "@/config/site";
 import { pieces } from "@/data/pieces";
 import { matchesPriceRange, sortPieces, type PriceRange, type SortOption } from "@/lib/catalog";
 
@@ -34,7 +35,7 @@ type CategoryFilter = "all" | "tees" | "scarves" | "accessories";
 function ShopAllPage() {
   const { cat: initialCat } = Route.useSearch();
   const initialFilter: CategoryFilter =
-    initialCat === "tees" || initialCat === "scarves" || initialCat === "accessories"
+    initialCat === "tees" || initialCat === "scarves" || (SHOW_ACCESSORIES && initialCat === "accessories")
       ? initialCat
       : "all";
 
@@ -87,9 +88,9 @@ function ShopAllPage() {
             Shop All.
           </h1>
           <p className="mt-4 max-w-xl text-sm md:text-base text-muted-foreground leading-relaxed">
-            Every piece released by YEOUBI in Kerala, India — heavyweight 240 GSM combed cotton tees,
-            poly-woven satin scarves, and streetwear jewellery including waist charms, waist chains,
-            ear cuffs &amp; adjustable rings.
+            {SHOW_ACCESSORIES
+              ? "Every piece released by YEOUBI in Kerala, India — heavyweight 240 GSM combed cotton tees, poly-woven satin scarves, and streetwear accessories."
+              : "Every piece released by YEOUBI in Kerala, India — heavyweight 240 GSM combed cotton tees & poly-woven satin scarves."}
           </p>
         </div>
       </section>
@@ -132,17 +133,19 @@ function ShopAllPage() {
             >
               Scarves ({scarfCount})
             </button>
-            <button
-              type="button"
-              onClick={() => setSelectedCat("accessories")}
-              className={`label text-xs px-3.5 py-1.5 rounded-full transition shrink-0 whitespace-nowrap ${
-                selectedCat === "accessories"
-                  ? "bg-foreground text-background font-bold"
-                  : "bg-surface text-muted-foreground border border-border/50 hover:text-foreground"
-              }`}
-            >
-              Accessories ({accessoryCount})
-            </button>
+            {SHOW_ACCESSORIES && accessoryCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setSelectedCat("accessories")}
+                className={`label text-xs px-3.5 py-1.5 rounded-full transition shrink-0 whitespace-nowrap ${
+                  selectedCat === "accessories"
+                    ? "bg-foreground text-background font-bold"
+                    : "bg-surface text-muted-foreground border border-border/50 hover:text-foreground"
+                }`}
+              >
+                Accessories ({accessoryCount})
+              </button>
+            )}
           </div>
 
           {/* Secondary Controls */}

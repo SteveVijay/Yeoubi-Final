@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { COPYRIGHT_YEAR, INSTAGRAM_HANDLE, STUDIO_EMAIL } from "@/config/site";
+import { COPYRIGHT_YEAR, INSTAGRAM_HANDLE, SHOW_ACCESSORIES, STUDIO_EMAIL } from "@/config/site";
 import { ACCESSORY_SUBCATEGORIES } from "@/config/drop";
 import { pieces } from "@/data/pieces";
 
@@ -9,14 +9,16 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border px-6 py-12 md:py-16 bg-background">
-      <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-5 md:gap-8">
+      <div className={`grid grid-cols-1 gap-10 sm:grid-cols-2 ${SHOW_ACCESSORIES ? "md:grid-cols-5" : "md:grid-cols-4"} md:gap-8`}>
         {/* Brand Col */}
         <div className="sm:col-span-2 md:col-span-1">
           <Link to="/" className="text-display text-5xl sm:text-6xl italic">
             yeoubi.
           </Link>
           <p className="mt-4 max-w-xs text-sm text-muted-foreground leading-relaxed">
-            Independent streetwear clothing brand &amp; accessories store from Kerala, India — 240 GSM tees, satin scarves, waist charms &amp; sculpted jewellery.
+            {SHOW_ACCESSORIES
+              ? "Independent streetwear clothing brand & accessories store from Kerala, India — 240 GSM tees, satin scarves, waist charms & sculpted jewellery."
+              : "Independent streetwear clothing brand from Kerala, India — 240 GSM combed cotton tees & poly-woven satin scarves."}
           </p>
           <div className="mt-6 space-y-1 text-xs font-mono text-muted-foreground">
             <p>
@@ -85,30 +87,32 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* Accessories (Hidden on mobile to keep footer clean) */}
-        <div className="hidden md:block">
-          <div className="flex items-center gap-2 mb-4">
-            <p className="label text-foreground">Accessories</p>
-          </div>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <Link to="/accessories" className="font-medium text-foreground hover:text-accent block">
-                All Accessories →
-              </Link>
-            </li>
-            {ACCESSORY_SUBCATEGORIES.map((sub) => (
-              <li key={sub.id}>
-                <Link
-                  to="/accessories"
-                  search={{ sub: sub.id }}
-                  className="text-muted-foreground hover:text-foreground truncate block transition"
-                >
-                  {sub.name}
+        {/* Accessories (Hidden on mobile and while SHOW_ACCESSORIES is false) */}
+        {SHOW_ACCESSORIES && (
+          <div className="hidden md:block">
+            <div className="flex items-center gap-2 mb-4">
+              <p className="label text-foreground">Accessories</p>
+            </div>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link to="/accessories" className="font-medium text-foreground hover:text-accent block">
+                  All Accessories →
                 </Link>
               </li>
-            ))}
-          </ul>
-        </div>
+              {ACCESSORY_SUBCATEGORIES.map((sub) => (
+                <li key={sub.id}>
+                  <Link
+                    to="/accessories"
+                    search={{ sub: sub.id }}
+                    className="text-muted-foreground hover:text-foreground truncate block transition"
+                  >
+                    {sub.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* Studio & Care */}
         <div>

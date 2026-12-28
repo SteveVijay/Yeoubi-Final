@@ -34,7 +34,7 @@ const CAMPAIGN_TEES_WEBP_SRCSET =
 const CAMPAIGN_TEES_JPG_SRCSET =
   "/images/campaign-tees/banner-1280.jpg 1280w, /images/campaign-tees/banner-1920.jpg 1920w, /images/campaign-tees/banner-2560.jpg 2560w";
 import { buildCollectionJsonLd, PAGES_SEO } from "@/config/seo-content";
-import { CHRISTMAS_MODE, WINTER_DISCOUNT_PERCENT, WINTER_PROMO_CODE } from "@/config/site";
+import { CHRISTMAS_MODE, SHOW_ACCESSORIES, WINTER_DISCOUNT_PERCENT, WINTER_PROMO_CODE } from "@/config/site";
 import { pieces } from "@/data/pieces";
 import { subscribeToDropList } from "@/lib/firebase";
 import { scrollToId } from "@/lib/scroll";
@@ -245,14 +245,23 @@ function Hero() {
               : "(04) — DRP'01–03 · ARCHIVE '26"}
           </motion.p>
           <motion.p
-            className="label hidden md:block max-w-[30ch] text-right text-white/75"
+            className="label hidden md:block max-w-[28ch] text-right text-white/75"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 2.4 }}
           >
-            HEATED TEES, SATIN SCARVES <br />
-            &amp; ACCESSORIES. <br />
-            CUT FOR EVERYONE.
+            {SHOW_ACCESSORIES ? (
+              <>
+                HEATED TEES, SATIN SCARVES <br />
+                &amp; ACCESSORIES. <br />
+                CUT FOR EVERYONE.
+              </>
+            ) : (
+              <>
+                HEATED TEES &amp; SATIN SCARVES. <br />
+                CUT FOR EVERYONE.
+              </>
+            )}
           </motion.p>
         </div>
 
@@ -315,8 +324,7 @@ function Marquee() {
         "·",
         "Yeoubi Originals",
         "·",
-        "Accessories",
-        "·",
+        ...(SHOW_ACCESSORIES ? ["Accessories", "·"] : []),
       ]
     : [
         "Drop 02 Live",
@@ -329,8 +337,7 @@ function Marquee() {
         "·",
         "Unisex",
         "·",
-        "Accessories",
-        "·",
+        ...(SHOW_ACCESSORIES ? ["Accessories", "·"] : []),
         "여우비",
         "·",
       ];
@@ -620,14 +627,16 @@ function Index() {
         />
 
         {/* 5. Horizontal Moving Collection: The Accessories */}
-        <HorizontalCollection
-          id="accessories"
-          tag="(03) — Drop 03 Hardware"
-          title="The Accessories."
-          description="Streetwear jewellery & cyber-gothic sculpted metal: ear cuffs, waist chains, waist charms, necklaces & free-size rings."
-          viewAllLink={{ to: "/accessories", text: "View All Accessories" }}
-          pieces={accessoryPieces}
-        />
+        {SHOW_ACCESSORIES && accessoryPieces.length > 0 && (
+          <HorizontalCollection
+            id="accessories"
+            tag="(03) — Drop 03 Hardware"
+            title="The Accessories."
+            description="Streetwear jewellery & cyber-gothic sculpted metal: ear cuffs, waist chains, waist charms, necklaces & free-size rings."
+            viewAllLink={{ to: "/accessories", text: "View All Accessories" }}
+            pieces={accessoryPieces}
+          />
+        )}
 
         {/* 6. Manifesto (Locked, untouched copy) */}
         <Manifesto />
@@ -636,9 +645,11 @@ function Index() {
         <Editorial onOpenDrop={() => setDropOpen(true)} />
 
         {/* 9. Countdown at the Very Bottom of Homepage Only */}
-        <section id="countdown" className="px-4 sm:px-6 py-12 md:py-16 border-t border-border/60 max-w-6xl mx-auto">
-          <DropCountdown />
-        </section>
+        {SHOW_ACCESSORIES && (
+          <section id="countdown" className="px-4 sm:px-6 py-12 md:py-16 border-t border-border/60 max-w-6xl mx-auto">
+            <DropCountdown />
+          </section>
+        )}
       </main>
 
       <NewsletterDialog open={dropOpen} onOpenChange={setDropOpen} />

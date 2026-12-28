@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { SHOW_ACCESSORIES } from "@/config/site";
 import { pieces, type Piece } from "@/data/pieces";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
@@ -61,9 +62,16 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           {!cleanQuery ? (
             <div className="py-8 text-center text-muted-foreground">
               <p className="font-mono text-xs uppercase tracking-widest text-accent mb-2">Instant Search</p>
-              <p className="text-sm">Type any piece code (N°01–N°22), material, or accessory type.</p>
+              <p className="text-sm">
+                {SHOW_ACCESSORIES
+                  ? "Type any piece code (N°01–N°22), material, or accessory type."
+                  : "Type any piece code (N°01–N°11), fabric, tee, or scarf name."}
+              </p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
-                {["Ear Cuffs", "Rings", "Waist Chains", "Waist Charms", "Drop 02", "Scarves"].map((tag) => (
+                {(SHOW_ACCESSORIES
+                  ? ["Ear Cuffs", "Rings", "Waist Chains", "Waist Charms", "Drop 02", "Scarves"]
+                  : ["Tees", "Scarves", "Drop 01", "Drop 02", "Satin", "240 GSM"]
+                ).map((tag) => (
                   <button
                     key={tag}
                     type="button"
