@@ -35,8 +35,11 @@ import pinkMetalJuliet from "@/assets/accessories/pink-metal-juliet.webp";
 import redMetalJuliet from "@/assets/accessories/red-metal-juliet.webp";
 import blackMetalJuliet from "@/assets/accessories/black-metal-juliet.webp";
 import crimsonSerpentChain from "@/assets/accessories/crimson-serpent-chain.webp";
+import crimsonSerpentChainAlt from "@/assets/accessories/crimson-serpent-chain-alt.webp";
 import bronzeSerpentChain from "@/assets/accessories/bronze-serpent-chain.webp";
+import bronzeSerpentChainAlt from "@/assets/accessories/bronze-serpent-chain-alt.webp";
 import amberSerpentChain from "@/assets/accessories/amber-serpent-chain.webp";
+import amberSerpentChainAlt from "@/assets/accessories/amber-serpent-chain-alt.webp";
 
 const JULIET_COLORWAYS = [
   { label: "Blue", slug: "blue-metal-juliet", swatch: "#2563eb" },
@@ -686,21 +689,21 @@ export const pieces: Piece[] = [
     price: "Rs. 899.00",
     originalPrice: "Rs. 1,299.00",
     img: crimsonSerpentChain,
-    imgBack: crimsonSerpentChain,
-    images: [crimsonSerpentChain],
-    imageLabels: ["Studio"],
+    imgBack: crimsonSerpentChainAlt,
+    images: [crimsonSerpentChain, crimsonSerpentChainAlt],
+    imageLabels: ["Collar View", "Coiled View"],
     imageClass: "mix-blend-lighten",
     imageClassBack: "mix-blend-lighten",
-    primaryImageLabel: "Studio",
-    altImageLabel: "Studio",
+    primaryImageLabel: "Collar View",
+    altImageLabel: "Coiled View",
     ratio: "aspect-[3/4]",
     description:
-      "A fluid tubular herringbone serpent chain banded in crimson coral red, obsidian black, and ivory rings. Flexible high-density scale articulation that drapes smoothly around the collarbone.",
+      "A fluid tubular herringbone serpent chain banded in crimson coral red, obsidian black, and ivory rings. Flexible high-density scale articulation finished with a gold-toned lobster clasp and extender chain.",
     details: [
       "Drop 03 · Accessories",
       "Articulated serpent-scale herringbone link construction",
       "Crimson, black & ivory coral-snake banded motif",
-      "Smooth flexible tubular drape built for everyday layering",
+      "Gold-toned lobster clasp with extender link chain",
     ],
     material: "Enamel-Coated Cast Metal Alloy",
     finish: "Satin Enamel Serpent Scale Finish",
@@ -768,21 +771,21 @@ export const pieces: Piece[] = [
     price: "Rs. 899.00",
     originalPrice: "Rs. 1,299.00",
     img: bronzeSerpentChain,
-    imgBack: bronzeSerpentChain,
-    images: [bronzeSerpentChain],
-    imageLabels: ["Studio"],
+    imgBack: bronzeSerpentChainAlt,
+    images: [bronzeSerpentChain, bronzeSerpentChainAlt],
+    imageLabels: ["Collar View", "Coiled View"],
     imageClass: "mix-blend-lighten",
     imageClassBack: "mix-blend-lighten",
-    primaryImageLabel: "Studio",
-    altImageLabel: "Studio",
+    primaryImageLabel: "Collar View",
+    altImageLabel: "Coiled View",
     ratio: "aspect-[3/4]",
     description:
-      "Articulated serpent herringbone collar chain patterned in burnished bronze, slate charcoal, and ivory diamond chevrons. Fluid scale movement designed for open collars or oversized tees.",
+      "Articulated serpent herringbone collar chain patterned in burnished bronze, slate charcoal, and ivory diamond chevrons. Fluid scale movement finished with a gold-toned lobster clasp and extender chain.",
     details: [
       "Drop 03 · Accessories",
       "Articulated serpent-scale herringbone link construction",
       "Burnished copper-bronze, charcoal & ivory chevron motif",
-      "Smooth flexible tubular drape built for everyday layering",
+      "Gold-toned lobster clasp with extender link chain",
     ],
     material: "Enamel-Coated Cast Metal Alloy",
     finish: "Brushed Metallic Bronze & Viper Enamel Scale Finish",
@@ -850,21 +853,21 @@ export const pieces: Piece[] = [
     price: "Rs. 899.00",
     originalPrice: "Rs. 1,299.00",
     img: amberSerpentChain,
-    imgBack: amberSerpentChain,
-    images: [amberSerpentChain],
-    imageLabels: ["Studio"],
+    imgBack: amberSerpentChainAlt,
+    images: [amberSerpentChain, amberSerpentChainAlt],
+    imageLabels: ["Collar View", "Coiled View"],
     imageClass: "mix-blend-lighten",
     imageClassBack: "mix-blend-lighten",
-    primaryImageLabel: "Studio",
-    altImageLabel: "Studio",
+    primaryImageLabel: "Collar View",
+    altImageLabel: "Coiled View",
     ratio: "aspect-[3/4]",
     description:
-      "Warm ochre-gold articulated herringbone serpent chain flecked with jet black and rust accents. High-texture snake pattern that drapes effortlessly over neutral or monochrome fits.",
+      "Warm ochre-gold articulated herringbone serpent chain flecked with jet black and rust accents. High-texture snake pattern finished with a gold-toned lobster clasp and extender chain.",
     details: [
       "Drop 03 · Accessories",
       "Articulated serpent-scale herringbone link construction",
       "Ochre gold, black & terracotta python pattern",
-      "Smooth flexible tubular drape built for everyday layering",
+      "Gold-toned lobster clasp with extender link chain",
     ],
     material: "Enamel-Coated Cast Metal Alloy",
     finish: "Antique Gold & Obsidian Enamel Scale Finish",
