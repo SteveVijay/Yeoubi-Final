@@ -30,3 +30,6 @@ export const SHOW_DROP_COUNTDOWN = false;
 export const CHRISTMAS_MODE = false;
 export const WINTER_PROMO_CODE = "WINTER10";
 export const WINTER_DISCOUNT_PERCENT = 10;
+
+/** Flat standard delivery fee across India (INR). */
+export const DELIVERY_FEE_INR = 50;

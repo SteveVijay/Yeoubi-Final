@@ -37,7 +37,7 @@ function ShippingReturnsPage() {
           <p className="label text-accent font-mono uppercase">Shipping &amp; Dispatch</p>
           <ul className="space-y-2.5 text-xs sm:text-sm leading-relaxed text-muted-foreground font-mono">
             <li>— Ships within India and internationally.</li>
-            <li>— Free standard shipping across India on all prepaid orders.</li>
+            <li>— Flat ₹50 delivery fee across India on all prepaid orders.</li>
             <li>— <strong className="text-foreground">Dispatch Window:</strong> Hand-inspected and dispatched from our Kerala studio within 1 week of payment.</li>
             <li>— <strong className="text-foreground">Delivery Window:</strong> Arrives within 1 week after courier dispatch.</li>
             <li>— Tracking number sent directly to your phone &amp; email upon courier handover.</li>

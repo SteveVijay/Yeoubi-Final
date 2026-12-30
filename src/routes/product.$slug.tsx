@@ -28,7 +28,7 @@ import { getPieceBySlug, pieces, type Piece } from "@/data/pieces";
 import { DROP2_TEE_SIZE_CHART, TEE_SIZE_CHART } from "@/data/size-chart";
 import { useCart } from "@/lib/cart-context";
 import { useWishlist } from "@/lib/wishlist-context";
-import { INSTAGRAM_HANDLE } from "@/config/site";
+import { DELIVERY_FEE_INR, INSTAGRAM_HANDLE } from "@/config/site";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
@@ -131,7 +131,7 @@ function ProductPage() {
   // Instagram DM order message
   const dmUrl = useMemo(() => {
     const text = encodeURIComponent(
-      `Hi Yeoubi! I want to order:\n${piece.code} — ${piece.name}\nVariant: ${selectedVariant}\nPrice: ${displayPrice}\nPlease share payment UPI details!`
+      `Hi Yeoubi! I want to order:\n${piece.code} — ${piece.name}\nVariant: ${selectedVariant}\nPrice: ${displayPrice} (+ ₹${DELIVERY_FEE_INR} delivery)\nPlease share payment UPI details!`
     );
     return `https://ig.me/m/${INSTAGRAM_HANDLE}?text=${text}`;
   }, [piece, selectedVariant, displayPrice]);
@@ -312,7 +312,7 @@ function ProductPage() {
               </p>
             )}
             <span className="label font-mono text-[9px] px-2 py-0.5 rounded bg-accent/15 text-accent border border-accent/30 whitespace-nowrap">
-              Tax Included · Free Shipping
+              Tax Included · ₹{DELIVERY_FEE_INR} Delivery
             </span>
           </div>
 
@@ -503,7 +503,7 @@ function ProductPage() {
           {/* Prepaid Policy Note */}
           <div className="mt-6 flex items-center gap-2.5 p-3 rounded-lg border border-border/60 bg-surface/30 text-xs text-muted-foreground font-mono">
             <ShieldCheck className="h-4 w-4 text-accent shrink-0" />
-            <span>100% Prepaid · Free Delivery in India · Defect Replacement Guarantee</span>
+            <span>100% Prepaid · ₹{DELIVERY_FEE_INR} Delivery Across India · Defect Replacement Guarantee</span>
           </div>
 
           {/* Accordion Spec Sheets */}

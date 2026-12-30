@@ -179,10 +179,10 @@ export const PAGES_SEO: Record<string, PageSeoMeta> = {
   shippingReturns: {
     title: "Shipping & Returns Policy | YEOUBI",
     description:
-      "Free shipping across Kerala & India. Dispatch within 1 week of payment, delivery within 1 week of dispatch. 7-day apparel exchanges.",
+      "Flat ₹50 delivery across Kerala & India. Dispatch within 1 week of payment, delivery within 1 week of dispatch. 7-day apparel exchanges.",
     keywords: [
       "YEOUBI shipping policy",
-      "free shipping streetwear India",
+      "streetwear shipping India",
       "YEOUBI return policy",
       "jewelry hygiene policy",
     ],
@@ -253,7 +253,7 @@ export function getProductSeo(piece: {
     title = `${piece.name} (${piece.code}) — 240 GSM Boxy Streetwear Tee | YEOUBI`;
   }
 
-  const description = `${piece.name} (${piece.code}): ${piece.description} Price: ${piece.price}. Free shipping from YEOUBI Kerala, India.`;
+  const description = `${piece.name} (${piece.code}): ${piece.description} Price: ${piece.price}. Shipping across India from YEOUBI Kerala.`;
   const fullUrl = `${SITE_SEO_CONFIG.siteUrl}/product/${piece.slug}`;
   const numericPrice = (parsePriceNum(piece.price) || 799).toFixed(2);
   const availability =
@@ -297,7 +297,7 @@ export function getProductSeo(piece: {
             "@type": "OfferShippingDetails",
             shippingRate: {
               "@type": "MonetaryAmount",
-              value: "0",
+              value: "50",
               currency: "INR",
             },
             shippingDestination: {

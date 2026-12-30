@@ -14,7 +14,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { INSTAGRAM_URL } from "@/config/site";
+import { DELIVERY_FEE_INR, INSTAGRAM_URL } from "@/config/site";
 import { pieces, type BagItem } from "@/data/pieces";
 import { useCart } from "@/lib/cart-context";
 import { saveOrder, type OrderRecord } from "@/lib/order-storage";
@@ -88,7 +88,8 @@ export function BagDrawer() {
 
   const baseTotal = items.reduce((sum, it) => sum + parsePrice(it.price), 0);
   const discountAmount = discountApplied ? Math.round(baseTotal * 0.1) : 0;
-  const total = baseTotal - discountAmount;
+  const deliveryFee = items.length > 0 ? DELIVERY_FEE_INR : 0;
+  const total = baseTotal - discountAmount + deliveryFee;
 
   // Build text message for Instagram DM fallback
   function buildDmMessage() {
@@ -104,6 +105,7 @@ export function BagDrawer() {
       parts.push(`Discount Applied: ${appliedCode} (-₹${discountAmount.toLocaleString("en-IN")})`);
     }
     parts.push(
+      `Delivery Fee: ₹${deliveryFee.toLocaleString("en-IN")}`,
       `Total: ₹${total.toLocaleString("en-IN")}`,
       "",
       "Delivery Details:",
@@ -267,7 +269,7 @@ export function BagDrawer() {
               <SheetTitle className="text-display text-3xl font-normal">Your Bag</SheetTitle>
               <SheetDescription className="text-xs text-muted-foreground">
                 <span className="font-semibold text-accent">100% Prepaid only</span> — UPI,
-                Cards &amp; Netbanking. Free shipping across India.
+                Cards &amp; Netbanking. ₹{DELIVERY_FEE_INR} flat delivery across India.
               </SheetDescription>
             </SheetHeader>
 
@@ -351,8 +353,8 @@ export function BagDrawer() {
                       </div>
                     )}
                     <div className="flex items-center justify-between text-muted-foreground">
-                      <span>Shipping (India)</span>
-                      <span className="text-emerald-400 font-semibold">FREE</span>
+                      <span>Delivery Fee (India)</span>
+                      <span className="text-foreground font-medium">₹{deliveryFee.toLocaleString("en-IN")}</span>
                     </div>
                     <div className="flex items-center justify-between pt-2 border-t border-border text-foreground text-sm font-bold">
                       <span>Total</span>
@@ -474,8 +476,8 @@ export function BagDrawer() {
                   <span className="label text-[10px]">Payable Total</span>
                   <p className="font-mono text-sm font-bold text-foreground">₹{total.toLocaleString("en-IN")}</p>
                 </div>
-                <span className="font-mono text-[9px] text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30">
-                  Prepaid Free Express
+                <span className="font-mono text-[9px] text-muted-foreground px-2 py-0.5 rounded bg-surface border border-border">
+                  Prepaid + ₹{DELIVERY_FEE_INR} Delivery
                 </span>
               </div>
             </form>
