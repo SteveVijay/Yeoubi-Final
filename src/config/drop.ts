@@ -42,7 +42,7 @@ export const ACCESSORY_SUBCATEGORIES: SubCategoryConfig[] = [
     id: "chains",
     slug: "chains",
     name: "Chains",
-    description: "Articulated serpent herringbone & sculpted neck chains.",
-    tagline: "Fluid articulated serpent chain hardware.",
+    description: "19-inch anti-tarnish stainless steel chains.",
+    tagline: "Anti-tarnish stainless steel chains.",
   },
 ];
