@@ -458,7 +458,7 @@ export const ORGANIZATION_JSON_LD = {
   logo: `${SITE_SEO_CONFIG.siteUrl}/favicon.png`,
   image: SITE_SEO_CONFIG.defaultOgImage,
   description: SITE_SEO_CONFIG.defaultDescription,
-  priceRange: "₹249 – ₹1,499",
+  priceRange: "₹249 – ₹899",
   currenciesAccepted: "INR",
   address: {
     "@type": "PostalAddress",
