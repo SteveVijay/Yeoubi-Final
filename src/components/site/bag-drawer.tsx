@@ -14,12 +14,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import {
-  CHRISTMAS_MODE,
-  INSTAGRAM_URL,
-  WINTER_DISCOUNT_PERCENT,
-  WINTER_PROMO_CODE,
-} from "@/config/site";
+import { INSTAGRAM_URL } from "@/config/site";
 import { pieces, type BagItem } from "@/data/pieces";
 import { useCart } from "@/lib/cart-context";
 import { saveOrder, type OrderRecord } from "@/lib/order-storage";
@@ -68,9 +63,7 @@ export function BagDrawer() {
   const [appliedCode, setAppliedCode] = useState<string | null>(null);
   const discountApplied = appliedCode !== null;
 
-  const VALID_DISCOUNT_CODES = CHRISTMAS_MODE
-    ? ["POPYEOUBI10", WINTER_PROMO_CODE]
-    : ["POPYEOUBI10"];
+  const VALID_DISCOUNT_CODES = ["POPYEOUBI10"];
 
   function applyPromoCode(rawCode: string) {
     const code = rawCode.trim().toUpperCase();
@@ -78,11 +71,7 @@ export function BagDrawer() {
     if (VALID_DISCOUNT_CODES.includes(code)) {
       setAppliedCode(code);
       setDiscountCode(code);
-      toast.success(
-        code === WINTER_PROMO_CODE
-          ? `Winter ${WINTER_DISCOUNT_PERCENT}% off (${code}) applied!`
-          : "10% Yeoubi discount applied!",
-      );
+      toast.success("10% Yeoubi discount applied!");
     } else {
       toast.error("Invalid discount code");
     }
@@ -326,29 +315,9 @@ export function BagDrawer() {
 
                 {/* Promo Code & Total breakdown */}
                 <div className="flex flex-col gap-3 border-t border-border pt-4">
-                  {CHRISTMAS_MODE && !discountApplied && (
-                    <div className="flex items-center justify-between gap-2 rounded-md border border-white/15 bg-background/60 px-3 py-2 text-xs">
-                      <span className="font-mono text-muted-foreground">
-                        December Offer:{" "}
-                        <strong className="text-foreground">{WINTER_PROMO_CODE}</strong> ({WINTER_DISCOUNT_PERCENT}% off)
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => applyPromoCode(WINTER_PROMO_CODE)}
-                        className="label text-[10px] text-accent hover:underline shrink-0"
-                      >
-                        Apply →
-                      </button>
-                    </div>
-                  )}
-
                   <div className="flex gap-2">
                     <Input
-                      placeholder={
-                        CHRISTMAS_MODE
-                          ? `Discount code (e.g. ${WINTER_PROMO_CODE})`
-                          : "Discount code (e.g. POPYEOUBI10)"
-                      }
+                      placeholder="Discount code (e.g. POPYEOUBI10)"
                       value={discountCode}
                       onChange={(e) => setDiscountCode(e.target.value.toUpperCase())}
                       className="text-base md:text-xs h-10 md:h-9 uppercase font-mono bg-background"

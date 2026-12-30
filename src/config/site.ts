@@ -26,7 +26,7 @@ export const SHOW_ACCESSORIES = true;
 /** Drop 03 launch countdown banner — hidden after Dec 25 launch window. */
 export const SHOW_DROP_COUNTDOWN = false;
 
-/** Seasonal December mode — set to false in January to revert cleanly. */
-export const CHRISTMAS_MODE = true;
+/** Seasonal December mode — disabled (Winter 10 offer removed). */
+export const CHRISTMAS_MODE = false;
 export const WINTER_PROMO_CODE = "WINTER10";
 export const WINTER_DISCOUNT_PERCENT = 10;
